@@ -94,13 +94,13 @@ export function HeroSection() {
           width="24"
           height="24"
           loading="eager"
-          className="w-6 h-6 rounded-[6px] object-cover ring-1 ring-amber-200/40 shadow-[0_4px_14px_rgba(0,0,0,0.65)] group-hover:scale-105 transition-transform duration-300"
+          className="hero-whisper-cover w-6 h-6 rounded-[6px] object-cover ring-1 ring-amber-200/45 group-hover:scale-105 transition-transform duration-300"
         />
         <span className="text-[12.5px] font-medium tracking-[0.06em] text-white/90 group-hover:text-white transition-colors">
           Love&apos;s On Fire
         </span>
         <span className="w-[1px] h-2.5 bg-white/20" aria-hidden="true" />
-        <span className="hero-gold-grad text-[9.5px] font-semibold uppercase tracking-[0.26em]">
+        <span className="hero-gold-grad hero-gold-shimmer text-[9.5px] font-semibold uppercase tracking-[0.26em]">
           Out Now
         </span>
         <svg
@@ -110,7 +110,7 @@ export function HeroSection() {
           strokeWidth="1.35"
           strokeLinecap="round"
           strokeLinejoin="round"
-          className="w-3.5 h-3.5 text-amber-200/75 group-hover:translate-x-1 transition-transform duration-300"
+          className="hero-whisper-arrow w-3.5 h-3.5 text-amber-200/80 group-hover:translate-x-1 transition-transform duration-300"
           aria-hidden="true"
         >
           <path d="M3.5 8h9M9 4.5L12.5 8 9 11.5" />
