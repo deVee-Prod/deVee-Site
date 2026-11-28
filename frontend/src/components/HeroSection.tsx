@@ -70,11 +70,7 @@ export function HeroSection() {
           className="w-11 h-11 rounded-[10px] object-cover ring-1 ring-white/15 flex-shrink-0"
         />
         <div className="flex flex-col text-left min-w-0">
-          <span className="inline-flex items-center gap-1.5 text-[9px] uppercase tracking-[0.22em] font-semibold text-orange-400/95">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 shadow-[0_0_8px_rgba(249,115,22,0.9)] animate-pulse" aria-hidden="true" />
-            New Release
-          </span>
-          <span className="text-[13px] font-bold text-white leading-tight mt-0.5 whitespace-nowrap">
+          <span className="text-[13px] font-bold text-white leading-tight whitespace-nowrap">
             Love&apos;s On Fire <span className="font-normal text-white/75">is Out!</span>
           </span>
           <span className="text-[10.5px] text-white/55 leading-tight mt-0.5 whitespace-nowrap">
