@@ -1059,21 +1059,6 @@ main#main-content:focus-visible {
   }
 }
 
-.hero-whisper::after {
-  content: '';
-  position: absolute;
-  left: 10%;
-  right: 10%;
-  bottom: 0;
-  height: 1px;
-  background: linear-gradient(to right, transparent, rgba(236, 188, 108, 0.65), transparent);
-  transform: scaleX(0);
-  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
-}
-.hero-whisper:hover::after {
-  transform: scaleX(1);
-}
-
 .hero-desktop-spotlight {
   background:
     radial-gradient(

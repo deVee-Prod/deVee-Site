@@ -1,4 +1,4 @@
-import{c as b,r as l,j as e,E as u}from"./main-BfpJ2ewb.js";import{supabase as c}from"./supabaseClient-CN9YXYoe.js";import{D as g,a as j}from"./DownloadNoticeDialog-CbC6Y-Vn.js";import{A as N}from"./arrow-left--pAL64Zn.js";/**
+import{c as b,r as l,j as e,E as u}from"./main-D_zwy3p5.js";import{supabase as c}from"./supabaseClient-CN9YXYoe.js";import{D as g,a as j}from"./DownloadNoticeDialog-CLfQyzpd.js";import{A as N}from"./arrow-left-Pf7EouHn.js";/**
  * @license lucide-react v0.344.0 - ISC
  *
  * This source code is licensed under the ISC license.
