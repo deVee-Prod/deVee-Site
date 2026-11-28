@@ -50,47 +50,6 @@ export function HeroSection() {
         />
       </div>
 
-      {/* MOBILE (< md): New Single release glass card sitting cleanly between Header and Venetian blinds */}
-      <button
-        type="button"
-        dir="ltr"
-        onClick={() => {
-          const target = document.getElementById('discography') ?? document.getElementById('releases');
-          target?.scrollIntoView({ behavior: 'smooth', block: 'center' });
-        }}
-        className="md:hidden absolute top-[88px] sm:top-[108px] left-1/2 -translate-x-1/2 z-20 inline-flex items-center gap-3 pl-2 pr-3.5 py-2 rounded-2xl bg-black/45 backdrop-blur-md border border-white/15 shadow-[0_14px_34px_rgba(0,0,0,0.55),inset_0_1px_0_rgba(255,255,255,0.14)] active:scale-[0.98] transition-all duration-200 max-w-[calc(100vw-2rem)] cursor-pointer"
-        aria-label="Listen to Love's On Fire by ZOHAR feat. deVee"
-      >
-        <img
-          src="/covers/loves-on-fire.jpg"
-          alt="Love's On Fire cover"
-          width="44"
-          height="44"
-          loading="eager"
-          className="w-11 h-11 rounded-[10px] object-cover ring-1 ring-white/15 flex-shrink-0"
-        />
-        <div className="flex flex-col text-left min-w-0">
-          <span className="text-[13px] font-bold text-white leading-tight whitespace-nowrap">
-            Love&apos;s On Fire <span className="font-normal text-white/75">is Out!</span>
-          </span>
-          <span className="text-[10.5px] text-white/55 leading-tight mt-0.5 whitespace-nowrap">
-            ZOHAR (feat. deVee)
-          </span>
-        </div>
-        <svg
-          viewBox="0 0 20 20"
-          fill="none"
-          stroke="currentColor"
-          strokeWidth="1.8"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-          className="w-4 h-4 text-white/50 flex-shrink-0 ml-0.5"
-          aria-hidden="true"
-        >
-          <path d="M7.5 5l5 5-5 5" />
-        </svg>
-      </button>
-
       {/* 3D Dust Particles */}
       <HeroParticles />
 
