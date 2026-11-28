@@ -24,14 +24,14 @@ export function Header() {
   }, []);
 
   return (
-    <header className="relative z-30">
+    <header className="relative z-30 pointer-events-none">
       {/* sm: ומטה (מובייל) — container mx-auto כמו קודם */}
       {/* md: ומעלה (דסקטופ) — w-full כדי להתפרס לקצוות */}
       <div className="container mx-auto md:max-w-none px-4 sm:px-6 pt-4 sm:pt-6 pb-1 sm:pb-2 flex justify-between items-center">
         {/* Left Side - Avatar (when signed in) or Logo (when signed out) */}
         {avatarUrl ? (
           <div
-            className="p-[2.5px] rounded-full flex-shrink-0"
+            className="p-[2.5px] rounded-full flex-shrink-0 pointer-events-auto"
             style={{
               background: 'linear-gradient(135deg, #ea580c 0%, #f97316 48%, #fbbf24 100%)',
               boxShadow: '0 0 14px rgba(249, 115, 22, 0.55), 0 0 26px rgba(234, 88, 12, 0.28)',
@@ -56,7 +56,7 @@ export function Header() {
         )}
 
         {/* Right Side Actions - WhatsApp and Menu pinned together */}
-        <div className="flex items-center gap-2 sm:gap-3">
+        <div className="flex items-center gap-2 sm:gap-3 pointer-events-auto">
           {/* WhatsApp Icon Button - Small & Clean */}
           <a
             href="https://wa.me/972542021618"
