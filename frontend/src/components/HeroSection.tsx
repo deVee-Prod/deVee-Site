@@ -56,8 +56,8 @@ export function HeroSection() {
           className="w-full h-full will-change-transform"
           style={{
             transform: parallax.active
-              ? `scale(1.055) translate3d(${parallax.x.toFixed(1)}px, ${(40 + parallax.y).toFixed(1)}px, 0)`
-              : 'scale(1.03) translate3d(0, 40px, 0)',
+              ? `scale(1.055) translate3d(${parallax.x.toFixed(1)}px, ${(28 + parallax.y).toFixed(1)}px, 0)`
+              : 'scale(1.03) translate3d(0, 28px, 0)',
             transition: 'transform 0.25s ease-out',
           }}
         >
