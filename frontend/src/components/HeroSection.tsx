@@ -3,21 +3,21 @@ import { HeroParticles } from './HeroParticles';
 
 export function HeroSection() {
   const heroRef = useRef<HTMLElement>(null);
-  const [motion, setMotion] = useState({ nx: 0, ny: 0, active: false });
+  const [parallax, setParallax] = useState({ x: 0, y: 0, active: false });
 
   const notifyParticles = useCallback((hovering: boolean) => {
     const canvas = heroRef.current?.querySelector('canvas') as any;
     if (canvas?.__setHover) canvas.__setHover(hovering);
   }, []);
 
-  /* ---- Multi-plane 3D Parallax + Subtle Foreground Perspective Tilt ---- */
+  /* ---- Subtle desktop mouse parallax ---- */
   const handleMouseMove = useCallback((e: React.MouseEvent<HTMLElement>) => {
     const el = heroRef.current;
     if (!el || window.innerWidth < 768) return;
     const rect = el.getBoundingClientRect();
     const nx = (e.clientX - rect.left) / rect.width - 0.5;
     const ny = (e.clientY - rect.top) / rect.height - 0.5;
-    setMotion({ nx, ny, active: true });
+    setParallax({ x: -nx * 14, y: -ny * 8, active: true });
   }, []);
 
   const handleMouseEnter = useCallback(() => {
@@ -25,7 +25,7 @@ export function HeroSection() {
   }, [notifyParticles]);
 
   const handleMouseLeave = useCallback(() => {
-    setMotion({ nx: 0, ny: 0, active: false });
+    setParallax({ x: 0, y: 0, active: false });
     notifyParticles(false);
   }, [notifyParticles]);
 
@@ -37,47 +37,33 @@ export function HeroSection() {
       onMouseLeave={handleMouseLeave}
       className="relative -mt-[72px] sm:-mt-[88px] flex flex-col items-center justify-center min-h-[100svh] md:min-h-[96vh] overflow-hidden"
     >
-      {/* MOBILE (< md): Dual-layer 9:16 3D depth (optical bokeh wall + rim glow + sharp foreground popping forward) */}
-      <div className="hero-mobile-mask md:hidden absolute inset-0 pointer-events-none select-none overflow-hidden">
+      {/* MOBILE (< md): Full-bleed high-res 9:16 portrait flush to y=0 behind Header */}
+      <div className="md:hidden absolute inset-0 pointer-events-none select-none overflow-hidden">
         <img
-          src="/deVee-hero-mob-bg-v14.jpg"
-          alt=""
-          width="768"
-          height="1376"
-          fetchPriority="high"
-          loading="eager"
-          className="absolute inset-0 w-full h-full object-cover object-[50%_42%] scale-[1.06] origin-bottom"
-        />
-        <div className="hero-studio-rim absolute inset-0 pointer-events-none" aria-hidden="true" />
-        <img
-          src="/deVee-hero-mob-fg-v14.png"
+          src="/deVee-hero-mobile-v12.jpg"
           alt="deVee"
           width="768"
           height="1376"
           fetchPriority="high"
           loading="eager"
-          className="hero-fg-depth absolute inset-0 w-full h-full object-cover object-[50%_42%] scale-[1.06] origin-bottom"
+          className="hero-mobile-mask w-full h-full object-cover object-[50%_42%] scale-[1.06] origin-bottom"
         />
       </div>
 
-      {/* DESKTOP (md+): Multi-plane 3D studio stage — recessed wall + spotlight behind subject + crisp foreground floating forward */}
-      <div
-        className="hero-desktop-stage hidden md:block absolute inset-0 pointer-events-none select-none overflow-hidden"
-        style={{ perspective: '1000px' }}
-      >
-        {/* Background Plane (recessed slightly backward, moves opposite cursor) */}
+      {/* DESKTOP (md+): Soft elliptical studio spotlight shifted gracefully lower with top/bottom/side dissolve */}
+      <div className="hero-desktop-stage hidden md:block absolute inset-0 pointer-events-none select-none overflow-hidden">
         <div
-          className="absolute inset-0 will-change-transform"
+          className="w-full h-full will-change-transform"
           style={{
-            transform: motion.active
-              ? `scale(1.11) translate3d(${(-motion.nx * 14).toFixed(1)}px, ${(30 - motion.ny * 8).toFixed(1)}px, 0)`
+            transform: parallax.active
+              ? `scale(1.12) translate3d(${parallax.x.toFixed(1)}px, ${(30 + parallax.y).toFixed(1)}px, 0)`
               : 'scale(1.10) translate3d(0, 30px, 0)',
-            transition: 'transform 0.28s ease-out',
+            transition: 'transform 0.25s ease-out',
           }}
         >
           <img
-            src="/deVee-hero-desktop-bg-v14.jpg"
-            alt=""
+            src="/deVee-hero-desktop-v13.jpg"
+            alt="deVee"
             width="1376"
             height="768"
             fetchPriority="high"
@@ -85,32 +71,7 @@ export function HeroSection() {
             className="w-full h-full object-cover object-[50%_42%]"
           />
         </div>
-
-        {/* Studio Spotlight & Rim Glow positioned BEHIND foreground subject so center stays sculpted & bright */}
         <div className="hero-desktop-spotlight absolute inset-0 pointer-events-none" aria-hidden="true" />
-        <div className="hero-studio-rim absolute inset-0 pointer-events-none" aria-hidden="true" />
-
-        {/* Foreground Subject Plane (sharp focus + cast studio shadow + 3D forward pop & subtle tilt) */}
-        <div
-          className="absolute inset-0 will-change-transform"
-          style={{
-            transform: motion.active
-              ? `scale(1.125) translate3d(${(motion.nx * 20).toFixed(1)}px, ${(30 + motion.ny * 10).toFixed(1)}px, 0) rotateY(${(motion.nx * 5.5).toFixed(2)}deg) rotateX(${(-motion.ny * 3.5).toFixed(2)}deg)`
-              : 'scale(1.105) translate3d(0, 30px, 0) rotateY(0deg) rotateX(0deg)',
-            transition: 'transform 0.22s ease-out',
-            transformStyle: 'preserve-3d',
-          }}
-        >
-          <img
-            src="/deVee-hero-desktop-fg-v14.png"
-            alt="deVee"
-            width="1376"
-            height="768"
-            fetchPriority="high"
-            loading="eager"
-            className="hero-fg-depth w-full h-full object-cover object-[50%_42%]"
-          />
-        </div>
       </div>
 
       {/* 3D Dust Particles */}
