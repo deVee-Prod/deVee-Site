@@ -35,9 +35,9 @@ export function HeroSection() {
   return (
     <section
       ref={heroRef}
-      className="relative -mt-[60px] sm:-mt-[80px] md:mt-0 flex flex-col items-center justify-center min-h-[100svh] md:min-h-[85vh] md:pt-14 pb-0 md:px-6 overflow-hidden"
+      className="relative -mt-[72px] sm:-mt-[88px] md:mt-0 flex flex-col items-center justify-center min-h-[100svh] md:min-h-[85vh] md:pt-14 pb-0 md:px-6 overflow-hidden"
     >
-      {/* MOBILE (< md): Full-bleed high-res 9:16 portrait starting from y=0 behind Header */}
+      {/* MOBILE (< md): Full-bleed high-res 9:16 portrait flush to y=0 behind Header */}
       <div className="md:hidden absolute inset-0 pointer-events-none select-none overflow-hidden">
         <img
           src="/deVee-hero-mobile-v12.jpg"
@@ -46,10 +46,54 @@ export function HeroSection() {
           height="1376"
           fetchPriority="high"
           loading="eager"
-          className="hero-mobile-mask w-full h-full object-cover object-[50%_38%]"
+          className="hero-mobile-mask w-full h-full object-cover object-[50%_42%] scale-[1.06] origin-bottom"
         />
-        <div className="hero-mobile-vignette absolute inset-0 pointer-events-none" aria-hidden="true" />
       </div>
+
+      {/* MOBILE (< md): New Single release glass card sitting cleanly between Header and Venetian blinds */}
+      <button
+        type="button"
+        dir="ltr"
+        onClick={() => {
+          const target = document.getElementById('discography') ?? document.getElementById('releases');
+          target?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }}
+        className="md:hidden absolute top-[88px] sm:top-[108px] left-1/2 -translate-x-1/2 z-20 inline-flex items-center gap-3 pl-2 pr-3.5 py-2 rounded-2xl bg-black/45 backdrop-blur-md border border-white/15 shadow-[0_14px_34px_rgba(0,0,0,0.55),inset_0_1px_0_rgba(255,255,255,0.14)] active:scale-[0.98] transition-all duration-200 max-w-[calc(100vw-2rem)] cursor-pointer"
+        aria-label="Listen to Love's On Fire by ZOHAR feat. deVee"
+      >
+        <img
+          src="/covers/loves-on-fire.jpg"
+          alt="Love's On Fire cover"
+          width="44"
+          height="44"
+          loading="eager"
+          className="w-11 h-11 rounded-[10px] object-cover ring-1 ring-white/15 flex-shrink-0"
+        />
+        <div className="flex flex-col text-left min-w-0">
+          <span className="inline-flex items-center gap-1.5 text-[9px] uppercase tracking-[0.22em] font-semibold text-orange-400/95">
+            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 shadow-[0_0_8px_rgba(249,115,22,0.9)] animate-pulse" aria-hidden="true" />
+            New Release
+          </span>
+          <span className="text-[13px] font-bold text-white leading-tight mt-0.5 whitespace-nowrap">
+            Love&apos;s On Fire <span className="font-normal text-white/75">is Out!</span>
+          </span>
+          <span className="text-[10.5px] text-white/55 leading-tight mt-0.5 whitespace-nowrap">
+            ZOHAR (feat. deVee)
+          </span>
+        </div>
+        <svg
+          viewBox="0 0 20 20"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="1.8"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          className="w-4 h-4 text-white/50 flex-shrink-0 ml-0.5"
+          aria-hidden="true"
+        >
+          <path d="M7.5 5l5 5-5 5" />
+        </svg>
+      </button>
 
       {/* 3D Dust Particles */}
       <HeroParticles />

@@ -406,6 +406,7 @@ export function VideoSection() {
         {/* 3D VINYL & ALBUM COVERFLOW SHOWCASE (All 8 Releases)            */}
         {/* ─────────────────────────────────────────────────────────────── */}
         <div
+          id="discography"
           role="region"
           aria-roledescription="carousel"
           aria-label="Discography releases"
