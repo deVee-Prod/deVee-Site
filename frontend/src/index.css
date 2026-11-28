@@ -1022,9 +1022,6 @@ main#main-content:focus-visible {
   color: transparent;
 }
 
-.hero-whisper {
-  position: relative;
-}
 .hero-whisper::after {
   content: '';
   position: absolute;
