@@ -50,14 +50,14 @@ export function HeroSection() {
         />
       </div>
 
-      {/* DESKTOP (md+): Full-bleed widescreen 16:9 portrait with intelligent elliptical studio spotlight & seamless bottom dissolve */}
+      {/* DESKTOP (md+): Soft elliptical studio spotlight shifted gracefully lower with top/bottom/side dissolve */}
       <div className="hero-desktop-stage hidden md:block absolute inset-0 pointer-events-none select-none overflow-hidden">
         <div
           className="w-full h-full will-change-transform"
           style={{
             transform: parallax.active
-              ? `scale(1.055) translate3d(${parallax.x.toFixed(1)}px, ${parallax.y.toFixed(1)}px, 0)`
-              : 'scale(1.03) translate3d(0, 0, 0)',
+              ? `scale(1.055) translate3d(${parallax.x.toFixed(1)}px, ${(40 + parallax.y).toFixed(1)}px, 0)`
+              : 'scale(1.03) translate3d(0, 40px, 0)',
             transition: 'transform 0.25s ease-out',
           }}
         >
@@ -68,7 +68,7 @@ export function HeroSection() {
             height="768"
             fetchPriority="high"
             loading="eager"
-            className="w-full h-full object-cover object-[50%_42%]"
+            className="hero-desktop-img-fade w-full h-full object-cover object-[50%_42%]"
           />
         </div>
         <div className="hero-desktop-spotlight absolute inset-0 pointer-events-none" aria-hidden="true" />
@@ -78,7 +78,7 @@ export function HeroSection() {
       <HeroParticles />
 
       {/* Scroll indicator anchored cleanly in the bottom fade (mobile & desktop) */}
-      <div className="absolute bottom-7 sm:bottom-9 left-1/2 -translate-x-1/2 z-20 flex flex-col items-center pointer-events-none">
+      <div className="absolute bottom-7 md:bottom-4 left-1/2 -translate-x-1/2 z-20 flex flex-col items-center pointer-events-none">
         <div className="w-5 h-8 sm:w-6 sm:h-10 border-2 border-white/30 rounded-full flex items-start justify-center p-1.5 sm:p-2 animate-bounce opacity-70">
           <div className="w-1 h-2 sm:w-1.5 sm:h-3 bg-orange-500 rounded-full" />
         </div>
