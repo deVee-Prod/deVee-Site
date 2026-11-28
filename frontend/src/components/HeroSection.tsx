@@ -40,7 +40,7 @@ export function HeroSection() {
       {/* MOBILE (< md): Full-bleed high-res 9:16 portrait starting from y=0 behind Header */}
       <div className="md:hidden absolute inset-0 pointer-events-none select-none overflow-hidden">
         <img
-          src="/deVee-hero-mobile-v10.jpg"
+          src="/deVee-hero-mobile-v11.jpg"
           alt="deVee"
           width="768"
           height="1376"
