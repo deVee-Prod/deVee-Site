@@ -40,13 +40,13 @@ export function HeroSection() {
       {/* MOBILE (< md): Full-bleed high-res 9:16 portrait starting from y=0 behind Header */}
       <div className="md:hidden absolute inset-0 pointer-events-none select-none overflow-hidden">
         <img
-          src="/deVee-hero-mobile-v7.jpg"
+          src="/deVee-hero-mobile-v8.jpg"
           alt="deVee"
           width="768"
           height="1376"
           fetchPriority="high"
           loading="eager"
-          className="hero-mobile-mask w-full h-full object-cover object-[50%_42%]"
+          className="hero-mobile-mask w-full h-full object-cover object-[50%_38%]"
         />
         <div className="hero-mobile-vignette absolute inset-0 pointer-events-none" aria-hidden="true" />
       </div>
