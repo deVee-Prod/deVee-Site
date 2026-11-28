@@ -3,21 +3,27 @@ import { HeroParticles } from './HeroParticles';
 
 export function HeroSection() {
   const heroRef = useRef<HTMLElement>(null);
-  const [parallax, setParallax] = useState({ x: 0, y: 0, active: false });
+  const [motion, setMotion] = useState({ rx: 0, ry: 0, tx: 0, ty: 0, active: false });
 
   const notifyParticles = useCallback((hovering: boolean) => {
     const canvas = heroRef.current?.querySelector('canvas') as any;
     if (canvas?.__setHover) canvas.__setHover(hovering);
   }, []);
 
-  /* ---- Subtle desktop mouse parallax ---- */
+  /* ---- Subtle desktop 3D tilt + parallax ---- */
   const handleMouseMove = useCallback((e: React.MouseEvent<HTMLElement>) => {
     const el = heroRef.current;
     if (!el || window.innerWidth < 768) return;
     const rect = el.getBoundingClientRect();
     const nx = (e.clientX - rect.left) / rect.width - 0.5;
     const ny = (e.clientY - rect.top) / rect.height - 0.5;
-    setParallax({ x: -nx * 16, y: -ny * 10, active: true });
+    setMotion({
+      ry: nx * 10,
+      rx: -ny * 7,
+      tx: -nx * 14,
+      ty: -ny * 8,
+      active: true,
+    });
   }, []);
 
   const handleMouseEnter = useCallback(() => {
@@ -25,7 +31,7 @@ export function HeroSection() {
   }, [notifyParticles]);
 
   const handleMouseLeave = useCallback(() => {
-    setParallax({ x: 0, y: 0, active: false });
+    setMotion({ rx: 0, ry: 0, tx: 0, ty: 0, active: false });
     notifyParticles(false);
   }, [notifyParticles]);
 
@@ -35,28 +41,31 @@ export function HeroSection() {
       onMouseMove={handleMouseMove}
       onMouseEnter={handleMouseEnter}
       onMouseLeave={handleMouseLeave}
-      className="relative flex flex-col items-center justify-center min-h-[calc(100svh-60px)] md:min-h-[85vh] overflow-hidden"
+      className="relative -mt-[60px] sm:-mt-[80px] flex flex-col items-center justify-center min-h-[100svh] md:min-h-[92vh] overflow-hidden"
     >
-      {/* Full-bleed Widescreen Venetian-Blinds Portrait */}
-      <div className="absolute inset-0 flex items-center justify-center pointer-events-none select-none">
-        <div className="relative w-full h-full md:max-w-[1220px] overflow-hidden">
+      {/* Full-bleed Studio Portrait flowing seamlessly behind the Header */}
+      <div
+        className="absolute inset-0 flex items-center justify-center pointer-events-none select-none"
+        style={{ perspective: '1100px' }}
+      >
+        <div className="relative w-full h-full md:max-w-[1000px] overflow-hidden">
           <div
             className="w-full h-full will-change-transform"
             style={{
-              transform: parallax.active
-                ? `scale(1.035) translate3d(${parallax.x.toFixed(1)}px, ${parallax.y.toFixed(1)}px, 0)`
-                : 'scale(1) translate3d(0, 0, 0)',
-              transition: 'transform 0.25s ease-out',
+              transform: motion.active
+                ? `rotateX(${motion.rx.toFixed(2)}deg) rotateY(${motion.ry.toFixed(2)}deg) scale(1.045) translate3d(${motion.tx.toFixed(1)}px, ${motion.ty.toFixed(1)}px, 0)`
+                : 'rotateX(0deg) rotateY(0deg) scale(1) translate3d(0, 0, 0)',
+              transition: 'transform 0.22s ease-out',
             }}
           >
             <img
-              src="/deVee-hero-v5.jpg"
+              src="/deVee-hero-v6.jpg"
               alt="deVee"
-              width="1376"
-              height="768"
+              width="1171"
+              height="901"
               fetchPriority="high"
               loading="eager"
-              className="hero-blinds-mask w-full h-full object-cover object-[50%_42%] scale-[1.04] md:scale-100"
+              className="hero-blinds-mask w-full h-full object-cover object-[52%_44%] md:object-[52%_36%]"
             />
           </div>
           <div className="hero-blinds-vignette absolute inset-0 pointer-events-none" aria-hidden="true" />

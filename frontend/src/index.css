@@ -969,39 +969,39 @@ main#main-content:focus-visible {
   }
 }
 
-/* ── Widescreen Venetian-Blinds Hero Feathering ── */
+/* ── Widescreen Venetian-Blinds Hero Feathering (bleeds smoothly behind Header) ── */
 .hero-blinds-mask {
   -webkit-mask-image:
-    linear-gradient(to right, transparent 0%, black 16%, black 84%, transparent 100%),
-    linear-gradient(to bottom, transparent 0%, black 18%, black 76%, transparent 100%);
+    linear-gradient(to right, transparent 0%, black 20%, black 80%, transparent 100%),
+    linear-gradient(to bottom, black 0%, black 76%, transparent 100%);
   -webkit-mask-composite: source-in;
   mask-image:
-    linear-gradient(to right, transparent 0%, black 16%, black 84%, transparent 100%),
-    linear-gradient(to bottom, transparent 0%, black 18%, black 76%, transparent 100%);
+    linear-gradient(to right, transparent 0%, black 20%, black 80%, transparent 100%),
+    linear-gradient(to bottom, black 0%, black 76%, transparent 100%);
   mask-composite: intersect;
 }
 
 .hero-blinds-vignette {
   background:
-    linear-gradient(to bottom, rgba(0, 0, 0, 0.7) 0%, transparent 24%, transparent 68%, rgba(0, 0, 0, 0.96) 100%),
-    linear-gradient(to right, rgba(0, 0, 0, 0.78) 0%, transparent 18%, transparent 82%, rgba(0, 0, 0, 0.78) 100%);
+    linear-gradient(to bottom, rgba(0, 0, 0, 0.38) 0%, transparent 18%, transparent 66%, rgba(0, 0, 0, 0.96) 100%),
+    linear-gradient(to right, rgba(0, 0, 0, 0.84) 0%, transparent 22%, transparent 78%, rgba(0, 0, 0, 0.84) 100%);
 }
 
 @media (max-width: 767px) {
   .hero-blinds-mask {
     -webkit-mask-image:
-      linear-gradient(to right, transparent 0%, black 6%, black 94%, transparent 100%),
-      linear-gradient(to bottom, transparent 0%, black 14%, black 72%, transparent 100%);
+      linear-gradient(to right, transparent 0%, black 5%, black 95%, transparent 100%),
+      linear-gradient(to bottom, black 0%, black 74%, transparent 100%);
     -webkit-mask-composite: source-in;
     mask-image:
-      linear-gradient(to right, transparent 0%, black 6%, black 94%, transparent 100%),
-      linear-gradient(to bottom, transparent 0%, black 14%, black 72%, transparent 100%);
+      linear-gradient(to right, transparent 0%, black 5%, black 95%, transparent 100%),
+      linear-gradient(to bottom, black 0%, black 74%, transparent 100%);
     mask-composite: intersect;
   }
 
   .hero-blinds-vignette {
     background:
-      linear-gradient(to bottom, rgba(0, 0, 0, 0.68) 0%, transparent 22%, transparent 62%, rgba(0, 0, 0, 0.98) 100%),
-      linear-gradient(to right, rgba(0, 0, 0, 0.28) 0%, transparent 12%, transparent 88%, rgba(0, 0, 0, 0.28) 100%);
+      linear-gradient(to bottom, rgba(0, 0, 0, 0.34) 0%, transparent 18%, transparent 62%, rgba(0, 0, 0, 0.98) 100%),
+      linear-gradient(to right, rgba(0, 0, 0, 0.24) 0%, transparent 10%, transparent 90%, rgba(0, 0, 0, 0.24) 100%);
   }
 }
