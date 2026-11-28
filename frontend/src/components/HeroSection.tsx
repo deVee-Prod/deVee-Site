@@ -56,8 +56,8 @@ export function HeroSection() {
           className="w-full h-full will-change-transform"
           style={{
             transform: parallax.active
-              ? `scale(1.055) translate3d(${parallax.x.toFixed(1)}px, ${(28 + parallax.y).toFixed(1)}px, 0)`
-              : 'scale(1.03) translate3d(0, 28px, 0)',
+              ? `scale(1.12) translate3d(${parallax.x.toFixed(1)}px, ${(30 + parallax.y).toFixed(1)}px, 0)`
+              : 'scale(1.10) translate3d(0, 30px, 0)',
             transition: 'transform 0.25s ease-out',
           }}
         >
@@ -68,7 +68,7 @@ export function HeroSection() {
             height="768"
             fetchPriority="high"
             loading="eager"
-            className="hero-desktop-img-fade w-full h-full object-cover object-[50%_42%]"
+            className="w-full h-full object-cover object-[50%_42%]"
           />
         </div>
         <div className="hero-desktop-spotlight absolute inset-0 pointer-events-none" aria-hidden="true" />
