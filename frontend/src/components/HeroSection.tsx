@@ -50,14 +50,14 @@ export function HeroSection() {
         />
       </div>
 
-      {/* DESKTOP (md+): Full-bleed widescreen 16:9 portrait flush to y=0 behind Header with matching bottom dissolve */}
-      <div className="hidden md:flex absolute inset-0 items-center justify-center pointer-events-none select-none overflow-hidden">
+      {/* DESKTOP (md+): Full-bleed widescreen 16:9 portrait with intelligent elliptical studio spotlight & seamless bottom dissolve */}
+      <div className="hero-desktop-stage hidden md:block absolute inset-0 pointer-events-none select-none overflow-hidden">
         <div
-          className="w-full h-full 2xl:max-w-[1680px] will-change-transform"
+          className="w-full h-full will-change-transform"
           style={{
             transform: parallax.active
-              ? `scale(1.035) translate3d(${parallax.x.toFixed(1)}px, ${parallax.y.toFixed(1)}px, 0)`
-              : 'scale(1.01) translate3d(0, 0, 0)',
+              ? `scale(1.055) translate3d(${parallax.x.toFixed(1)}px, ${parallax.y.toFixed(1)}px, 0)`
+              : 'scale(1.03) translate3d(0, 0, 0)',
             transition: 'transform 0.25s ease-out',
           }}
         >
@@ -68,9 +68,10 @@ export function HeroSection() {
             height="768"
             fetchPriority="high"
             loading="eager"
-            className="hero-desktop-mask w-full h-full object-cover object-[50%_42%]"
+            className="w-full h-full object-cover object-[50%_42%]"
           />
         </div>
+        <div className="hero-desktop-spotlight absolute inset-0 pointer-events-none" aria-hidden="true" />
       </div>
 
       {/* 3D Dust Particles */}

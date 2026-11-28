@@ -969,9 +969,8 @@ main#main-content:focus-visible {
   }
 }
 
-/* ── Full-Bleed Hero Feathering (starts flush at y=0 behind Header, dissolves smoothly through black shirt into site bg) ── */
-.hero-mobile-mask,
-.hero-desktop-mask {
+/* ── Mobile Hero Bottom Dissolve (starts flush at y=0 behind Header) ── */
+.hero-mobile-mask {
   -webkit-mask-image: linear-gradient(
     to bottom,
     black 0%,
@@ -994,33 +993,43 @@ main#main-content:focus-visible {
   );
 }
 
-@media (min-width: 1536px) {
-  .hero-desktop-mask {
-    -webkit-mask-image:
-      linear-gradient(to right, transparent 0%, black 7%, black 93%, transparent 100%),
-      linear-gradient(
-        to bottom,
-        black 0%,
-        black 56%,
-        rgba(0, 0, 0, 0.88) 65%,
-        rgba(0, 0, 0, 0.62) 74%,
-        rgba(0, 0, 0, 0.30) 84%,
-        rgba(0, 0, 0, 0.08) 93%,
-        transparent 100%
-      );
-    -webkit-mask-composite: source-in;
-    mask-image:
-      linear-gradient(to right, transparent 0%, black 7%, black 93%, transparent 100%),
-      linear-gradient(
-        to bottom,
-        black 0%,
-        black 56%,
-        rgba(0, 0, 0, 0.88) 65%,
-        rgba(0, 0, 0, 0.62) 74%,
-        rgba(0, 0, 0, 0.30) 84%,
-        rgba(0, 0, 0, 0.08) 93%,
-        transparent 100%
-      );
-    mask-composite: intersect;
-  }
+/* ── Desktop Intelligent Cinema Spotlight + Seamless Bottom Dissolve ── */
+.hero-desktop-stage {
+  -webkit-mask-image: linear-gradient(
+    to bottom,
+    black 0%,
+    black 72%,
+    rgba(0, 0, 0, 0.85) 80%,
+    rgba(0, 0, 0, 0.48) 88%,
+    rgba(0, 0, 0, 0.14) 95%,
+    transparent 100%
+  );
+  mask-image: linear-gradient(
+    to bottom,
+    black 0%,
+    black 72%,
+    rgba(0, 0, 0, 0.85) 80%,
+    rgba(0, 0, 0, 0.48) 88%,
+    rgba(0, 0, 0, 0.14) 95%,
+    transparent 100%
+  );
+}
+
+.hero-desktop-spotlight {
+  background:
+    radial-gradient(
+      ellipse 56% 74% at 50% 42%,
+      rgba(0, 0, 0, 0) 0%,
+      rgba(0, 0, 0, 0) 42%,
+      rgba(0, 0, 0, 0.28) 64%,
+      rgba(0, 0, 0, 0.66) 82%,
+      rgba(0, 0, 0, 0.92) 100%
+    ),
+    linear-gradient(
+      to bottom,
+      rgba(0, 0, 0, 0) 0%,
+      rgba(0, 0, 0, 0) 60%,
+      rgba(0, 0, 0, 0.55) 78%,
+      rgba(0, 0, 0, 0.94) 94%
+    );
 }
