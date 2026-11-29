@@ -18,6 +18,8 @@ export function Header() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [avatarUrl, setAvatarUrl] = useState<string | null>(null);
   const [activeNav, setActiveNav] = useState<NavKey>(getActiveNavFromPath);
+  const [hoveredNav, setHoveredNav] = useState<NavKey | null>(null);
+  const highlightedNav = hoveredNav ?? activeNav;
 
   useEffect(() => {
     const syncActive = () => {
@@ -81,6 +83,7 @@ export function Header() {
   };
 
   const scrollToSection = (id: string, key: NavKey) => {
+    setHoveredNav(null);
     setActiveNav(key);
     const el = document.getElementById(id);
     if (el) {
@@ -110,19 +113,19 @@ export function Header() {
   }, []);
 
   const getItemClass = (key: NavKey) => {
-    const isActive = activeNav === key;
-    if (isActive) {
+    const isHighlighted = highlightedNav === key;
+    if (isHighlighted) {
       return 'group inline-flex items-center gap-2.5 text-[15px] leading-none tracking-[0.02em] text-white -translate-y-[1px] [filter:drop-shadow(0_4px_10px_rgba(0,0,0,0.85))_drop-shadow(0_0_12px_rgba(255,255,255,0.24))] transition-all duration-200 cursor-pointer';
     }
-    return 'group inline-flex items-center gap-2.5 text-[15px] leading-none tracking-[0.02em] text-white/45 hover:text-white/90 hover:-translate-y-[1px] transition-all duration-200 cursor-pointer';
+    return 'group inline-flex items-center gap-2.5 text-[15px] leading-none tracking-[0.02em] text-white/45 transition-all duration-200 cursor-pointer';
   };
 
   const getIconClass = (key: NavKey, sizeClass: string) => {
-    const isActive = activeNav === key;
+    const isHighlighted = highlightedNav === key;
     return `${sizeClass} shrink-0 transition-all duration-200 ${
-      isActive
-        ? 'text-white'
-        : 'text-white/50 group-hover:text-white group-hover:scale-110'
+      isHighlighted
+        ? 'text-white scale-[1.06]'
+        : 'text-white/50'
     }`;
   };
 
@@ -159,10 +162,11 @@ export function Header() {
             />
           )}
 
-          {/* Center Desktop Navigation Bar (clean floating active Home with depth shadow, no pill; dimmed inactive items) */}
+          {/* Center Desktop Navigation Bar (spotlight transfers smoothly on hover, returns to active/Home on leave) */}
           <nav
             dir="ltr"
             aria-label="Primary navigation"
+            onMouseLeave={() => setHoveredNav(null)}
             style={{
               fontFamily: "'Montserrat Nav', 'Montserrat', sans-serif",
               fontWeight: 560,
@@ -172,6 +176,7 @@ export function Header() {
             <button
               type="button"
               onClick={handleHomeClick}
+              onMouseEnter={() => setHoveredNav('home')}
               aria-current={activeNav === 'home' ? 'page' : undefined}
               className={getItemClass('home')}
             >
@@ -191,6 +196,7 @@ export function Header() {
             <button
               type="button"
               onClick={() => scrollToSection('releases', 'releases')}
+              onMouseEnter={() => setHoveredNav('releases')}
               aria-current={activeNav === 'releases' ? 'page' : undefined}
               className={getItemClass('releases')}
             >
@@ -210,6 +216,7 @@ export function Header() {
             <button
               type="button"
               onClick={() => scrollToSection('utilities', 'tools')}
+              onMouseEnter={() => setHoveredNav('tools')}
               aria-current={activeNav === 'tools' ? 'page' : undefined}
               className={getItemClass('tools')}
             >
@@ -229,6 +236,7 @@ export function Header() {
             <button
               type="button"
               onClick={() => scrollToSection('plugins', 'plugins')}
+              onMouseEnter={() => setHoveredNav('plugins')}
               aria-current={activeNav === 'plugins' ? 'page' : undefined}
               className={getItemClass('plugins')}
             >
