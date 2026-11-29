@@ -77,9 +77,9 @@ export function HeroSection() {
       {/* 3D Dust Particles */}
       <HeroParticles />
 
-      {/* Floating Spinning Vinyl + Clean White Caption (Mobile & Desktop, dead-center above scroll mouse) */}
+      {/* Floating Spinning Vinyl on Side + Clean White Caption (Mobile & Desktop, above scroll mouse) */}
       <div
-        className="absolute bottom-[78px] md:bottom-[86px] left-1/2 z-20 will-change-transform"
+        className="absolute bottom-[78px] md:bottom-[90px] left-1/2 z-20 will-change-transform"
         style={{
           transform: parallax.active
             ? `translate3d(calc(-50% + ${(parallax.x * 0.25).toFixed(1)}px), ${(parallax.y * 0.25).toFixed(1)}px, 0)`
@@ -94,20 +94,16 @@ export function HeroSection() {
             const target = document.getElementById('discography') ?? document.getElementById('releases');
             target?.scrollIntoView({ behavior: 'smooth', block: 'center' });
           }}
-          style={{
-            fontFamily: "'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif",
-            fontWeight: 500,
-          }}
-          className="hero-release-float group flex flex-col items-center gap-2 md:gap-2.5 px-2 py-1 cursor-pointer whitespace-nowrap antialiased"
+          className="hero-release-float group inline-flex items-center gap-2.5 md:gap-3 px-2 py-1 cursor-pointer whitespace-nowrap antialiased"
           aria-label="Listen to Love's On Fire by ZOHAR feat. deVee"
         >
-          {/* Spinning collectible vinyl disc */}
-          <div className="hero-whisper-cover relative w-9 h-9 md:w-11 md:h-11 rounded-full ring-1 ring-white/30 group-hover:ring-white/60 group-hover:scale-105 transition-all duration-300 overflow-hidden shrink-0">
+          {/* Spinning collectible vinyl disc on the side */}
+          <div className="hero-whisper-cover relative w-6 h-6 md:w-7 md:h-7 rounded-full ring-1 ring-white/30 group-hover:ring-white/60 group-hover:scale-105 transition-all duration-300 overflow-hidden shrink-0">
             <img
               src="/covers/loves-on-fire.jpg"
               alt="Love's On Fire"
-              width="44"
-              height="44"
+              width="28"
+              height="28"
               loading="eager"
               className="hero-vinyl-spin w-full h-full object-cover rounded-full"
             />
@@ -122,13 +118,13 @@ export function HeroSection() {
             />
             {/* Center vinyl spindle hole */}
             <div
-              className="absolute inset-0 m-auto w-2 h-2 md:w-2.5 md:h-2.5 rounded-full bg-[#09090b] ring-1 ring-white/45 pointer-events-none"
+              className="absolute inset-0 m-auto w-1.5 h-1.5 md:w-[7px] md:h-[7px] rounded-full bg-[#09090b] ring-1 ring-white/45 pointer-events-none"
               aria-hidden="true"
             />
           </div>
 
-          {/* Clean white caption centered beneath vinyl */}
-          <span className="hero-white-shimmer text-[12px] md:text-[13.5px] tracking-[0.02em] group-hover:text-white transition-colors">
+          {/* Previous site font (Montserrat) in clean shimmering white */}
+          <span className="hero-white-shimmer text-[11.5px] md:text-[13px] tracking-[0.04em] md:tracking-[0.05em] group-hover:text-white transition-colors">
             Love&apos;s On Fire Out Now!
           </span>
         </button>
