@@ -110,7 +110,7 @@ export function HeroSection() {
           </span>
           <span className="w-[1px] h-2.5 md:h-3 bg-white/25 shrink-0" aria-hidden="true" />
           <span className="hero-silver-grad hero-silver-shimmer text-[10.5px] md:text-[12.5px] font-normal tracking-[0.04em] md:tracking-[0.06em]">
-            Out Now
+            Out Now!
           </span>
           <svg
             viewBox="0 0 16 16"
