@@ -222,45 +222,33 @@ export function Header() {
             >
               <svg
                 viewBox="0 0 24 24"
-                className={getIconClass('tools', 'w-[19.5px] h-[19.5px]')}
+                className={getIconClass('tools', 'w-[18.5px] h-[18.5px]')}
                 aria-hidden="true"
               >
                 <defs>
-                  <mask id="saturn-back-mask">
-                    <rect width="24" height="24" fill="white" />
-                    <circle cx="12" cy="12" r="6.8" fill="black" />
-                  </mask>
-                  <mask id="saturn-planet-mask">
+                  <mask id="tools-wrench-cut">
                     <rect width="24" height="24" fill="white" />
                     <path
-                      d="M 1.4 12 A 10.6 3.1 0 0 0 22.6 12"
-                      fill="none"
+                      d="M21.2 6.8a5.6 5.6 0 0 1-7.3 7.3l-6.8 6.8a2.1 2.1 0 1 1-3-3l6.8-6.8a5.6 5.6 0 0 1 7.3-7.3l-3.1 3.1 3 3 3.1-3.1z"
+                      fill="black"
                       stroke="black"
-                      strokeWidth="4"
-                      transform="rotate(-28 12 12)"
+                      strokeWidth="2.2"
+                      strokeLinejoin="round"
                     />
                   </mask>
                 </defs>
-                {/* Back half of ring tucked behind planet */}
+                {/* Screwdriver on opposite diagonal (\), cleanly masked where wrench crosses in front */}
+                <g mask="url(#tools-wrench-cut)" fill="currentColor">
+                  <g transform="rotate(-45 12 12)">
+                    <path d="M10.5 2.0h3.0l-0.45 3.2h-2.1L10.5 2.0z" />
+                    <rect x="11.15" y="4.8" width="1.7" height="8.8" />
+                    <rect x="9.75" y="13.2" width="4.5" height="8.6" rx="2.1" />
+                  </g>
+                </g>
+                {/* Solid wrench on primary diagonal (/) */}
                 <path
-                  d="M 1.4 12 A 10.6 3.1 0 0 1 22.6 12"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="2"
-                  strokeLinecap="round"
-                  transform="rotate(-28 12 12)"
-                  mask="url(#saturn-back-mask)"
-                />
-                {/* Solid planet sphere */}
-                <circle cx="12" cy="12" r="5.9" fill="currentColor" mask="url(#saturn-planet-mask)" />
-                {/* Front half of ring swooping cleanly across planet */}
-                <path
-                  d="M 1.4 12 A 10.6 3.1 0 0 0 22.6 12"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="2"
-                  strokeLinecap="round"
-                  transform="rotate(-28 12 12)"
+                  fill="currentColor"
+                  d="M21.2 6.8a5.6 5.6 0 0 1-7.3 7.3l-6.8 6.8a2.1 2.1 0 1 1-3-3l6.8-6.8a5.6 5.6 0 0 1 7.3-7.3l-3.1 3.1 3 3 3.1-3.1z"
                 />
               </svg>
               <span>Tools</span>
