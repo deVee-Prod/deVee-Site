@@ -115,9 +115,9 @@ export function Header() {
   const getItemClass = (key: NavKey) => {
     const isHighlighted = highlightedNav === key;
     if (isHighlighted) {
-      return 'group inline-flex items-center gap-2.5 text-[15px] leading-none tracking-[0.02em] text-white -translate-y-[1px] [filter:drop-shadow(0_4px_10px_rgba(0,0,0,0.85))_drop-shadow(0_0_12px_rgba(255,255,255,0.24))] transition-all duration-200 cursor-pointer';
+      return 'group inline-flex items-center gap-2.5 text-[16.5px] leading-none tracking-[0.02em] text-white -translate-y-[1px] [filter:drop-shadow(0_4px_10px_rgba(0,0,0,0.85))_drop-shadow(0_0_12px_rgba(255,255,255,0.24))] transition-all duration-200 cursor-pointer';
     }
-    return 'group inline-flex items-center gap-2.5 text-[15px] leading-none tracking-[0.02em] text-white/45 transition-all duration-200 cursor-pointer';
+    return 'group inline-flex items-center gap-2.5 text-[16.5px] leading-none tracking-[0.02em] text-white/45 transition-all duration-200 cursor-pointer';
   };
 
   const getIconClass = (key: NavKey, sizeClass: string) => {
@@ -171,7 +171,7 @@ export function Header() {
               fontFamily: "'Montserrat Nav', 'Montserrat', sans-serif",
               fontWeight: 560,
             }}
-            className="hidden md:flex items-center gap-8 lg:gap-11 absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-[calc(50%+1.5px)] pointer-events-auto antialiased"
+            className="hidden md:flex items-center gap-9 lg:gap-12 absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-[calc(50%+1.5px)] pointer-events-auto antialiased"
           >
             <button
               type="button"
@@ -182,7 +182,7 @@ export function Header() {
             >
               <svg
                 viewBox="0 0 24 24"
-                className={getIconClass('home', 'w-[17.5px] h-[17.5px]')}
+                className={getIconClass('home', 'w-[19.5px] h-[19.5px]')}
                 aria-hidden="true"
               >
                 <path
@@ -202,7 +202,7 @@ export function Header() {
             >
               <svg
                 viewBox="0 0 24 24"
-                className={getIconClass('releases', 'w-[18px] h-[18px]')}
+                className={getIconClass('releases', 'w-[20px] h-[20px]')}
                 aria-hidden="true"
               >
                 <circle cx="12" cy="12" r="10.5" fill="currentColor" />
@@ -222,7 +222,7 @@ export function Header() {
             >
               <svg
                 viewBox="0 0 24 24"
-                className={getIconClass('tools', 'w-[17px] h-[17px]')}
+                className={getIconClass('tools', 'w-[19px] h-[19px]')}
                 aria-hidden="true"
               >
                 <path
@@ -242,7 +242,7 @@ export function Header() {
             >
               <svg
                 viewBox="0 0 24 24"
-                className={getIconClass('plugins', 'w-[18px] h-[18px]')}
+                className={getIconClass('plugins', 'w-[20px] h-[20px]')}
                 aria-hidden="true"
               >
                 <rect x="3" y="4.5" width="18" height="2.8" rx="1.4" fill="currentColor" opacity="0.45" />
