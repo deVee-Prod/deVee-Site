@@ -1,4 +1,4 @@
-import { useRef, useState, useCallback, useMemo } from 'react';
+import { useRef, useState, useEffect, useCallback, useMemo } from 'react';
 import { HeroParticles } from './HeroParticles';
 
 function detectInAppBrowser(): boolean {
@@ -8,22 +8,39 @@ function detectInAppBrowser(): boolean {
 
 export function HeroSection() {
   const heroRef = useRef<HTMLElement>(null);
-  const [parallax, setParallax] = useState({ x: 0, y: 0, active: false });
   const isInAppBrowser = useMemo(() => detectInAppBrowser(), []);
+
+  /*
+   * Lock mobile hero height in px at initial mount (and only update on actual width / orientation
+   * change) so collapsing mobile browser toolbars (Chrome / Safari / Instagram) NEVER resize the
+   * hero mid-scroll and cause the portrait, mouse, or release link to zoom or jump.
+   */
+  const [lockedMobileHeight, setLockedMobileHeight] = useState<number | null>(() => {
+    if (typeof window === 'undefined' || window.innerWidth >= 768) return null;
+    return window.innerHeight;
+  });
+
+  useEffect(() => {
+    let lastWidth = window.innerWidth;
+    const onResize = () => {
+      const w = window.innerWidth;
+      if (w >= 768) {
+        if (lastWidth < 768) setLockedMobileHeight(null);
+        lastWidth = w;
+        return;
+      }
+      if (Math.abs(w - lastWidth) > 20) {
+        lastWidth = w;
+        setLockedMobileHeight(window.innerHeight);
+      }
+    };
+    window.addEventListener('resize', onResize, { passive: true });
+    return () => window.removeEventListener('resize', onResize);
+  }, []);
 
   const notifyParticles = useCallback((hovering: boolean) => {
     const canvas = heroRef.current?.querySelector('canvas') as any;
     if (canvas?.__setHover) canvas.__setHover(hovering);
-  }, []);
-
-  /* ---- Subtle desktop mouse parallax ---- */
-  const handleMouseMove = useCallback((e: React.MouseEvent<HTMLElement>) => {
-    const el = heroRef.current;
-    if (!el || window.innerWidth < 768) return;
-    const rect = el.getBoundingClientRect();
-    const nx = (e.clientX - rect.left) / rect.width - 0.5;
-    const ny = (e.clientY - rect.top) / rect.height - 0.5;
-    setParallax({ x: -nx * 14, y: -ny * 8, active: true });
   }, []);
 
   const handleMouseEnter = useCallback(() => {
@@ -31,16 +48,15 @@ export function HeroSection() {
   }, [notifyParticles]);
 
   const handleMouseLeave = useCallback(() => {
-    setParallax({ x: 0, y: 0, active: false });
     notifyParticles(false);
   }, [notifyParticles]);
 
   return (
     <section
       ref={heroRef}
-      onMouseMove={handleMouseMove}
       onMouseEnter={handleMouseEnter}
       onMouseLeave={handleMouseLeave}
+      style={lockedMobileHeight ? { height: `${lockedMobileHeight}px` } : undefined}
       className="relative -mt-[72px] sm:-mt-[88px] flex flex-col items-center justify-center min-h-[100svh] md:min-h-[96vh] overflow-hidden"
     >
       {/* MOBILE (< md): Full-bleed high-res 9:16 portrait flush to y=0 behind Header */}
@@ -56,16 +72,11 @@ export function HeroSection() {
         />
       </div>
 
-      {/* DESKTOP (md+): Soft elliptical studio spotlight shifted gracefully lower with top/bottom/side dissolve */}
+      {/* DESKTOP (md+): Rock-solid soft elliptical studio spotlight with top/bottom/side dissolve */}
       <div className="hero-desktop-stage hidden md:block absolute inset-0 pointer-events-none select-none overflow-hidden">
         <div
-          className="w-full h-full will-change-transform"
-          style={{
-            transform: parallax.active
-              ? `scale(1.12) translate3d(${parallax.x.toFixed(1)}px, ${(30 + parallax.y).toFixed(1)}px, 0)`
-              : 'scale(1.10) translate3d(0, 30px, 0)',
-            transition: 'transform 0.25s ease-out',
-          }}
+          className="w-full h-full"
+          style={{ transform: 'scale(1.10) translate3d(0, 30px, 0)' }}
         >
           <img
             src="/deVee-hero-desktop-v13.jpg"
@@ -83,19 +94,11 @@ export function HeroSection() {
       {/* 3D Dust Particles */}
       <HeroParticles />
 
-      {/* Floating minimal release whisper above scroll mouse — lifted safely for mobile & Instagram/TikTok in-app browsers */}
+      {/* Floating minimal release whisper above scroll mouse — rock-solid fixed position on mobile, Instagram & desktop */}
       <div
         className={`absolute ${
-          isInAppBrowser
-            ? 'bottom-[calc(128px+env(safe-area-inset-bottom,0px))]'
-            : 'bottom-[calc(100px+env(safe-area-inset-bottom,0px))]'
-        } md:bottom-[80px] left-1/2 z-20 will-change-transform`}
-        style={{
-          transform: parallax.active
-            ? `translate3d(calc(-50% + ${(parallax.x * 0.25).toFixed(1)}px), ${(parallax.y * 0.25).toFixed(1)}px, 0)`
-            : 'translate3d(-50%, 0, 0)',
-          transition: 'transform 0.3s ease-out',
-        }}
+          isInAppBrowser ? 'bottom-[132px]' : 'bottom-[106px]'
+        } md:bottom-[80px] left-1/2 -translate-x-1/2 z-20`}
       >
         <button
           type="button"
@@ -137,12 +140,10 @@ export function HeroSection() {
         </button>
       </div>
 
-      {/* Scroll indicator anchored cleanly in the bottom fade (safe-area + in-app browser aware on mobile) */}
+      {/* Scroll indicator anchored cleanly in the bottom fade */}
       <div
         className={`absolute ${
-          isInAppBrowser
-            ? 'bottom-[calc(78px+env(safe-area-inset-bottom,0px))]'
-            : 'bottom-[calc(50px+env(safe-area-inset-bottom,0px))]'
+          isInAppBrowser ? 'bottom-[82px]' : 'bottom-[56px]'
         } md:bottom-4 left-1/2 -translate-x-1/2 z-20 flex flex-col items-center pointer-events-none`}
       >
         <div className="hero-mouse-float w-5 h-8 sm:w-6 sm:h-10 border-2 border-white/30 rounded-full flex items-start justify-center p-1.5 sm:p-2 opacity-70">
