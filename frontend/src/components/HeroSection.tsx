@@ -79,7 +79,7 @@ export function HeroSection() {
 
       {/* Floating minimal release whisper above scroll mouse — identical layout on mobile & desktop, scaled proportionally */}
       <div
-        className="absolute bottom-[78px] md:bottom-[92px] left-1/2 z-20 will-change-transform"
+        className="absolute bottom-[78px] md:bottom-[80px] left-1/2 z-20 will-change-transform"
         style={{
           transform: parallax.active
             ? `translate3d(calc(-50% + ${(parallax.x * 0.25).toFixed(1)}px), ${(parallax.y * 0.25).toFixed(1)}px, 0)`
