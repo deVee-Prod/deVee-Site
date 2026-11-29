@@ -281,7 +281,7 @@ export function VideoSection() {
   }, []);
 
   return (
-    <section id="releases" className="relative pt-0 sm:pt-6 pb-0 z-20 overflow-hidden">
+    <section id="releases" className="relative pt-16 sm:pt-6 pb-0 z-20 overflow-hidden">
       <div className="container mx-auto max-w-6xl px-0 sm:px-6">
 
         {/* Header image */}
