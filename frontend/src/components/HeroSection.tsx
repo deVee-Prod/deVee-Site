@@ -102,52 +102,6 @@ export function HeroSection() {
       {/* 3D Dust Particles */}
       <HeroParticles />
 
-      {/* Floating minimal release whisper above scroll mouse — rock-solid fixed position on mobile, Instagram & desktop */}
-      <div
-        className={`absolute ${
-          isInAppBrowser ? 'bottom-[132px]' : 'bottom-[106px]'
-        } md:bottom-[80px] left-1/2 -translate-x-1/2 z-20`}
-      >
-        <button
-          type="button"
-          dir="ltr"
-          onClick={() => {
-            const target = document.getElementById('discography') ?? document.getElementById('releases');
-            target?.scrollIntoView({ behavior: 'smooth', block: 'center' });
-          }}
-          className="hero-release-float group inline-flex items-center gap-2 md:gap-3 px-2 py-1 md:py-1.5 cursor-pointer whitespace-nowrap antialiased"
-          aria-label="Listen to Love's On Fire by ZOHAR feat. deVee"
-        >
-          <img
-            src="/covers/loves-on-fire.jpg"
-            alt="Love's On Fire"
-            width="24"
-            height="24"
-            loading="eager"
-            className="hero-whisper-cover w-[18px] h-[18px] md:w-6 md:h-6 rounded-[4px] md:rounded-[6px] object-cover ring-1 ring-white/25 group-hover:scale-105 transition-transform duration-300 shrink-0"
-          />
-          <span className="text-[10.5px] md:text-[12.5px] font-normal tracking-[0.04em] md:tracking-[0.06em] text-white/90 group-hover:text-white transition-colors">
-            Love&apos;s On Fire
-          </span>
-          <span className="w-[1px] h-2.5 md:h-3 bg-white/25 shrink-0" aria-hidden="true" />
-          <span className="hero-silver-grad hero-silver-shimmer text-[10.5px] md:text-[12.5px] font-normal tracking-[0.04em] md:tracking-[0.06em]">
-            Out Now
-          </span>
-          <svg
-            viewBox="0 0 16 16"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="1.35"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-            className="hero-whisper-arrow w-3 h-3 md:w-3.5 md:h-3.5 text-white/55 group-hover:text-white group-hover:translate-x-1 transition-all duration-300 shrink-0"
-            aria-hidden="true"
-          >
-            <path d="M3.5 8h9M9 4.5L12.5 8 9 11.5" />
-          </svg>
-        </button>
-      </div>
-
       {/* Scroll indicator anchored cleanly in the bottom fade */}
       <div
         className={`absolute ${
