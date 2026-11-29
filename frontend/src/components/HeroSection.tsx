@@ -77,9 +77,9 @@ export function HeroSection() {
       {/* 3D Dust Particles */}
       <HeroParticles />
 
-      {/* Floating Spinning Vinyl on Side + Clean White Caption (Mobile & Desktop, above scroll mouse) */}
+      {/* Floating minimal release whisper above scroll mouse — identical layout on mobile & desktop, scaled proportionally */}
       <div
-        className="absolute bottom-[78px] md:bottom-[90px] left-1/2 z-20 will-change-transform"
+        className="absolute bottom-[78px] md:bottom-[92px] left-1/2 z-20 will-change-transform"
         style={{
           transform: parallax.active
             ? `translate3d(calc(-50% + ${(parallax.x * 0.25).toFixed(1)}px), ${(parallax.y * 0.25).toFixed(1)}px, 0)`
@@ -94,39 +94,36 @@ export function HeroSection() {
             const target = document.getElementById('discography') ?? document.getElementById('releases');
             target?.scrollIntoView({ behavior: 'smooth', block: 'center' });
           }}
-          className="hero-release-float group inline-flex items-center gap-2.5 md:gap-3 px-2 py-1 cursor-pointer whitespace-nowrap antialiased"
+          className="hero-release-float group inline-flex items-center gap-2 md:gap-3 px-2 py-1 md:py-1.5 cursor-pointer whitespace-nowrap antialiased"
           aria-label="Listen to Love's On Fire by ZOHAR feat. deVee"
         >
-          {/* Spinning collectible vinyl disc on the side */}
-          <div className="hero-whisper-cover relative w-6 h-6 md:w-7 md:h-7 rounded-full ring-1 ring-white/30 group-hover:ring-white/60 group-hover:scale-105 transition-all duration-300 overflow-hidden shrink-0">
-            <img
-              src="/covers/loves-on-fire.jpg"
-              alt="Love's On Fire"
-              width="28"
-              height="28"
-              loading="eager"
-              className="hero-vinyl-spin w-full h-full object-cover rounded-full"
-            />
-            {/* Stationary subtle vinyl gloss reflection */}
-            <div
-              className="absolute inset-0 rounded-full pointer-events-none"
-              style={{
-                background:
-                  'linear-gradient(135deg, rgba(255,255,255,0.22) 0%, rgba(255,255,255,0) 42%, rgba(0,0,0,0.18) 100%)',
-              }}
-              aria-hidden="true"
-            />
-            {/* Center vinyl spindle hole */}
-            <div
-              className="absolute inset-0 m-auto w-1.5 h-1.5 md:w-[7px] md:h-[7px] rounded-full bg-[#09090b] ring-1 ring-white/45 pointer-events-none"
-              aria-hidden="true"
-            />
-          </div>
-
-          {/* Previous site font (Montserrat) in clean shimmering white */}
-          <span className="hero-white-shimmer text-[11.5px] md:text-[13px] tracking-[0.04em] md:tracking-[0.05em] group-hover:text-white transition-colors">
-            Love&apos;s On Fire Out Now!
+          <img
+            src="/covers/loves-on-fire.jpg"
+            alt="Love's On Fire"
+            width="24"
+            height="24"
+            loading="eager"
+            className="hero-whisper-cover w-[18px] h-[18px] md:w-6 md:h-6 rounded-[4px] md:rounded-[6px] object-cover ring-1 ring-amber-200/45 group-hover:scale-105 transition-transform duration-300 shrink-0"
+          />
+          <span className="text-[10.5px] md:text-[12.5px] font-normal tracking-[0.04em] md:tracking-[0.06em] text-white/88 group-hover:text-white transition-colors">
+            Love&apos;s On Fire
           </span>
+          <span className="w-[1px] h-2 md:h-2.5 bg-white/25 shrink-0" aria-hidden="true" />
+          <span className="hero-gold-grad hero-gold-shimmer text-[8px] md:text-[9.5px] font-semibold uppercase tracking-[0.2em] md:tracking-[0.26em]">
+            Out Now
+          </span>
+          <svg
+            viewBox="0 0 16 16"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="1.35"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            className="hero-whisper-arrow w-3 h-3 md:w-3.5 md:h-3.5 text-amber-200/80 group-hover:translate-x-1 transition-transform duration-300 shrink-0"
+            aria-hidden="true"
+          >
+            <path d="M3.5 8h9M9 4.5L12.5 8 9 11.5" />
+          </svg>
         </button>
       </div>
 
