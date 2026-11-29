@@ -222,12 +222,45 @@ export function Header() {
             >
               <svg
                 viewBox="0 0 24 24"
-                className={getIconClass('tools', 'w-[17px] h-[17px]')}
+                className={getIconClass('tools', 'w-[19.5px] h-[19.5px]')}
                 aria-hidden="true"
               >
+                <defs>
+                  <mask id="saturn-back-mask">
+                    <rect width="24" height="24" fill="white" />
+                    <circle cx="12" cy="12" r="6.8" fill="black" />
+                  </mask>
+                  <mask id="saturn-planet-mask">
+                    <rect width="24" height="24" fill="white" />
+                    <path
+                      d="M 1.4 12 A 10.6 3.1 0 0 0 22.6 12"
+                      fill="none"
+                      stroke="black"
+                      strokeWidth="4"
+                      transform="rotate(-28 12 12)"
+                    />
+                  </mask>
+                </defs>
+                {/* Back half of ring tucked behind planet */}
                 <path
-                  fill="currentColor"
-                  d="M21.6 6.6a6 6 0 0 1-7.8 7.8l-7.2 7.2a2.2 2.2 0 1 1-3.1-3.1l7.2-7.2a6 6 0 0 1 7.8-7.8l-3.3 3.3 3.1 3.1 3.3-3.3z"
+                  d="M 1.4 12 A 10.6 3.1 0 0 1 22.6 12"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="2"
+                  strokeLinecap="round"
+                  transform="rotate(-28 12 12)"
+                  mask="url(#saturn-back-mask)"
+                />
+                {/* Solid planet sphere */}
+                <circle cx="12" cy="12" r="5.9" fill="currentColor" mask="url(#saturn-planet-mask)" />
+                {/* Front half of ring swooping cleanly across planet */}
+                <path
+                  d="M 1.4 12 A 10.6 3.1 0 0 0 22.6 12"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="2"
+                  strokeLinecap="round"
+                  transform="rotate(-28 12 12)"
                 />
               </svg>
               <span>Tools</span>
