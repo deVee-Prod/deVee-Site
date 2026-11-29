@@ -19,27 +19,43 @@ const mount = () => {
 /*
  * Let the static hero shell (see index.html) paint before React's heavy first render
  * blocks the main thread — otherwise the browser can postpone painting the LCP image.
+ * IMPORTANT: Pick the actually visible hero image for the current viewport so desktop
+ * never stalls waiting for the display:none mobile portrait to decode!
  */
-const shellImg = document.querySelector<HTMLImageElement>('#shell img');
+const isDesktop = window.innerWidth >= 768;
+const shellImg = document.querySelector<HTMLImageElement>(
+  isDesktop ? '#shell .hero-desktop-stage img' : '#shell img'
+);
 if (shellImg) {
   let started = false;
   const start = () => { if (!started) { started = true; mount(); } };
   const afterPaint = () => requestAnimationFrame(() => requestAnimationFrame(() => setTimeout(start, 0)));
   (shellImg.decode ? shellImg.decode() : Promise.resolve()).then(afterPaint, afterPaint);
-  setTimeout(start, 2500); // safety net
+  setTimeout(start, 700); // fast safety net
 } else {
   mount();
 }
 
-/* Remove the static first-paint shell (see index.html) once React has painted the hero. */
+/* Remove the static first-paint shell (see index.html) once React has painted the visible hero. */
 const shell = document.getElementById('shell');
 if (shell) {
-  const removeShell = () => requestAnimationFrame(() => requestAnimationFrame(() => { shell.style.visibility = 'hidden'; }));
+  let removed = false;
+  const removeShell = () => {
+    if (removed) return;
+    removed = true;
+    requestAnimationFrame(() => requestAnimationFrame(() => {
+      shell.style.visibility = 'hidden';
+      shell.remove();
+    }));
+  };
   const check = () => {
-    const img = document.querySelector<HTMLImageElement>('#root section img[fetchpriority="high"]');
-    if (img && img.complete) removeShell();
-    else setTimeout(check, 50);
+    if (removed) return;
+    const img = document.querySelector<HTMLImageElement>(
+      isDesktop ? '#root .hero-desktop-stage img' : '#root section img[fetchpriority="high"]'
+    );
+    if (img && img.complete && img.naturalWidth > 0) removeShell();
+    else setTimeout(check, 40);
   };
   setTimeout(check, 0);
-  setTimeout(() => { shell.style.visibility = 'hidden'; }, 4000); // safety net
+  setTimeout(removeShell, 1500); // fast safety net
 }
