@@ -4,11 +4,38 @@ import { SiWhatsapp } from 'react-icons/si';
 import { getSupabase } from '../supabaseLazy';
 import { navigateTo } from '../router';
 
+type NavKey = 'home' | 'releases' | 'tools' | 'plugins';
+
+function getActiveNavFromPath(): NavKey {
+  if (typeof window === 'undefined') return 'home';
+  const p = window.location.pathname;
+  if (p.startsWith('/plugins')) return 'plugins';
+  if (p.startsWith('/releases')) return 'releases';
+  return 'home';
+}
+
 export function Header() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [avatarUrl, setAvatarUrl] = useState<string | null>(null);
+  const [activeNav, setActiveNav] = useState<NavKey>(getActiveNavFromPath);
 
-  const scrollToSection = (id: string) => {
+  useEffect(() => {
+    const syncPath = () => setActiveNav(getActiveNavFromPath());
+    window.addEventListener('popstate', syncPath);
+    return () => window.removeEventListener('popstate', syncPath);
+  }, []);
+
+  const handleHomeClick = () => {
+    setActiveNav('home');
+    if (window.location.pathname !== '/' && window.location.pathname !== '') {
+      navigateTo('/');
+    } else {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+  };
+
+  const scrollToSection = (id: string, key: NavKey) => {
+    setActiveNav(key);
     const el = document.getElementById(id);
     if (el) {
       el.scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -36,8 +63,22 @@ export function Header() {
     return () => { cancelled = true; unsubscribe(); };
   }, []);
 
-  const navItemClass =
-    'group inline-flex items-center gap-2 text-[13.5px] leading-none tracking-[0.02em] text-white/85 hover:text-white transition-colors duration-200 cursor-pointer';
+  const getItemClass = (key: NavKey) => {
+    const isActive = activeNav === key;
+    if (isActive) {
+      return 'group inline-flex items-center gap-2 px-3.5 py-2 rounded-full text-[13.5px] leading-none tracking-[0.02em] text-white bg-gradient-to-b from-white/[0.16] via-white/[0.08] to-white/[0.03] border border-white/20 backdrop-blur-md shadow-[0_6px_18px_rgba(0,0,0,0.65),0_0_16px_rgba(249,115,22,0.14),inset_0_1px_0_rgba(255,255,255,0.38),inset_0_-1px_1px_rgba(0,0,0,0.35)] transition-all duration-200 cursor-pointer';
+    }
+    return 'group inline-flex items-center gap-2 px-2 py-2 rounded-full text-[13.5px] leading-none tracking-[0.02em] text-white/45 hover:text-white/90 hover:-translate-y-[0.5px] transition-all duration-200 cursor-pointer';
+  };
+
+  const getIconClass = (key: NavKey, sizeClass: string) => {
+    const isActive = activeNav === key;
+    return `${sizeClass} shrink-0 transition-all duration-200 ${
+      isActive
+        ? 'text-white drop-shadow-[0_1px_6px_rgba(255,255,255,0.35)]'
+        : 'text-white/55 group-hover:text-white group-hover:scale-110'
+    }`;
+  };
 
   return (
     <header className="relative z-30 pointer-events-none">
@@ -72,7 +113,7 @@ export function Header() {
             />
           )}
 
-          {/* Center Desktop Navigation Bar (real Montserrat 560 + solid filled white icons, laser-aligned to Hamburger middle bar) */}
+          {/* Center Desktop Navigation Bar (Home active with 3D raised glass effect; others subtly translucent) */}
           <nav
             dir="ltr"
             aria-label="Primary navigation"
@@ -80,16 +121,36 @@ export function Header() {
               fontFamily: "'Montserrat Nav', 'Montserrat', sans-serif",
               fontWeight: 560,
             }}
-            className="hidden md:flex items-center gap-9 lg:gap-11 absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-[calc(50%+1.5px)] pointer-events-auto antialiased"
+            className="hidden md:flex items-center gap-6 lg:gap-8 absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-[calc(50%+1.5px)] pointer-events-auto antialiased"
           >
             <button
               type="button"
-              onClick={() => scrollToSection('releases')}
-              className={navItemClass}
+              onClick={handleHomeClick}
+              aria-current={activeNav === 'home' ? 'page' : undefined}
+              className={getItemClass('home')}
             >
               <svg
                 viewBox="0 0 24 24"
-                className="w-[17px] h-[17px] text-white/90 group-hover:text-white group-hover:scale-110 transition-all duration-200 shrink-0"
+                className={getIconClass('home', 'w-[16.5px] h-[16.5px]')}
+                aria-hidden="true"
+              >
+                <path
+                  fill="currentColor"
+                  d="M11.28 2.77a1.1 1.1 0 0 1 1.44 0l8.45 7.24a1 1 0 0 1-.65 1.76H19v7.73A1.5 1.5 0 0 1 17.5 21h-3.25a.75.75 0 0 1-.75-.75v-4.5a1 1 0 0 0-1-1h-1a1 1 0 0 0-1 1v4.5a.75.75 0 0 1-.75.75H6.5A1.5 1.5 0 0 1 5 19.5v-7.73H3.48a1 1 0 0 1-.65-1.76l8.45-7.24z"
+                />
+              </svg>
+              <span>Home</span>
+            </button>
+
+            <button
+              type="button"
+              onClick={() => scrollToSection('releases', 'releases')}
+              aria-current={activeNav === 'releases' ? 'page' : undefined}
+              className={getItemClass('releases')}
+            >
+              <svg
+                viewBox="0 0 24 24"
+                className={getIconClass('releases', 'w-[17px] h-[17px]')}
                 aria-hidden="true"
               >
                 <circle cx="12" cy="12" r="10.5" fill="currentColor" />
@@ -102,12 +163,13 @@ export function Header() {
 
             <button
               type="button"
-              onClick={() => scrollToSection('utilities')}
-              className={navItemClass}
+              onClick={() => scrollToSection('utilities', 'tools')}
+              aria-current={activeNav === 'tools' ? 'page' : undefined}
+              className={getItemClass('tools')}
             >
               <svg
                 viewBox="0 0 24 24"
-                className="w-[16px] h-[16px] text-white/90 group-hover:text-white group-hover:scale-110 transition-all duration-200 shrink-0"
+                className={getIconClass('tools', 'w-[16px] h-[16px]')}
                 aria-hidden="true"
               >
                 <path
@@ -120,12 +182,13 @@ export function Header() {
 
             <button
               type="button"
-              onClick={() => scrollToSection('plugins')}
-              className={navItemClass}
+              onClick={() => scrollToSection('plugins', 'plugins')}
+              aria-current={activeNav === 'plugins' ? 'page' : undefined}
+              className={getItemClass('plugins')}
             >
               <svg
                 viewBox="0 0 24 24"
-                className="w-[17px] h-[17px] text-white/90 group-hover:text-white group-hover:scale-110 transition-all duration-200 shrink-0"
+                className={getIconClass('plugins', 'w-[17px] h-[17px]')}
                 aria-hidden="true"
               >
                 <rect x="3" y="4.5" width="18" height="2.8" rx="1.4" fill="currentColor" opacity="0.45" />
@@ -137,25 +200,6 @@ export function Header() {
               </svg>
               <span>Plugins</span>
             </button>
-
-            <a
-              href="https://www.instagram.com/devee_prod?igsh=aGNzODI5eXp6YjFq&utm_source=qr"
-              target="_blank"
-              rel="noopener noreferrer"
-              className={navItemClass}
-            >
-              <svg
-                viewBox="0 0 24 24"
-                className="w-[17px] h-[17px] text-white/90 group-hover:text-white group-hover:scale-110 transition-all duration-200 shrink-0"
-                aria-hidden="true"
-              >
-                <path
-                  fill="currentColor"
-                  d="M7.5 2h9A5.5 5.5 0 0 1 22 7.5v9a5.5 5.5 0 0 1-5.5 5.5h-9A5.5 5.5 0 0 1 2 16.5v-9A5.5 5.5 0 0 1 7.5 2zm0 2.3A3.2 3.2 0 0 0 4.3 7.5v9a3.2 3.2 0 0 0 3.2 3.2h9a3.2 3.2 0 0 0 3.2-3.2v-9a3.2 3.2 0 0 0-3.2-3.2h-9zM12 7a5 5 0 1 1 0 10 5 5 0 0 1 0-10zm0 2.3a2.7 2.7 0 1 0 0 5.4 2.7 2.7 0 0 0 0-5.4zm5.4-3.1a1.25 1.25 0 1 1 0 2.5 1.25 1.25 0 0 1 0-2.5z"
-                />
-              </svg>
-              <span>Instagram</span>
-            </a>
           </nav>
 
           {/* Right Side Actions - WhatsApp and Menu pinned together */}
