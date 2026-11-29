@@ -12,6 +12,15 @@
     font-display: swap;
 }
 
+/* Dedicated medium-weight Montserrat (500–600) for Header nav so the rest of the site keeps its Montserrat 800/900 look untouched */
+@font-face {
+    font-family: 'Montserrat Nav';
+    src: url('/assets/montserrat-nav.woff2') format('woff2');
+    font-weight: 500 600;
+    font-style: normal;
+    font-display: swap;
+}
+
 @layer base {
     :root {
         --radius: 0.625rem;

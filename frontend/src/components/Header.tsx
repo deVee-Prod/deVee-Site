@@ -72,13 +72,13 @@ export function Header() {
             />
           )}
 
-          {/* Center Desktop Navigation Bar (solid filled white icons, laser-aligned to Hamburger middle bar) */}
+          {/* Center Desktop Navigation Bar (real Montserrat 560 + solid filled white icons, laser-aligned to Hamburger middle bar) */}
           <nav
             dir="ltr"
             aria-label="Primary navigation"
             style={{
-              fontFamily: "'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif",
-              fontWeight: 580,
+              fontFamily: "'Montserrat Nav', 'Montserrat', sans-serif",
+              fontWeight: 560,
             }}
             className="hidden md:flex items-center gap-9 lg:gap-11 absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-[calc(50%+1.5px)] pointer-events-auto antialiased"
           >
