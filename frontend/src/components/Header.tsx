@@ -116,16 +116,17 @@ export function Header() {
           />
         )}
 
-        {/* Center Desktop Navigation Bar (whisper-thin, antialiased floating typography) */}
+        {/* Center Desktop Navigation Bar (clean Inter 400 — avoids Montserrat 800-only fallback) */}
         <nav
           dir="ltr"
           aria-label="Primary navigation"
-          className="hidden md:flex items-center gap-10 lg:gap-12 absolute left-1/2 -translate-x-1/2 pointer-events-auto antialiased"
+          style={{ fontFamily: "'Inter', -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', sans-serif" }}
+          className="hidden md:flex items-center gap-9 lg:gap-11 absolute left-1/2 -translate-x-1/2 pointer-events-auto antialiased"
         >
           <button
             type="button"
             onClick={() => scrollToSection('releases')}
-            className="text-[13.5px] font-normal tracking-[0.02em] text-white/75 hover:text-white transition-colors duration-200 cursor-pointer"
+            className="text-[14px] font-normal tracking-[0.005em] text-white/85 hover:text-white transition-colors duration-200 cursor-pointer"
           >
             Releases
           </button>
@@ -140,20 +141,20 @@ export function Header() {
               type="button"
               onClick={() => setOpenDropdown(openDropdown === 'tools' ? null : 'tools')}
               aria-expanded={openDropdown === 'tools'}
-              className="inline-flex items-center gap-1.5 text-[13.5px] font-normal tracking-[0.02em] text-white/75 hover:text-white transition-colors duration-200 cursor-pointer"
+              className="inline-flex items-center gap-1.5 text-[14px] font-normal tracking-[0.005em] text-white/85 hover:text-white transition-colors duration-200 cursor-pointer"
             >
               <span>Tools</span>
               <svg
                 viewBox="0 0 16 16"
                 fill="none"
                 stroke="currentColor"
-                strokeWidth="1.35"
+                strokeWidth="1.45"
                 strokeLinecap="round"
                 strokeLinejoin="round"
-                className={`w-3 h-3 mt-[1px] text-white/55 transition-transform duration-200 ${openDropdown === 'tools' ? 'rotate-180 text-white/90' : ''}`}
+                className={`w-3.5 h-3.5 mt-[1px] text-white/65 transition-transform duration-200 ${openDropdown === 'tools' ? 'rotate-180 text-white' : ''}`}
                 aria-hidden="true"
               >
-                <path d="M4 6.25L8 10.25L12 6.25" />
+                <path d="M4.25 6.25L8 10L11.75 6.25" />
               </svg>
             </button>
 
@@ -221,20 +222,20 @@ export function Header() {
               type="button"
               onClick={() => setOpenDropdown(openDropdown === 'plugins' ? null : 'plugins')}
               aria-expanded={openDropdown === 'plugins'}
-              className="inline-flex items-center gap-1.5 text-[13.5px] font-normal tracking-[0.02em] text-white/75 hover:text-white transition-colors duration-200 cursor-pointer"
+              className="inline-flex items-center gap-1.5 text-[14px] font-normal tracking-[0.005em] text-white/85 hover:text-white transition-colors duration-200 cursor-pointer"
             >
               <span>Plugins</span>
               <svg
                 viewBox="0 0 16 16"
                 fill="none"
                 stroke="currentColor"
-                strokeWidth="1.35"
+                strokeWidth="1.45"
                 strokeLinecap="round"
                 strokeLinejoin="round"
-                className={`w-3 h-3 mt-[1px] text-white/55 transition-transform duration-200 ${openDropdown === 'plugins' ? 'rotate-180 text-white/90' : ''}`}
+                className={`w-3.5 h-3.5 mt-[1px] text-white/65 transition-transform duration-200 ${openDropdown === 'plugins' ? 'rotate-180 text-white' : ''}`}
                 aria-hidden="true"
               >
-                <path d="M4 6.25L8 10.25L12 6.25" />
+                <path d="M4.25 6.25L8 10L11.75 6.25" />
               </svg>
             </button>
 
@@ -276,7 +277,7 @@ export function Header() {
             href="https://tube.devee-music.com/"
             target="_blank"
             rel="noopener noreferrer"
-            className="text-[13.5px] font-normal tracking-[0.02em] text-white/75 hover:text-white transition-colors duration-200"
+            className="text-[14px] font-normal tracking-[0.005em] text-white/85 hover:text-white transition-colors duration-200"
           >
             deVee Tube
           </a>
