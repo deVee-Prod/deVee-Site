@@ -77,7 +77,7 @@ export function HeroSection() {
       {/* 3D Dust Particles */}
       <HeroParticles />
 
-      {/* Style A (Desktop only): Floating minimal release whisper aligned cleanly with Header */}
+      {/* Style A (Desktop only): Floating minimal release whisper sitting cleanly above the scroll mouse */}
       <button
         type="button"
         dir="ltr"
@@ -85,7 +85,7 @@ export function HeroSection() {
           const target = document.getElementById('discography') ?? document.getElementById('releases');
           target?.scrollIntoView({ behavior: 'smooth', block: 'center' });
         }}
-        className="hero-whisper group hidden md:inline-flex absolute top-[30px] left-1/2 -translate-x-1/2 z-20 items-center gap-3 px-2 py-1.5 cursor-pointer whitespace-nowrap"
+        className="hero-whisper group hidden md:inline-flex absolute bottom-[72px] left-1/2 -translate-x-1/2 z-20 items-center gap-3 px-2 py-1.5 cursor-pointer whitespace-nowrap"
         aria-label="Listen to Love's On Fire by ZOHAR feat. deVee"
       >
         <img
