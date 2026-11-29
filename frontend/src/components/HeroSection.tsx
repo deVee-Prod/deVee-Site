@@ -1,4 +1,4 @@
-import { useRef, useState, useEffect, useCallback, useMemo } from 'react';
+import { useRef, useCallback, useMemo } from 'react';
 import { HeroParticles } from './HeroParticles';
 
 function detectInAppBrowser(): boolean {
@@ -9,34 +9,6 @@ function detectInAppBrowser(): boolean {
 export function HeroSection() {
   const heroRef = useRef<HTMLElement>(null);
   const isInAppBrowser = useMemo(() => detectInAppBrowser(), []);
-
-  /*
-   * Lock mobile hero height in px at initial mount (and only update on actual width / orientation
-   * change) so collapsing mobile browser toolbars (Chrome / Safari / Instagram) NEVER resize the
-   * hero mid-scroll and cause the portrait, mouse, or release link to zoom or jump.
-   */
-  const [lockedMobileHeight, setLockedMobileHeight] = useState<number | null>(() => {
-    if (typeof window === 'undefined' || window.innerWidth >= 768) return null;
-    return window.innerHeight;
-  });
-
-  useEffect(() => {
-    let lastWidth = window.innerWidth;
-    const onResize = () => {
-      const w = window.innerWidth;
-      if (w >= 768) {
-        if (lastWidth < 768) setLockedMobileHeight(null);
-        lastWidth = w;
-        return;
-      }
-      if (Math.abs(w - lastWidth) > 20) {
-        lastWidth = w;
-        setLockedMobileHeight(window.innerHeight);
-      }
-    };
-    window.addEventListener('resize', onResize, { passive: true });
-    return () => window.removeEventListener('resize', onResize);
-  }, []);
 
   const notifyParticles = useCallback((hovering: boolean) => {
     const canvas = heroRef.current?.querySelector('canvas') as any;
@@ -52,20 +24,17 @@ export function HeroSection() {
   }, [notifyParticles]);
 
   return (
+    /*
+     * Mobile uses static `h-[100lvh]` so the hero always covers the full screen even when Safari /
+     * Instagram collapse their toolbars (never letting Latest Releases peek in, and never resizing
+     * or zooming mid-scroll). Controls anchor to static `top-[calc(100svh-...)]` so they land in
+     * the exact same visual sweet spot on Safari, Chrome, and Instagram on first paint.
+     */
     <section
       ref={heroRef}
       onMouseEnter={handleMouseEnter}
       onMouseLeave={handleMouseLeave}
-      style={
-        lockedMobileHeight
-          ? {
-              height: `${lockedMobileHeight}px`,
-              minHeight: `${lockedMobileHeight}px`,
-              maxHeight: `${lockedMobileHeight}px`,
-            }
-          : undefined
-      }
-      className="relative -mt-[72px] sm:-mt-[88px] flex flex-col items-center justify-center min-h-[100svh] md:min-h-[96vh] overflow-hidden"
+      className="relative -mt-[64px] sm:-mt-[80px] flex flex-col items-center justify-center h-[100lvh] md:h-[96vh] overflow-hidden"
     >
       {/* MOBILE (< md): Full-bleed high-res 9:16 portrait flush to y=0 behind Header */}
       <div className="md:hidden absolute inset-0 pointer-events-none select-none overflow-hidden">
@@ -102,11 +71,11 @@ export function HeroSection() {
       {/* 3D Dust Particles */}
       <HeroParticles />
 
-      {/* Floating minimal release whisper above scroll mouse — rock-solid fixed position on mobile, Instagram & desktop */}
+      {/* Floating minimal release whisper above scroll mouse — static 100svh anchor on mobile, bottom-80px on desktop */}
       <div
         className={`absolute ${
-          isInAppBrowser ? 'bottom-[132px]' : 'bottom-[106px]'
-        } md:bottom-[80px] left-1/2 -translate-x-1/2 z-20`}
+          isInAppBrowser ? 'top-[calc(100svh-144px)]' : 'top-[calc(100svh-120px)]'
+        } md:top-auto md:bottom-[80px] left-1/2 -translate-x-1/2 z-20`}
       >
         <button
           type="button"
@@ -148,11 +117,11 @@ export function HeroSection() {
         </button>
       </div>
 
-      {/* Scroll indicator anchored cleanly in the bottom fade */}
+      {/* Scroll indicator anchored to static 100svh on mobile, bottom-4 on desktop */}
       <div
         className={`absolute ${
-          isInAppBrowser ? 'bottom-[82px]' : 'bottom-[56px]'
-        } md:bottom-4 left-1/2 -translate-x-1/2 z-20 flex flex-col items-center pointer-events-none`}
+          isInAppBrowser ? 'top-[calc(100svh-96px)]' : 'top-[calc(100svh-72px)]'
+        } md:top-auto md:bottom-4 left-1/2 -translate-x-1/2 z-20 flex flex-col items-center pointer-events-none`}
       >
         <div className="hero-mouse-float w-5 h-8 sm:w-6 sm:h-10 border-2 border-white/30 rounded-full flex items-start justify-center p-1.5 sm:p-2 opacity-70">
           <div className="w-1 h-2 sm:w-1.5 sm:h-3 bg-orange-500 rounded-full" />
