@@ -38,7 +38,7 @@ export function Header() {
   }, []);
 
   const navItemClass =
-    'group inline-flex items-center gap-2 text-[13.5px] tracking-[0.02em] text-white/85 hover:text-white transition-colors duration-200 cursor-pointer';
+    'group inline-flex items-center gap-2 text-[13.5px] leading-none tracking-[0.02em] text-white/85 hover:text-white transition-colors duration-200 cursor-pointer';
 
   return (
     <header className="relative z-30 pointer-events-none">
@@ -69,11 +69,11 @@ export function Header() {
             alt="deVee Logo"
             width="48"
             height="48"
-            className="h-10 sm:h-12 w-auto object-contain pointer-events-auto -translate-y-[3px] sm:-translate-y-[4px]"
+            className="h-10 sm:h-12 w-auto object-contain pointer-events-auto"
           />
         )}
 
-        {/* Center Desktop Navigation Bar (perfectly aligned on the exact horizontal center axis of Header) */}
+        {/* Center Desktop Navigation Bar (laser-aligned to exact middle bar of Hamburger) */}
         <nav
           dir="ltr"
           aria-label="Primary navigation"
@@ -81,7 +81,7 @@ export function Header() {
             fontFamily: "'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif",
             fontWeight: 580,
           }}
-          className="hidden md:flex items-center gap-9 lg:gap-11 absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 pointer-events-auto antialiased"
+          className="hidden md:flex items-center gap-9 lg:gap-11 absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-[calc(50%+1.5px)] pointer-events-auto antialiased"
         >
           <button
             type="button"
