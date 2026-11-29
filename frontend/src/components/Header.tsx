@@ -44,7 +44,8 @@ export function Header() {
     <header className="relative z-30 pointer-events-none">
       {/* sm: ומטה (מובייל) — container mx-auto כמו קודם */}
       {/* md: ומעלה (דסקטופ) — w-full כדי להתפרס לקצוות */}
-      <div className="relative container mx-auto md:max-w-none px-4 sm:px-6 pt-4 sm:pt-6 pb-1 sm:pb-2 flex justify-between items-center">
+      <div className="container mx-auto md:max-w-none px-4 sm:px-6 pt-4 sm:pt-6 pb-1 sm:pb-2">
+        <div className="relative flex justify-between items-center">
         {/* Left Side - Avatar (when signed in) or Logo (when signed out) */}
         {avatarUrl ? (
           <div
@@ -72,7 +73,7 @@ export function Header() {
           />
         )}
 
-        {/* Center Desktop Navigation Bar (direct links with subtle icons, Plus Jakarta Sans 580) */}
+        {/* Center Desktop Navigation Bar (perfectly aligned on the exact horizontal center axis of Header) */}
         <nav
           dir="ltr"
           aria-label="Primary navigation"
@@ -80,7 +81,7 @@ export function Header() {
             fontFamily: "'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif",
             fontWeight: 580,
           }}
-          className="hidden md:flex items-center gap-9 lg:gap-11 absolute left-1/2 -translate-x-1/2 pointer-events-auto antialiased"
+          className="hidden md:flex items-center gap-9 lg:gap-11 absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 pointer-events-auto antialiased"
         >
           <button
             type="button"
@@ -155,6 +156,7 @@ export function Header() {
             onClose={() => setIsMenuOpen(false)}
             onToggle={() => setIsMenuOpen(!isMenuOpen)}
           />
+        </div>
         </div>
       </div>
     </header>

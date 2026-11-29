@@ -77,9 +77,9 @@ export function HeroSection() {
       {/* 3D Dust Particles */}
       <HeroParticles />
 
-      {/* Style A (Desktop only): Floating minimal release whisper higher above the scroll mouse, floating softly in harmony */}
+      {/* Style A (Mobile & Desktop): Floating minimal release whisper above the scroll mouse, floating softly in harmony */}
       <div
-        className="hidden md:block absolute bottom-[92px] left-1/2 -translate-x-1/2 z-20 will-change-transform"
+        className="absolute bottom-[78px] md:bottom-[92px] left-1/2 z-20 will-change-transform"
         style={{
           transform: parallax.active
             ? `translate3d(calc(-50% + ${(parallax.x * 0.25).toFixed(1)}px), ${(parallax.y * 0.25).toFixed(1)}px, 0)`
@@ -94,7 +94,7 @@ export function HeroSection() {
             const target = document.getElementById('discography') ?? document.getElementById('releases');
             target?.scrollIntoView({ behavior: 'smooth', block: 'center' });
           }}
-          className="hero-release-float group inline-flex items-center gap-3 px-2 py-1.5 cursor-pointer whitespace-nowrap antialiased"
+          className="hero-release-float group inline-flex items-center gap-2 md:gap-3 px-2 py-1 md:py-1.5 cursor-pointer whitespace-nowrap antialiased"
           aria-label="Listen to Love's On Fire by ZOHAR feat. deVee"
         >
           <img
@@ -103,13 +103,13 @@ export function HeroSection() {
             width="24"
             height="24"
             loading="eager"
-            className="hero-whisper-cover w-6 h-6 rounded-[6px] object-cover ring-1 ring-amber-200/45 group-hover:scale-105 transition-transform duration-300"
+            className="hero-whisper-cover w-5 h-5 md:w-6 md:h-6 rounded-[5px] md:rounded-[6px] object-cover ring-1 ring-amber-200/45 group-hover:scale-105 transition-transform duration-300"
           />
-          <span className="text-[12.5px] font-normal tracking-[0.06em] text-white/88 group-hover:text-white transition-colors">
+          <span className="text-[11px] md:text-[12.5px] font-normal tracking-[0.05em] md:tracking-[0.06em] text-white/88 group-hover:text-white transition-colors">
             Love&apos;s On Fire
           </span>
-          <span className="w-[1px] h-2.5 bg-white/20" aria-hidden="true" />
-          <span className="hero-gold-grad hero-gold-shimmer text-[9.5px] font-semibold uppercase tracking-[0.26em]">
+          <span className="w-[1px] h-2 md:h-2.5 bg-white/20" aria-hidden="true" />
+          <span className="hero-gold-grad hero-gold-shimmer text-[8.5px] md:text-[9.5px] font-semibold uppercase tracking-[0.22em] md:tracking-[0.26em]">
             Out Now
           </span>
           <svg
@@ -119,7 +119,7 @@ export function HeroSection() {
             strokeWidth="1.35"
             strokeLinecap="round"
             strokeLinejoin="round"
-            className="hero-whisper-arrow w-3.5 h-3.5 text-amber-200/80 group-hover:translate-x-1 transition-transform duration-300"
+            className="hidden md:block hero-whisper-arrow w-3.5 h-3.5 text-amber-200/80 group-hover:translate-x-1 transition-transform duration-300"
             aria-hidden="true"
           >
             <path d="M3.5 8h9M9 4.5L12.5 8 9 11.5" />
