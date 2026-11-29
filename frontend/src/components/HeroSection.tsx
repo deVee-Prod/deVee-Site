@@ -103,13 +103,13 @@ export function HeroSection() {
             width="24"
             height="24"
             loading="eager"
-            className="hero-whisper-cover w-[18px] h-[18px] md:w-6 md:h-6 rounded-[4px] md:rounded-[6px] object-cover ring-1 ring-amber-200/45 group-hover:scale-105 transition-transform duration-300 shrink-0"
+            className="hero-whisper-cover w-[18px] h-[18px] md:w-6 md:h-6 rounded-[4px] md:rounded-[6px] object-cover ring-1 ring-white/25 group-hover:scale-105 transition-transform duration-300 shrink-0"
           />
-          <span className="text-[10.5px] md:text-[12.5px] font-normal tracking-[0.04em] md:tracking-[0.06em] text-white/88 group-hover:text-white transition-colors">
+          <span className="text-[10.5px] md:text-[12.5px] font-normal tracking-[0.04em] md:tracking-[0.06em] text-white/90 group-hover:text-white transition-colors">
             Love&apos;s On Fire
           </span>
           <span className="w-[1px] h-2 md:h-2.5 bg-white/25 shrink-0" aria-hidden="true" />
-          <span className="hero-gold-grad hero-gold-shimmer text-[8px] md:text-[9.5px] font-semibold uppercase tracking-[0.2em] md:tracking-[0.26em]">
+          <span className="hero-silver-grad hero-silver-shimmer text-[8px] md:text-[9.5px] font-semibold uppercase tracking-[0.2em] md:tracking-[0.26em]">
             Out Now
           </span>
           <svg
@@ -119,7 +119,7 @@ export function HeroSection() {
             strokeWidth="1.35"
             strokeLinecap="round"
             strokeLinejoin="round"
-            className="hero-whisper-arrow w-3 h-3 md:w-3.5 md:h-3.5 text-amber-200/80 group-hover:translate-x-1 transition-transform duration-300 shrink-0"
+            className="hero-whisper-arrow w-3 h-3 md:w-3.5 md:h-3.5 text-white/55 group-hover:text-white group-hover:translate-x-1 transition-all duration-300 shrink-0"
             aria-hidden="true"
           >
             <path d="M3.5 8h9M9 4.5L12.5 8 9 11.5" />
