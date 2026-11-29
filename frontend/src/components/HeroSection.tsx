@@ -108,8 +108,8 @@ export function HeroSection() {
           <span className="text-[10.5px] md:text-[12.5px] font-normal tracking-[0.04em] md:tracking-[0.06em] text-white/90 group-hover:text-white transition-colors">
             Love&apos;s On Fire
           </span>
-          <span className="w-[1px] h-2 md:h-2.5 bg-white/25 shrink-0" aria-hidden="true" />
-          <span className="hero-silver-grad hero-silver-shimmer text-[8px] md:text-[9.5px] font-semibold uppercase tracking-[0.2em] md:tracking-[0.26em]">
+          <span className="w-[1px] h-2.5 md:h-3 bg-white/25 shrink-0" aria-hidden="true" />
+          <span className="hero-silver-grad hero-silver-shimmer text-[10.5px] md:text-[12.5px] font-normal tracking-[0.04em] md:tracking-[0.06em]">
             Out Now
           </span>
           <svg
