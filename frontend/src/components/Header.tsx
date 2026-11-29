@@ -20,9 +20,55 @@ export function Header() {
   const [activeNav, setActiveNav] = useState<NavKey>(getActiveNavFromPath);
 
   useEffect(() => {
-    const syncPath = () => setActiveNav(getActiveNavFromPath());
-    window.addEventListener('popstate', syncPath);
-    return () => window.removeEventListener('popstate', syncPath);
+    const syncActive = () => {
+      const p = window.location.pathname;
+      if (p !== '/' && p !== '') {
+        setActiveNav(getActiveNavFromPath());
+        return;
+      }
+
+      if (window.scrollY < 260) {
+        setActiveNav('home');
+        return;
+      }
+
+      const sections: Array<{ id: string; key: NavKey }> = [
+        { id: 'plugins', key: 'plugins' },
+        { id: 'utilities', key: 'tools' },
+        { id: 'releases', key: 'releases' },
+      ];
+      const probeY = window.innerHeight * 0.35;
+
+      for (const { id, key } of sections) {
+        const el = document.getElementById(id);
+        if (el) {
+          const rect = el.getBoundingClientRect();
+          if (rect.top <= probeY) {
+            setActiveNav(key);
+            return;
+          }
+        }
+      }
+      setActiveNav('home');
+    };
+
+    let rafId: number | null = null;
+    const onScroll = () => {
+      if (rafId !== null) return;
+      rafId = window.requestAnimationFrame(() => {
+        rafId = null;
+        syncActive();
+      });
+    };
+
+    syncActive();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('popstate', syncActive);
+    return () => {
+      window.removeEventListener('scroll', onScroll);
+      window.removeEventListener('popstate', syncActive);
+      if (rafId !== null) window.cancelAnimationFrame(rafId);
+    };
   }, []);
 
   const handleHomeClick = () => {
