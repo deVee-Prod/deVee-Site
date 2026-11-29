@@ -56,7 +56,15 @@ export function HeroSection() {
       ref={heroRef}
       onMouseEnter={handleMouseEnter}
       onMouseLeave={handleMouseLeave}
-      style={lockedMobileHeight ? { height: `${lockedMobileHeight}px` } : undefined}
+      style={
+        lockedMobileHeight
+          ? {
+              height: `${lockedMobileHeight}px`,
+              minHeight: `${lockedMobileHeight}px`,
+              maxHeight: `${lockedMobileHeight}px`,
+            }
+          : undefined
+      }
       className="relative -mt-[72px] sm:-mt-[88px] flex flex-col items-center justify-center min-h-[100svh] md:min-h-[96vh] overflow-hidden"
     >
       {/* MOBILE (< md): Full-bleed high-res 9:16 portrait flush to y=0 behind Header */}
