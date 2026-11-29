@@ -1047,6 +1047,16 @@ main#main-content:focus-visible {
   65%      { box-shadow: 0 4px 14px rgba(0, 0, 0, 0.65), 0 0 14px 1px rgba(245, 198, 114, 0.42); }
 }
 
+@keyframes hero-mouse-float {
+  0%, 100% { transform: translateY(0); }
+  50%      { transform: translateY(-6px); }
+}
+
+@keyframes hero-release-float {
+  0%, 100% { transform: translateY(0); }
+  50%      { transform: translateY(-3.5px); }
+}
+
 @media (prefers-reduced-motion: no-preference) {
   .hero-gold-shimmer {
     animation: hero-gold-shimmer 3.2s ease-in-out infinite;
@@ -1056,6 +1066,12 @@ main#main-content:focus-visible {
   }
   .hero-whisper-cover {
     animation: hero-cover-pulse 3.2s ease-in-out infinite;
+  }
+  .hero-mouse-float {
+    animation: hero-mouse-float 2.4s ease-in-out infinite;
+  }
+  .hero-release-float {
+    animation: hero-release-float 2.4s ease-in-out infinite;
   }
 }
 

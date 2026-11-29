@@ -112,20 +112,20 @@ export function Header() {
             alt="deVee Logo"
             width="48"
             height="48"
-            className="h-10 sm:h-12 w-auto object-contain pointer-events-auto"
+            className="h-10 sm:h-12 w-auto object-contain pointer-events-auto -translate-y-[3px] sm:-translate-y-[4px]"
           />
         )}
 
-        {/* Center Desktop Navigation Bar (clean floating typography with subtle dropdowns) */}
+        {/* Center Desktop Navigation Bar (whisper-thin, antialiased floating typography) */}
         <nav
           dir="ltr"
           aria-label="Primary navigation"
-          className="hidden md:flex items-center gap-8 lg:gap-11 absolute left-1/2 -translate-x-1/2 pointer-events-auto"
+          className="hidden md:flex items-center gap-10 lg:gap-12 absolute left-1/2 -translate-x-1/2 pointer-events-auto antialiased"
         >
           <button
             type="button"
             onClick={() => scrollToSection('releases')}
-            className="text-[13.5px] font-medium text-white/80 hover:text-white transition-colors duration-200 cursor-pointer"
+            className="text-[13.5px] font-normal tracking-[0.02em] text-white/75 hover:text-white transition-colors duration-200 cursor-pointer"
           >
             Releases
           </button>
@@ -140,17 +140,17 @@ export function Header() {
               type="button"
               onClick={() => setOpenDropdown(openDropdown === 'tools' ? null : 'tools')}
               aria-expanded={openDropdown === 'tools'}
-              className="inline-flex items-center gap-1.5 text-[13.5px] font-medium text-white/80 hover:text-white transition-colors duration-200 cursor-pointer"
+              className="inline-flex items-center gap-1.5 text-[13.5px] font-normal tracking-[0.02em] text-white/75 hover:text-white transition-colors duration-200 cursor-pointer"
             >
               <span>Tools</span>
               <svg
                 viewBox="0 0 16 16"
                 fill="none"
                 stroke="currentColor"
-                strokeWidth="1.6"
+                strokeWidth="1.35"
                 strokeLinecap="round"
                 strokeLinejoin="round"
-                className={`w-3.5 h-3.5 text-white/65 transition-transform duration-200 ${openDropdown === 'tools' ? 'rotate-180 text-white' : ''}`}
+                className={`w-3 h-3 mt-[1px] text-white/55 transition-transform duration-200 ${openDropdown === 'tools' ? 'rotate-180 text-white/90' : ''}`}
                 aria-hidden="true"
               >
                 <path d="M4 6.25L8 10.25L12 6.25" />
@@ -221,17 +221,17 @@ export function Header() {
               type="button"
               onClick={() => setOpenDropdown(openDropdown === 'plugins' ? null : 'plugins')}
               aria-expanded={openDropdown === 'plugins'}
-              className="inline-flex items-center gap-1.5 text-[13.5px] font-medium text-white/80 hover:text-white transition-colors duration-200 cursor-pointer"
+              className="inline-flex items-center gap-1.5 text-[13.5px] font-normal tracking-[0.02em] text-white/75 hover:text-white transition-colors duration-200 cursor-pointer"
             >
               <span>Plugins</span>
               <svg
                 viewBox="0 0 16 16"
                 fill="none"
                 stroke="currentColor"
-                strokeWidth="1.6"
+                strokeWidth="1.35"
                 strokeLinecap="round"
                 strokeLinejoin="round"
-                className={`w-3.5 h-3.5 text-white/65 transition-transform duration-200 ${openDropdown === 'plugins' ? 'rotate-180 text-white' : ''}`}
+                className={`w-3 h-3 mt-[1px] text-white/55 transition-transform duration-200 ${openDropdown === 'plugins' ? 'rotate-180 text-white/90' : ''}`}
                 aria-hidden="true"
               >
                 <path d="M4 6.25L8 10.25L12 6.25" />
@@ -276,7 +276,7 @@ export function Header() {
             href="https://tube.devee-music.com/"
             target="_blank"
             rel="noopener noreferrer"
-            className="text-[13.5px] font-medium text-white/80 hover:text-white transition-colors duration-200"
+            className="text-[13.5px] font-normal tracking-[0.02em] text-white/75 hover:text-white transition-colors duration-200"
           >
             deVee Tube
           </a>
