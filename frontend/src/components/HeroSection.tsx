@@ -70,7 +70,7 @@ export function HeroSection() {
       {/* MOBILE (< md): Full-bleed high-res 9:16 portrait flush to y=0 behind Header */}
       <div className="md:hidden absolute inset-0 pointer-events-none select-none overflow-hidden">
         <img
-          src="/deVee-hero-mobile-v12.jpg"
+          src="/deVee-hero-mobile-v12.webp"
           alt="deVee"
           width="768"
           height="1376"
@@ -87,7 +87,7 @@ export function HeroSection() {
           style={{ transform: 'scale(1.10) translate3d(0, 30px, 0)' }}
         >
           <img
-            src="/deVee-hero-desktop-v13.jpg"
+            src="/deVee-hero-desktop-v13.webp"
             alt="deVee"
             width="1376"
             height="768"
