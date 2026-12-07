@@ -135,32 +135,42 @@ export function Header() {
       {/* md: ומעלה (דסקטופ) — w-full כדי להתפרס לקצוות */}
       <div className="container mx-auto md:max-w-none px-4 sm:px-6 pt-4 sm:pt-6 pb-1 sm:pb-2">
         <div className="relative flex justify-between items-center">
-          {/* Left Side - Avatar (when signed in) or Logo (when signed out) */}
-          {avatarUrl ? (
-            <div
-              className="p-[2.5px] rounded-full flex-shrink-0 pointer-events-auto"
-              style={{
-                background: 'linear-gradient(135deg, #ea580c 0%, #f97316 48%, #fbbf24 100%)',
-                boxShadow: '0 0 14px rgba(249, 115, 22, 0.55), 0 0 26px rgba(234, 88, 12, 0.28)',
-              }}
-            >
-              <div className="p-[2px] rounded-full bg-[#070709]">
-                <img
-                  src={avatarUrl}
-                  alt="Profile"
-                  className="w-8 h-8 sm:h-10 sm:w-10 rounded-full object-cover block"
-                />
+          {/* Left Side - Avatar (when signed in) or Logo (when signed out), clickable home link */}
+          <a
+            href="/"
+            onClick={(e) => {
+              e.preventDefault();
+              handleHomeClick();
+            }}
+            aria-label="deVee Music Home"
+            className="inline-flex items-center flex-shrink-0 pointer-events-auto rounded-full focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-orange-400"
+          >
+            {avatarUrl ? (
+              <div
+                className="p-[2.5px] rounded-full"
+                style={{
+                  background: 'linear-gradient(135deg, #ea580c 0%, #f97316 48%, #fbbf24 100%)',
+                  boxShadow: '0 0 14px rgba(249, 115, 22, 0.55), 0 0 26px rgba(234, 88, 12, 0.28)',
+                }}
+              >
+                <div className="p-[2px] rounded-full bg-[#070709]">
+                  <img
+                    src={avatarUrl}
+                    alt="Profile"
+                    className="w-8 h-8 sm:h-10 sm:w-10 rounded-full object-cover block"
+                  />
+                </div>
               </div>
-            </div>
-          ) : (
-            <img
-              src="/deVee-logo.webp"
-              alt="deVee Logo"
-              width="48"
-              height="48"
-              className="h-10 sm:h-12 w-auto object-contain pointer-events-auto"
-            />
-          )}
+            ) : (
+              <img
+                src="/deVee-logo.webp"
+                alt="deVee Logo"
+                width="48"
+                height="48"
+                className="h-10 sm:h-12 w-auto object-contain"
+              />
+            )}
+          </a>
 
           {/* Center Desktop Navigation Bar (spotlight transfers smoothly on hover, returns to active/Home on leave) */}
           <nav

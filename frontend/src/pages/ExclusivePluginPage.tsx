@@ -1,8 +1,10 @@
 import React, { useEffect, useState } from 'react';
-import { ArrowLeft, CheckCircle2, Download, ShieldCheck } from 'lucide-react';
+import { CheckCircle2, Download, ShieldCheck } from 'lucide-react';
 import { supabase } from '../supabaseClient';
 import { EXCLUSIVE_PLUGINS, type ExclusivePlugin } from '../data/exclusivePlugins';
 import { DownloadNoticeDialog, type PendingDownload } from '../components/DownloadNoticeDialog';
+import { Header } from '../components/Header';
+import { navigateTo } from '../router';
 
 interface ExclusivePluginPageProps {
   plugin: ExclusivePlugin;
@@ -107,47 +109,35 @@ export function ExclusivePluginPage({ plugin }: ExclusivePluginPageProps) {
         }}
       />
 
-      {/* Top Navigation */}
-      <header className="relative z-20 border-b border-white/8 bg-black/50 backdrop-blur-md">
-        <div className="max-w-6xl mx-auto px-5 h-16 flex items-center justify-between gap-4">
-          <a
-            href="/"
-            className="inline-flex items-center gap-2.5 text-white/75 hover:text-white transition-colors"
-            aria-label="Back to deVee Music"
-          >
-            <ArrowLeft className="w-4 h-4 text-orange-400" />
-            <img
-              src="/deVee-logo.webp"
-              alt="deVee Music"
-              width={64}
-              height={24}
-              className="h-5 w-auto object-contain opacity-90"
-            />
-          </a>
+      {/* Exact Site Header (shared with devee-music.com) */}
+      <Header />
 
-          <nav aria-label="deVee Exclusive Plugins" className="flex items-center gap-1.5 sm:gap-2">
-            {EXCLUSIVE_PLUGINS.map((item) => {
-              const isCurrent = item.id === plugin.id;
-              return (
-                <a
-                  key={item.id}
-                  href={`/plugins/${item.slug}`}
-                  aria-current={isCurrent ? 'page' : undefined}
-                  className={`px-3 py-1.5 rounded-full text-[11px] font-bold uppercase tracking-[0.16em] transition-colors ${
-                    isCurrent
-                      ? 'bg-orange-500/20 text-orange-300 border border-orange-500/45'
-                      : 'text-white/50 hover:text-white bg-white/[0.03] border border-white/10'
-                  }`}
-                >
-                  {item.name}
-                </a>
-              );
-            })}
-          </nav>
-        </div>
-      </header>
+      <main className="relative z-10 max-w-5xl mx-auto px-5 pt-6 sm:pt-10 pb-24">
+        {/* Compact Exclusive Plugins Switcher */}
+        <nav
+          aria-label="deVee Exclusive Plugins"
+          className="flex items-center justify-center gap-2 mb-8 sm:mb-10"
+        >
+          {EXCLUSIVE_PLUGINS.map((item) => {
+            const isCurrent = item.id === plugin.id;
+            return (
+              <a
+                key={item.id}
+                href={`/plugins/${item.slug}`}
+                onClick={(e) => navigateTo(`/plugins/${item.slug}`, e)}
+                aria-current={isCurrent ? 'page' : undefined}
+                className={`px-3.5 py-1.5 rounded-full text-[11px] font-bold uppercase tracking-[0.16em] transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-orange-400 ${
+                  isCurrent
+                    ? 'bg-orange-500/20 text-orange-300 border border-orange-500/45'
+                    : 'text-white/55 hover:text-white bg-white/[0.03] border border-white/10'
+                }`}
+              >
+                {item.name}
+              </a>
+            );
+          })}
+        </nav>
 
-      <main className="relative z-10 max-w-5xl mx-auto px-5 pt-12 sm:pt-16 pb-24">
         {/* Hero Header */}
         <section className="text-center flex flex-col items-center">
           <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-orange-500/12 border border-orange-500/30 text-orange-300 text-[11px] font-bold uppercase tracking-[0.22em] mb-5">
