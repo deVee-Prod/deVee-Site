@@ -1,9 +1,11 @@
 import React, { useEffect, useState } from 'react';
-import { CheckCircle2, Download, ShieldCheck } from 'lucide-react';
+import { Download } from 'lucide-react';
 import { supabase } from '../supabaseClient';
 import { EXCLUSIVE_PLUGINS, type ExclusivePlugin } from '../data/exclusivePlugins';
 import { DownloadNoticeDialog, type PendingDownload } from '../components/DownloadNoticeDialog';
+import { DriftingGridBackground } from '../components/DriftingGridBackground';
 import { Header } from '../components/Header';
+import { Footer } from '../components/Footer';
 import { navigateTo } from '../router';
 
 interface ExclusivePluginPageProps {
@@ -97,246 +99,232 @@ export function ExclusivePluginPage({ plugin }: ExclusivePluginPageProps) {
     }
   };
 
+  const ctaLabel = isDownloading
+    ? 'Preparing Download...'
+    : user
+      ? plugin.downloadLabel
+      : 'Sign In To Download';
+
   return (
-    <div className="min-h-screen bg-[#080707] text-white selection:bg-orange-500 selection:text-black overflow-x-clip">
-      {/* Subtle Top Studio Glow */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none fixed top-0 left-1/2 -translate-x-1/2 w-[900px] h-[420px] rounded-full blur-[130px] opacity-35"
-        style={{
-          background:
-            'radial-gradient(ellipse at center, rgba(249,115,22,0.38) 0%, rgba(220,38,38,0.14) 48%, transparent 75%)',
-        }}
-      />
+    <div className="min-h-screen text-white selection:bg-orange-500 selection:text-white overflow-x-clip">
+      <DriftingGridBackground />
 
-      {/* Exact Site Header (shared with devee-music.com) */}
-      <Header />
+      <div className="relative z-10">
+        <Header />
 
-      <main className="relative z-10 max-w-5xl mx-auto px-5 pt-6 sm:pt-10 pb-24">
-        {/* Compact Exclusive Plugins Switcher */}
-        <nav
-          aria-label="deVee Exclusive Plugins"
-          className="flex items-center justify-center gap-2 mb-8 sm:mb-10"
-        >
-          {EXCLUSIVE_PLUGINS.map((item) => {
-            const isCurrent = item.id === plugin.id;
-            return (
-              <a
-                key={item.id}
-                href={`/plugins/${item.slug}`}
-                onClick={(e) => navigateTo(`/plugins/${item.slug}`, e)}
-                aria-current={isCurrent ? 'page' : undefined}
-                className={`px-3.5 py-1.5 rounded-full text-[11px] font-bold uppercase tracking-[0.16em] transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-orange-400 ${
-                  isCurrent
-                    ? 'bg-orange-500/20 text-orange-300 border border-orange-500/45'
-                    : 'text-white/55 hover:text-white bg-white/[0.03] border border-white/10'
-                }`}
-              >
-                {item.name}
-              </a>
-            );
-          })}
-        </nav>
+        <main id="main-content" tabIndex={-1} className="max-w-4xl mx-auto px-5 pt-4 sm:pt-8 pb-20 sm:pb-24">
+          {/* Minimal Text Plugin Switcher (matches main Header nav typography) */}
+          <nav
+            aria-label="deVee Exclusive Plugins"
+            className="flex items-center justify-center gap-5 sm:gap-7 mb-9 sm:mb-12"
+            style={{ fontFamily: "'Montserrat Nav', sans-serif" }}
+          >
+            {EXCLUSIVE_PLUGINS.map((item, idx) => {
+              const isCurrent = item.id === plugin.id;
+              return (
+                <React.Fragment key={item.id}>
+                  {idx > 0 && (
+                    <span className="text-white/15 text-[10px] select-none" aria-hidden="true">
+                      /
+                    </span>
+                  )}
+                  <a
+                    href={`/plugins/${item.slug}`}
+                    onClick={(e) => navigateTo(`/plugins/${item.slug}`, e)}
+                    aria-current={isCurrent ? 'page' : undefined}
+                    className={`relative pb-1.5 text-[11px] sm:text-xs font-medium uppercase tracking-[0.22em] transition-colors duration-200 ${
+                      isCurrent
+                        ? 'text-white after:content-[""] after:absolute after:inset-x-0 after:bottom-0 after:h-[1.5px] after:bg-orange-500'
+                        : 'text-white/40 hover:text-white/85'
+                    }`}
+                  >
+                    {item.name}
+                  </a>
+                </React.Fragment>
+              );
+            })}
+          </nav>
 
-        {/* Hero Header */}
-        <section className="text-center flex flex-col items-center">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-orange-500/12 border border-orange-500/30 text-orange-300 text-[11px] font-bold uppercase tracking-[0.22em] mb-5">
-            <span>deVee Exclusive</span>
-            <span className="text-white/30">·</span>
-            <span>{plugin.version}</span>
-            <span className="text-white/30">·</span>
-            <span>{plugin.formats}</span>
-          </div>
+          {/* Hero Stage */}
+          <section className="flex flex-col items-center text-center">
+            <h1 className="text-3xl sm:text-5xl font-black tracking-wide text-white drop-shadow-md">
+              <span className="sr-only">deVee </span>
+              {plugin.name}{' '}
+              <span className="block sm:inline text-white/40 font-light text-xl sm:text-3xl md:text-4xl mt-1 sm:mt-0">
+                — {plugin.tagline}
+              </span>
+            </h1>
 
-          <h1 className="text-4xl sm:text-6xl font-black tracking-tight text-white mb-3">
-            {plugin.brandName}
-          </h1>
-          <p className="text-xl sm:text-2xl font-light text-orange-400/95 tracking-wide mb-5">
-            {plugin.tagline}
-          </p>
-          <p className="text-white/65 text-sm sm:text-base max-w-2xl leading-relaxed mb-8">
-            {plugin.pageLead}
-          </p>
+            {/* Plugin Hardware Frame with Signature Studio Floor Reflection */}
+            <div
+              className="w-full max-w-[780px] mt-7 sm:mt-9 mb-10 sm:mb-12 relative rounded-xl sm:rounded-2xl overflow-hidden bg-[#0c0c0e] ring-1 ring-orange-500/45 shadow-[0_32px_76px_-15px_rgba(249,115,22,0.32),0_28px_70px_rgba(0,0,0,0.9),inset_0_0_0_1px_rgba(255,255,255,0.14)]"
+              style={{
+                WebkitBoxReflect:
+                  'below 10px linear-gradient(transparent 74%, rgba(255,255,255,0.11))',
+              }}
+            >
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-0 bg-gradient-to-tr from-white/5 via-transparent to-orange-500/5 z-10"
+              />
+              <img
+                src={plugin.img}
+                alt={`${plugin.brandName} — ${plugin.subtitle}`}
+                width={plugin.imgWidth}
+                height={plugin.imgHeight}
+                fetchPriority="high"
+                decoding="async"
+                className="w-full h-auto block"
+              />
+            </div>
 
-          {/* Primary Download CTA */}
-          <div className="flex flex-col items-center gap-3 mb-12">
+            {/* Concise Copy & Primary Download CTA (matching main PluginsSection) */}
+            <p className="text-white/65 text-sm sm:text-base max-w-2xl leading-relaxed font-light mb-7">
+              {plugin.homeSummary}
+              <br />
+              <span className="inline-block mt-2">
+                {plugin.homeSecondary}{' '}
+                <span className="text-orange-400 font-bold">{plugin.formats}</span>
+              </span>
+            </p>
+
             <button
               type="button"
               disabled={isDownloading}
               onClick={handleDownload}
-              className={`group inline-flex items-center gap-3 px-9 py-4 bg-gradient-to-r ${plugin.accentFrom} ${plugin.accentTo} hover:brightness-110 disabled:opacity-60 rounded-full shadow-[0_0_34px_rgba(249,115,22,0.42)] hover:shadow-[0_0_46px_rgba(249,115,22,0.62)] transition-all duration-300`}
+              className={`group relative inline-flex items-center gap-2.5 sm:gap-3 px-8 py-3.5 sm:px-10 sm:py-4 bg-gradient-to-r ${plugin.accentFrom} ${plugin.accentTo} hover:brightness-110 disabled:opacity-60 rounded-full shadow-[0_0_30px_rgba(249,115,22,0.4)] hover:shadow-[0_0_42px_rgba(249,115,22,0.62)] transition-all duration-300`}
             >
-              <Download className="w-5 h-5 text-white group-hover:-translate-y-0.5 transition-transform duration-300" />
-              <span className="font-bold uppercase tracking-[0.18em] text-xs sm:text-sm text-white">
-                {isDownloading
-                  ? 'Preparing Download...'
-                  : user
-                    ? `${plugin.downloadLabel} (${plugin.version})`
-                    : `Sign In With Google To ${plugin.downloadLabel}`}
+              <Download className="w-4 h-4 sm:w-5 sm:h-5 text-white group-hover:-translate-y-0.5 transition-transform duration-300" />
+              <span className="font-bold uppercase tracking-widest text-xs sm:text-sm text-white drop-shadow-md">
+                {ctaLabel}
               </span>
             </button>
-            <p className="inline-flex items-center gap-1.5 text-white/40 text-xs">
-              <ShieldCheck className="w-3.5 h-3.5 text-orange-400/80" />
-              <span>Free for deVee members · {plugin.platform}</span>
+
+            <p className="mt-3.5 text-white/40 text-xs font-light tracking-wide">
+              Free · {plugin.version} · {plugin.platform}
             </p>
-          </div>
+          </section>
 
-          {/* Hero Plugin Screenshot (LCP Image with fetchpriority="high") */}
-          <div className="w-full relative rounded-2xl sm:rounded-3xl overflow-hidden border border-white/12 bg-[#0d0d0f] shadow-[0_30px_90px_rgba(0,0,0,0.85)]">
-            <div
-              aria-hidden="true"
-              className="pointer-events-none absolute inset-0 bg-gradient-to-tr from-orange-500/8 via-transparent to-white/5 z-10"
-            />
-            <img
-              src={plugin.img}
-              alt={`${plugin.brandName} — ${plugin.subtitle}`}
-              width={plugin.imgWidth}
-              height={plugin.imgHeight}
-              {...({ fetchpriority: 'high' } as any)}
-              decoding="async"
-              className="w-full h-auto block"
-            />
-          </div>
-        </section>
+          {/* Hairline Divider */}
+          <div className="w-full max-w-md h-px bg-gradient-to-r from-transparent via-white/15 to-transparent mx-auto my-14 sm:my-16" />
 
-        {/* Architecture & Features Grid */}
-        <section className="mt-20" aria-labelledby="features-heading">
-          <div className="mb-8 text-center sm:text-left">
-            <p className="text-orange-400 text-[11px] font-bold uppercase tracking-[0.25em] mb-2">
+          {/* Architecture Highlights — Open Editorial Grid */}
+          <section aria-labelledby="features-heading">
+            <h2
+              id="features-heading"
+              className="text-[11px] font-bold uppercase tracking-[0.28em] text-white/40 mb-6"
+            >
               Inside {plugin.name}
-            </p>
-            <h2 id="features-heading" className="text-2xl sm:text-3xl font-black tracking-tight text-white">
-              Engineered for modern mixes
             </h2>
-          </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
-            {plugin.highlights.map((feat) => (
-              <div
-                key={feat.label}
-                className="rounded-2xl bg-white/[0.03] border border-white/10 p-6 sm:p-7 hover:border-orange-500/35 transition-colors"
-              >
-                <span className="inline-block text-[10px] font-bold uppercase tracking-[0.22em] text-orange-400 mb-2">
-                  {feat.label}
-                </span>
-                <h3 className="text-lg font-bold text-white mb-2">{feat.title}</h3>
-                <p className="text-sm text-white/60 leading-relaxed">{feat.description}</p>
-              </div>
-            ))}
-          </div>
-        </section>
-
-        {/* Specs & Installation */}
-        <section className="mt-16 grid grid-cols-1 lg:grid-cols-2 gap-6">
-          {/* Technical Specs */}
-          <div className="rounded-2xl bg-white/[0.025] border border-white/10 p-6 sm:p-8">
-            <h2 className="text-lg font-extrabold uppercase tracking-[0.14em] text-white mb-5">
-              Specifications
-            </h2>
-            <dl className="divide-y divide-white/8">
-              {plugin.specs.map((spec) => (
-                <div
-                  key={spec.label}
-                  className="py-3 flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-1 sm:gap-4"
-                >
-                  <dt className="text-xs font-semibold uppercase tracking-[0.14em] text-white/45 shrink-0">
-                    {spec.label}
-                  </dt>
-                  <dd className="text-sm text-white/85 sm:text-right">{spec.value}</dd>
-                </div>
-              ))}
-            </dl>
-          </div>
-
-          {/* Quick Install Steps */}
-          <div className="rounded-2xl bg-white/[0.025] border border-white/10 p-6 sm:p-8">
-            <h2 className="text-lg font-extrabold uppercase tracking-[0.14em] text-white mb-5">
-              Quick Installation
-            </h2>
-            <ol className="space-y-4">
-              {plugin.installSteps.map((step, i) => (
-                <li key={i} className="flex items-start gap-3.5">
-                  <span className="mt-0.5 w-6 h-6 rounded-full bg-orange-500/15 border border-orange-500/35 text-orange-300 text-xs font-bold flex items-center justify-center shrink-0">
-                    {i + 1}
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-x-12 gap-y-8">
+              {plugin.highlights.map((feat) => (
+                <div key={feat.label} className="border-t border-white/10 pt-5">
+                  <span className="block text-[10px] font-bold uppercase tracking-[0.24em] text-orange-400/90">
+                    {feat.label}
                   </span>
-                  <p className="text-sm text-white/70 leading-relaxed">{step}</p>
-                </li>
-              ))}
-            </ol>
-          </div>
-        </section>
-
-        {/* FAQ Accordion (Native <details>, non-exclusive, accessible) */}
-        <section className="mt-16 plugin-faq-accordion" aria-labelledby="plugin-faq-heading">
-          <h2 id="plugin-faq-heading" className="text-2xl font-black tracking-tight text-white mb-6">
-            Frequently Asked Questions
-          </h2>
-          <div className="space-y-3">
-            {plugin.faqs.map((faq) => (
-              <details
-                key={faq.question}
-                className="plugin-faq-item rounded-2xl bg-white/[0.025] border border-white/10 open:border-orange-500/35 transition-colors"
-              >
-                <summary className="plugin-faq-summary px-5 sm:px-6 py-4 text-sm sm:text-base font-semibold text-white/90 hover:text-white cursor-pointer select-none">
-                  {faq.question}
-                </summary>
-                <div className="px-5 sm:px-6 pb-5 pt-1 text-sm text-white/60 leading-relaxed">
-                  {faq.answer}
+                  <h3 className="text-base sm:text-lg font-bold text-white mt-1.5 mb-2 tracking-tight">
+                    {feat.title}
+                  </h3>
+                  <p className="text-sm text-white/55 font-light leading-relaxed">
+                    {feat.description}
+                  </p>
                 </div>
-              </details>
-            ))}
-          </div>
-        </section>
-
-        {/* Bottom CTA Card */}
-        <section className="mt-16 rounded-3xl bg-gradient-to-br from-orange-500/12 via-white/[0.03] to-transparent border border-orange-500/25 p-8 sm:p-10 flex flex-col sm:flex-row items-center justify-between gap-6">
-          <div className="text-center sm:text-left">
-            <div className="inline-flex items-center gap-1.5 text-orange-300 text-xs font-bold uppercase tracking-[0.18em] mb-1.5">
-              <CheckCircle2 className="w-3.5 h-3.5" />
-              <span>Ready to drop into your DAW</span>
+              ))}
             </div>
-            <h2 className="text-2xl font-black text-white">
-              Get {plugin.brandName} now
+          </section>
+
+          {/* Hairline Divider */}
+          <div className="w-full max-w-md h-px bg-gradient-to-r from-transparent via-white/15 to-transparent mx-auto my-14 sm:my-16" />
+
+          {/* Specifications & Installation — Open Two-Column Layout */}
+          <section className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16">
+            <div>
+              <h2 className="text-[11px] font-bold uppercase tracking-[0.28em] text-white/40 mb-5">
+                Specifications
+              </h2>
+              <dl className="divide-y divide-white/8 border-t border-white/10">
+                {plugin.specs.map((spec) => (
+                  <div
+                    key={spec.label}
+                    className="py-3.5 flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-1 sm:gap-6"
+                  >
+                    <dt className="text-[11px] font-semibold uppercase tracking-[0.16em] text-white/40 shrink-0">
+                      {spec.label}
+                    </dt>
+                    <dd className="text-sm text-white/85 font-light sm:text-right">
+                      {spec.value}
+                    </dd>
+                  </div>
+                ))}
+              </dl>
+            </div>
+
+            <div>
+              <h2 className="text-[11px] font-bold uppercase tracking-[0.28em] text-white/40 mb-5">
+                Installation
+              </h2>
+              <ol className="divide-y divide-white/8 border-t border-white/10">
+                {plugin.installSteps.map((step, i) => (
+                  <li key={i} className="py-3.5 flex items-baseline gap-4">
+                    <span className="text-xs font-mono text-orange-400/85 shrink-0">
+                      {String(i + 1).padStart(2, '0')}
+                    </span>
+                    <p className="text-sm text-white/65 font-light leading-relaxed">
+                      {step}
+                    </p>
+                  </li>
+                ))}
+              </ol>
+            </div>
+          </section>
+
+          {/* Hairline Divider */}
+          <div className="w-full max-w-md h-px bg-gradient-to-r from-transparent via-white/15 to-transparent mx-auto my-14 sm:my-16" />
+
+          {/* FAQ — Native Non-Exclusive <details> Accordion */}
+          <section className="plugin-faq-accordion" aria-labelledby="plugin-faq-heading">
+            <h2
+              id="plugin-faq-heading"
+              className="text-[11px] font-bold uppercase tracking-[0.28em] text-white/40 mb-5"
+            >
+              FAQ
             </h2>
-            <p className="text-sm text-white/55 mt-1">
-              {plugin.formats} · {plugin.platform}
+            <div className="divide-y divide-white/10 border-y border-white/10">
+              {plugin.faqs.map((faq) => (
+                <details key={faq.question} className="plugin-faq-item">
+                  <summary className="plugin-faq-summary py-4 text-sm sm:text-base font-medium text-white/85 hover:text-white cursor-pointer select-none transition-colors">
+                    {faq.question}
+                  </summary>
+                  <div className="pl-6 pb-4 pt-0.5 text-sm text-white/55 font-light leading-relaxed">
+                    {faq.answer}
+                  </div>
+                </details>
+              ))}
+            </div>
+          </section>
+
+          {/* Quiet Unboxed Bottom Download Action */}
+          <div className="mt-14 sm:mt-16 flex flex-col items-center text-center gap-3.5">
+            <button
+              type="button"
+              disabled={isDownloading}
+              onClick={handleDownload}
+              className={`group inline-flex items-center gap-2.5 px-8 py-3.5 bg-gradient-to-r ${plugin.accentFrom} ${plugin.accentTo} hover:brightness-110 disabled:opacity-60 rounded-full shadow-[0_0_28px_rgba(249,115,22,0.38)] hover:shadow-[0_0_40px_rgba(249,115,22,0.58)] transition-all duration-300`}
+            >
+              <Download className="w-4 h-4 text-white group-hover:-translate-y-0.5 transition-transform duration-300" />
+              <span className="font-bold uppercase tracking-widest text-xs text-white drop-shadow-md">
+                {ctaLabel}
+              </span>
+            </button>
+            <p className="text-white/35 text-xs font-light tracking-wide">
+              {plugin.brandName} · {plugin.formats}
             </p>
           </div>
-          <button
-            type="button"
-            disabled={isDownloading}
-            onClick={handleDownload}
-            className={`shrink-0 inline-flex items-center gap-2.5 px-8 py-4 bg-gradient-to-r ${plugin.accentFrom} ${plugin.accentTo} hover:brightness-110 disabled:opacity-60 rounded-full font-bold uppercase tracking-[0.18em] text-xs text-white shadow-[0_0_28px_rgba(249,115,22,0.4)] transition-all`}
-          >
-            <Download className="w-4 h-4" />
-            <span>
-              {isDownloading
-                ? 'Preparing...'
-                : user
-                  ? plugin.downloadLabel
-                  : 'Sign In To Download'}
-            </span>
-          </button>
-        </section>
-      </main>
+        </main>
 
-      {/* Footer */}
-      <footer className="relative z-10 border-t border-white/8 py-8 text-center text-xs text-white/35">
-        <div className="max-w-5xl mx-auto px-5 flex flex-col sm:flex-row items-center justify-between gap-3">
-          <span>Created by David &ldquo;deVee&rdquo; Ben David</span>
-          <div className="flex items-center gap-4">
-            <a href="/" className="hover:text-white/75 transition-colors">
-              deVee Music Home
-            </a>
-            <a href="/privacy.html" className="hover:text-white/75 transition-colors">
-              Privacy
-            </a>
-            <a href="/terms.html" className="hover:text-white/75 transition-colors">
-              Terms
-            </a>
-          </div>
-        </div>
-      </footer>
+        <Footer />
+      </div>
 
       <DownloadNoticeDialog
         pending={pendingDownload}
@@ -357,8 +345,8 @@ export function ExclusivePluginPage({ plugin }: ExclusivePluginPageProps) {
         }
         .plugin-faq-summary::before {
           content: "";
-          inline-size: 0.85em;
-          block-size: 0.85em;
+          inline-size: 0.8em;
+          block-size: 0.8em;
           flex-shrink: 0;
           background-color: #fb923c;
           mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E") no-repeat center / contain;
