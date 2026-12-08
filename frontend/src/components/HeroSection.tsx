@@ -102,52 +102,15 @@ export function HeroSection() {
       {/* 3D Dust Particles */}
       <HeroParticles />
 
-      {/* Mobile Scroll Cue: Sculpted dark-glass touch medallion with cascading white + deep brand-orange downward chevrons */}
+      {/* Unified Scroll Cue (Mobile & Desktop): Sculpted dark-glass hardware mouse with deep brand-orange animated scroll wheel + cascading chevrons */}
       <button
         type="button"
         onClick={() => {
           document.getElementById('releases')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
         }}
-        className={`md:hidden absolute ${
-          isInAppBrowser ? 'bottom-[68px]' : 'bottom-[42px]'
-        } left-1/2 -translate-x-1/2 z-20 p-2 cursor-pointer group active:scale-95 transition-transform duration-200`}
-        aria-label="Scroll down to releases"
-      >
-        <span className="flex flex-col items-center justify-center w-[38px] h-[38px] rounded-full border border-white/25 bg-gradient-to-b from-white/[0.11] via-white/[0.03] to-black/35 backdrop-blur-md shadow-[0_8px_24px_rgba(0,0,0,0.75),inset_0_1px_0_rgba(255,255,255,0.28)] group-active:border-orange-500/75 transition-colors duration-200">
-          <span className="flex flex-col items-center -space-y-[2px] translate-y-[0.5px]" aria-hidden="true">
-            <svg
-              viewBox="0 0 14 8"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="1.75"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              className="hero-mobile-chev-1 w-[13px] h-[7.5px] text-white/80"
-            >
-              <path d="M2 1.5L7 6.2L12 1.5" />
-            </svg>
-            <svg
-              viewBox="0 0 14 8"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="1.75"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              className="hero-mobile-chev-2 w-[13px] h-[7.5px] text-orange-500 drop-shadow-[0_0_6px_rgba(249,115,22,0.55)]"
-            >
-              <path d="M2 1.5L7 6.2L12 1.5" />
-            </svg>
-          </span>
-        </span>
-      </button>
-
-      {/* Desktop Scroll Cue: Sculpted dark-glass hardware mouse with deep brand-orange animated scroll wheel + cascading chevrons */}
-      <button
-        type="button"
-        onClick={() => {
-          document.getElementById('releases')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-        }}
-        className="hidden md:flex absolute bottom-5 left-1/2 -translate-x-1/2 z-20 flex-col items-center gap-1.5 cursor-pointer group"
+        className={`flex absolute ${
+          isInAppBrowser ? 'bottom-[70px]' : 'bottom-[44px]'
+        } md:bottom-5 left-1/2 -translate-x-1/2 z-20 flex-col items-center gap-1.5 cursor-pointer group`}
         aria-label="Scroll down to releases"
       >
         <div className="relative w-[26px] h-[42px] rounded-full border border-white/25 group-hover:border-orange-500/75 bg-gradient-to-b from-white/[0.11] via-white/[0.03] to-black/30 backdrop-blur-md shadow-[0_8px_24px_rgba(0,0,0,0.7),inset_0_1px_0_rgba(255,255,255,0.28)] group-hover:shadow-[0_8px_26px_rgba(234,88,12,0.32),inset_0_1px_0_rgba(255,255,255,0.45)] flex items-start justify-center pt-2 transition-all duration-300">

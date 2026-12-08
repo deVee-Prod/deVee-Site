@@ -1095,11 +1095,6 @@ main#main-content:focus-visible {
   45%      { opacity: 0.85; transform: translateY(2px); }
 }
 
-@keyframes hero-mobile-chev {
-  0%, 100% { opacity: 0.35; transform: translateY(-1px); }
-  45%      { opacity: 1;    transform: translateY(2px); }
-}
-
 @keyframes hero-release-float {
   0%, 100% { transform: translateY(0); }
   50%      { transform: translateY(-3.5px); }
@@ -1162,12 +1157,6 @@ main#main-content:focus-visible {
   }
   .hero-chev-2 {
     animation: hero-chev-cascade 2s ease-in-out 0.28s infinite;
-  }
-  .hero-mobile-chev-1 {
-    animation: hero-mobile-chev 2s ease-in-out infinite;
-  }
-  .hero-mobile-chev-2 {
-    animation: hero-mobile-chev 2s ease-in-out 0.28s infinite;
   }
   .hero-release-float {
     animation: hero-release-float 2.4s ease-in-out infinite;

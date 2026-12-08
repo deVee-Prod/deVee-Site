@@ -1,4 +1,4 @@
-import{c as r,r as h,j as e,S as n}from"./main-QqbO93CH.js";import{Footer as w}from"./Footer-Priv9sRi.js";/**
+import{c as r,r as h,j as e,S as n}from"./main-CC7QVvxi.js";import{Footer as w}from"./Footer-n9CXLo7H.js";/**
  * @license lucide-react v0.344.0 - ISC
  *
  * This source code is licensed under the ISC license.
