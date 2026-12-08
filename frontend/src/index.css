@@ -1083,6 +1083,31 @@ main#main-content:focus-visible {
   50%      { transform: translateY(-6px); }
 }
 
+@keyframes hero-wheel-scroll {
+  0%   { transform: translateY(0); opacity: 0; }
+  20%  { transform: translateY(1px); opacity: 1; }
+  75%  { transform: translateY(11px); opacity: 0.9; }
+  100% { transform: translateY(14px); opacity: 0; }
+}
+
+@keyframes hero-chev-cascade {
+  0%, 100% { opacity: 0.18; transform: translateY(0); }
+  45%      { opacity: 0.85; transform: translateY(2px); }
+}
+
+@keyframes hero-hand-swipe {
+  0%, 100% { transform: translateY(3px) rotate(0deg); opacity: 0.72; }
+  40%      { transform: translateY(-5px) rotate(-5deg); opacity: 1; }
+  72%      { transform: translateY(-5px) rotate(-5deg); opacity: 0.9; }
+}
+
+@keyframes hero-touch-ripple {
+  0%   { transform: scale(0.5); opacity: 0; }
+  25%  { transform: scale(0.95); opacity: 0.85; }
+  75%  { transform: scale(1.7); opacity: 0; }
+  100% { transform: scale(1.7); opacity: 0; }
+}
+
 @keyframes hero-release-float {
   0%, 100% { transform: translateY(0); }
   50%      { transform: translateY(-3.5px); }
@@ -1136,6 +1161,21 @@ main#main-content:focus-visible {
   }
   .hero-mouse-float {
     animation: hero-mouse-float 2.4s ease-in-out infinite;
+  }
+  .hero-wheel-scroll {
+    animation: hero-wheel-scroll 2s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+  }
+  .hero-chev-1 {
+    animation: hero-chev-cascade 2s ease-in-out infinite;
+  }
+  .hero-chev-2 {
+    animation: hero-chev-cascade 2s ease-in-out 0.28s infinite;
+  }
+  .hero-hand-swipe {
+    animation: hero-hand-swipe 2.2s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+  }
+  .hero-touch-ripple {
+    animation: hero-touch-ripple 2.2s cubic-bezier(0.4, 0, 0.2, 1) infinite;
   }
   .hero-release-float {
     animation: hero-release-float 2.4s ease-in-out infinite;
