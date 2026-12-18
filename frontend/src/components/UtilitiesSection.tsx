@@ -13,177 +13,26 @@ const utilities = [
 ];
 
 type ToolItem = typeof utilities[number];
-type PlanetKind = 'violet-ringed' | 'teal-ringed' | 'obsidian-ringed';
 
-type OrbitBody =
-  | { kind: 'tool'; tool: ToolItem }
-  | { kind: 'planet'; planet: PlanetKind; id: string };
-
-// 2-ring desktop layout:
-// Inner ring: 2 clickable tools + 1 decorative ringed planet
-const desktopInnerBodies: OrbitBody[] = [
-  { kind: 'tool', tool: utilities[0] }, // File Converter (Red)
-  { kind: 'planet', planet: 'violet-ringed', id: 'planet-violet' },
-  { kind: 'tool', tool: utilities[5] }, // Instant Font (Blue)
-];
-
-// Outer ring: 4 clickable tools + 2 decorative ringed planets
-const desktopOuterBodies: OrbitBody[] = [
-  { kind: 'tool', tool: utilities[2] }, // Flash Juice (Orange)
-  { kind: 'planet', planet: 'teal-ringed', id: 'planet-teal' },
-  { kind: 'tool', tool: utilities[4] }, // PDF Killer (Green)
-  { kind: 'tool', tool: utilities[1] }, // BPM Calculator (Pink)
-  { kind: 'planet', planet: 'obsidian-ringed', id: 'planet-obsidian' },
-  { kind: 'tool', tool: utilities[3] }, // Release Ready (Yellow)
+// Authentic solar-system layout: each of the 6 tools orbits at its own distinct distance
+// and Keplerian speed (inner orbits move faster, outer orbits glide slower), with no drawn rings.
+const desktopOrbits: Array<{
+  tool: ToolItem;
+  rxScale: number;
+  ryScale: number;
+  speed: number;
+  startAngle: number;
+}> = [
+  { tool: utilities[0], rxScale: 0.28, ryScale: 0.30, speed: 1.32, startAngle: 32 },  // File Converter (Red) — closest
+  { tool: utilities[3], rxScale: 0.42, ryScale: 0.44, speed: 1.08, startAngle: 156 }, // Release Ready (Yellow)
+  { tool: utilities[5], rxScale: 0.57, ryScale: 0.58, speed: 0.88, startAngle: 286 }, // Instant Font (Blue)
+  { tool: utilities[2], rxScale: 0.71, ryScale: 0.72, speed: 0.73, startAngle: 92 },  // Flash Juice (Orange)
+  { tool: utilities[4], rxScale: 0.86, ryScale: 0.86, speed: 0.60, startAngle: 218 }, // PDF Killer (Green)
+  { tool: utilities[1], rxScale: 1.00, ryScale: 1.00, speed: 0.50, startAngle: 344 }, // BPM Calculator (Pink) — outermost
 ];
 
 // ─────────────────────────────────────────────
-// Decorative Non-Clickable Planets (Flat Editorial Vector — matching the matte + monoline style of the tool icons)
-// Colors strictly distinct from the 6 tools (Red, Blue, Orange, Green, Pink, Yellow):
-//   - Deep Violet / Amethyst (Inner)
-//   - Deep Cosmic Teal (Outer)
-//   - Obsidian / Titanium Silver (Outer)
-// ─────────────────────────────────────────────
-function CosmicPlanet({ kind, size }: { kind: PlanetKind; size: number }) {
-  const uid = `cp-${kind}`;
-  const box = Math.round(size * 2.35);
-
-  if (kind === 'violet-ringed') {
-    return (
-      <svg
-        width={box}
-        height={box}
-        viewBox="-60 -60 120 120"
-        style={{ overflow: 'visible', display: 'block', pointerEvents: 'none' }}
-      >
-        <defs>
-          <linearGradient id={`${uid}-body`} x1="15%" y1="10%" x2="85%" y2="90%">
-            <stop offset="0%" stopColor="#6d28d9" />
-            <stop offset="55%" stopColor="#4c1d95" />
-            <stop offset="100%" stopColor="#2e1065" />
-          </linearGradient>
-          <clipPath id={`${uid}-clip`}>
-            <circle cx="0" cy="0" r="23" />
-          </clipPath>
-        </defs>
-
-        {/* Back hairline rings */}
-        <g transform="rotate(-22)">
-          <path d="M -48 0 A 48 13.5 0 0 1 48 0" fill="none" stroke="rgba(233, 213, 255, 0.36)" strokeWidth="1.5" />
-          <path d="M -39 0 A 39 10.5 0 0 1 39 0" fill="none" stroke="rgba(196, 181, 253, 0.24)" strokeWidth="1" />
-        </g>
-
-        {/* Matte flat-editorial violet disc */}
-        <circle cx="0" cy="0" r="23" fill={`url(#${uid}-body)`} stroke="rgba(233, 213, 255, 0.28)" strokeWidth="1.25" />
-
-        {/* Subtle minimalist monoline details inside sphere */}
-        <g clipPath={`url(#${uid}-clip)`}>
-          <path d="M -26 -6 Q 0 -10 26 -5" fill="none" stroke="rgba(243, 232, 255, 0.22)" strokeWidth="1.15" />
-          <path d="M -26 5 Q 0 1 26 6" fill="none" stroke="rgba(243, 232, 255, 0.16)" strokeWidth="1" />
-          {/* Subtle shadow crescent on lower-right */}
-          <path d="M 10 -24 A 24 24 0 0 1 10 24 A 19 24 0 0 0 10 -24 Z" fill="rgba(15, 5, 36, 0.34)" />
-        </g>
-
-        {/* Front hairline rings */}
-        <g transform="rotate(-22)">
-          <path d="M -48 0 A 48 13.5 0 0 0 48 0" fill="none" stroke="rgba(243, 232, 255, 0.78)" strokeWidth="1.6" strokeLinecap="round" />
-          <path d="M -39 0 A 39 10.5 0 0 0 39 0" fill="none" stroke="rgba(216, 180, 254, 0.5)" strokeWidth="1.05" strokeLinecap="round" />
-        </g>
-      </svg>
-    );
-  }
-
-  if (kind === 'teal-ringed') {
-    return (
-      <svg
-        width={box}
-        height={box}
-        viewBox="-60 -60 120 120"
-        style={{ overflow: 'visible', display: 'block', pointerEvents: 'none' }}
-      >
-        <defs>
-          <linearGradient id={`${uid}-body`} x1="15%" y1="10%" x2="85%" y2="90%">
-            <stop offset="0%" stopColor="#0f766e" />
-            <stop offset="55%" stopColor="#115e59" />
-            <stop offset="100%" stopColor="#042f2e" />
-          </linearGradient>
-          <clipPath id={`${uid}-clip`}>
-            <circle cx="0" cy="0" r="22" />
-          </clipPath>
-        </defs>
-
-        {/* Back minimalist twin Neptune rings */}
-        <g transform="rotate(18)">
-          <path d="M -49 0 A 49 12.5 0 0 1 49 0" fill="none" stroke="rgba(204, 251, 241, 0.32)" strokeWidth="1.4" />
-          <path d="M -40 0 A 40 9.5 0 0 1 40 0" fill="none" stroke="rgba(153, 246, 228, 0.25)" strokeWidth="1" strokeDasharray="6 4" />
-        </g>
-
-        {/* Matte cosmic-teal disc */}
-        <circle cx="0" cy="0" r="22" fill={`url(#${uid}-body)`} stroke="rgba(204, 251, 241, 0.28)" strokeWidth="1.25" />
-
-        {/* Clean monoline planetary geometry inside sphere */}
-        <g clipPath={`url(#${uid}-clip)`}>
-          <path d="M -25 -7 Q 0 -3 25 -8" fill="none" stroke="rgba(204, 251, 241, 0.22)" strokeWidth="1.15" />
-          <path d="M -25 6 Q 0 10 25 5" fill="none" stroke="rgba(204, 251, 241, 0.16)" strokeWidth="1" />
-          <path d="M 9 -23 A 23 23 0 0 1 9 23 A 18 23 0 0 0 9 -23 Z" fill="rgba(2, 24, 23, 0.36)" />
-        </g>
-
-        {/* Front minimalist twin rings */}
-        <g transform="rotate(18)">
-          <path d="M -49 0 A 49 12.5 0 0 0 49 0" fill="none" stroke="rgba(204, 251, 241, 0.78)" strokeWidth="1.5" strokeLinecap="round" />
-          <path d="M -40 0 A 40 9.5 0 0 0 40 0" fill="none" stroke="rgba(153, 246, 228, 0.55)" strokeWidth="1.05" strokeDasharray="6 4" strokeLinecap="round" />
-        </g>
-      </svg>
-    );
-  }
-
-  // obsidian-ringed: sleek monochrome titanium/charcoal planet with clean silver hairline ring + tiny moonlet
-  return (
-    <svg
-      width={box}
-      height={box}
-      viewBox="-60 -60 120 120"
-      style={{ overflow: 'visible', display: 'block', pointerEvents: 'none' }}
-    >
-      <defs>
-        <linearGradient id={`${uid}-body`} x1="15%" y1="10%" x2="85%" y2="90%">
-          <stop offset="0%" stopColor="#52525b" />
-          <stop offset="55%" stopColor="#2e2e34" />
-          <stop offset="100%" stopColor="#141418" />
-        </linearGradient>
-        <clipPath id={`${uid}-clip`}>
-          <circle cx="0" cy="0" r="21" />
-        </clipPath>
-      </defs>
-
-      {/* Back crisp silver ring */}
-      <g transform="rotate(-15)">
-        <path d="M -45 0 A 45 11.5 0 0 1 45 0" fill="none" stroke="rgba(244, 244, 245, 0.28)" strokeWidth="1.4" />
-      </g>
-
-      {/* Matte obsidian-slate disc */}
-      <circle cx="0" cy="0" r="21" fill={`url(#${uid}-body)`} stroke="rgba(244, 244, 245, 0.30)" strokeWidth="1.25" />
-
-      {/* Minimalist crescent & meridian line */}
-      <g clipPath={`url(#${uid}-clip)`}>
-        <circle cx="-6" cy="-5" r="4.5" fill="none" stroke="rgba(244, 244, 245, 0.20)" strokeWidth="1" />
-        <circle cx="5" cy="7" r="2.6" fill="none" stroke="rgba(244, 244, 245, 0.16)" strokeWidth="1" />
-        <path d="M 8 -22 A 22 22 0 0 1 8 22 A 17 22 0 0 0 8 -22 Z" fill="rgba(0, 0, 0, 0.42)" />
-      </g>
-
-      {/* Front crisp silver ring */}
-      <g transform="rotate(-15)">
-        <path d="M -45 0 A 45 11.5 0 0 0 45 0" fill="none" stroke="rgba(244, 244, 245, 0.72)" strokeWidth="1.5" strokeLinecap="round" />
-      </g>
-
-      {/* Minimalist titanium moonlet */}
-      <circle cx="32" cy="-19" r="3.4" fill="#27272a" stroke="rgba(244, 244, 245, 0.72)" strokeWidth="1.15" />
-    </svg>
-  );
-}
-
-// ─────────────────────────────────────────────
-// Desktop Solar System (True 3D 2-Ring Perspective)
+// Desktop Solar System (True 3D Perspective, 6 Distinct Orbits, No Rings)
 // ─────────────────────────────────────────────
 function SolarSystem() {
   const [hoveredTool, setHoveredTool] = useState<string | null>(null);
@@ -197,7 +46,6 @@ function SolarSystem() {
     const updateWidth = () => {
       const vw = typeof window !== 'undefined' ? window.innerWidth : 1360;
       const measured = stageRef.current?.getBoundingClientRect().width || vw;
-      // Wide cinematic feel while safely staying inside the viewport & scrollbar
       setStageWidth(Math.min(1440, Math.max(740, Math.min(vw - 24, measured))));
     };
     updateWidth();
@@ -206,24 +54,14 @@ function SolarSystem() {
   }, []);
 
   const W = stageWidth;
-  const H = 550;
+  const H = 540;
   const CX = W / 2;
-  const CY = 260;
-  const OUTER_RX = Math.min(610, Math.max(320, W * 0.435));
-  const OUTER_RY = 188;
-  const INNER_RX = OUTER_RX * 0.56;
-  const INNER_RY = 108;
-  const SPEED = 0.015;
+  const CY = 256;
+  const MAX_RX = Math.min(600, Math.max(320, W * 0.43));
+  const MAX_RY = 184;
+  const BASE_SPEED = 0.015;
 
-  // Organic non-symmetric starting phases: 6 bodies on outer ring (4 tools + 2 planets), 3 on inner ring (2 tools + 1 planet)
-  const [outerAngles, setOuterAngles] = useState(() => {
-    const organicOuter = [12, 74, 136, 198, 258, 318];
-    return desktopOuterBodies.map((_, i) => organicOuter[i] ?? (i * 360) / desktopOuterBodies.length);
-  });
-  const [innerAngles, setInnerAngles] = useState(() => {
-    const organicInner = [52, 172, 292];
-    return desktopInnerBodies.map((_, i) => organicInner[i] ?? (30 + (i * 360) / desktopInnerBodies.length) % 360);
-  });
+  const [angles, setAngles] = useState(() => desktopOrbits.map(o => o.startAngle));
 
   useEffect(() => {
     const prefersReduced =
@@ -244,10 +82,10 @@ function SolarSystem() {
       lastTimeRef.current = time;
 
       if (!paused && !hoveredTool && !selectedTool) {
-        const step = SPEED * delta;
-        // Outer ring glides clockwise, inner ring orbits counter-clockwise
-        setOuterAngles(prev => prev.map(a => (a + step * 0.72) % 360));
-        setInnerAngles(prev => prev.map(a => (a - step * 0.94 + 360) % 360));
+        const step = BASE_SPEED * delta;
+        setAngles(prev =>
+          prev.map((a, i) => (a + step * desktopOrbits[i].speed) % 360)
+        );
       }
       animRef.current = requestAnimationFrame(tick);
     };
@@ -257,7 +95,7 @@ function SolarSystem() {
       cancelAnimationFrame(animRef.current);
       document.removeEventListener('visibilitychange', onVisibility);
     };
-  }, [hoveredTool, selectedTool, SPEED]);
+  }, [hoveredTool, selectedTool]);
 
   const toXY = (angleDeg: number, rx: number, ry: number) => {
     const rad = (angleDeg * Math.PI) / 180;
@@ -267,25 +105,16 @@ function SolarSystem() {
     };
   };
 
-  const outerItems = desktopOuterBodies.map((body, i) => {
-    const pos = toXY(outerAngles[i], OUTER_RX, OUTER_RY);
-    return { body, pos, angle: outerAngles[i], orbit: 'outer' as const, i };
-  });
-  const innerItems = desktopInnerBodies.map((body, i) => {
-    const pos = toXY(innerAngles[i], INNER_RX, INNER_RY);
-    return { body, pos, angle: innerAngles[i], orbit: 'inner' as const, i };
-  });
-  const allItems = [...outerItems, ...innerItems].sort((a, b) => a.pos.y - b.pos.y);
+  const allItems = desktopOrbits
+    .map((orbit, i) => {
+      const rx = MAX_RX * orbit.rxScale;
+      const ry = MAX_RY * orbit.ryScale;
+      const pos = toXY(angles[i], rx, ry);
+      return { tool: orbit.tool, pos, angle: angles[i], i };
+    })
+    .sort((a, b) => a.pos.y - b.pos.y);
 
-  const toolSize = (orbit: 'inner' | 'outer', depth: number) => {
-    if (orbit === 'inner') return 42 + depth * 28; // 42px back -> 70px front
-    return 38 + depth * 26; // 38px back -> 64px front
-  };
-
-  const planetSize = (orbit: 'inner' | 'outer', depth: number) => {
-    if (orbit === 'inner') return 36 + depth * 24; // sphere diameter; rings span 2.5x
-    return 34 + depth * 22;
-  };
+  const iconSize = (depth: number) => 42 + depth * 28; // 42px back -> 70px front
 
   return (
     <div ref={stageRef} className="relative select-none w-full" style={{ height: H }}>
@@ -298,31 +127,7 @@ function SolarSystem() {
           transform: 'translateX(-50%)',
         }}
       >
-        {/* Layer 1: Continuous 3D Dual Orbit Rings */}
-        <svg
-          width={W}
-          height={H}
-          viewBox={`0 0 ${W} ${H}`}
-          style={{ position: 'absolute', inset: 0, pointerEvents: 'none', zIndex: 1 }}
-        >
-          <defs>
-            <linearGradient id="orbitDepthOuter" x1="0%" y1="0%" x2="0%" y2="100%">
-              <stop offset="0%" stopColor="rgba(234,179,8,0.08)" />
-              <stop offset="50%" stopColor="rgba(234,179,8,0.18)" />
-              <stop offset="100%" stopColor="rgba(249,115,22,0.34)" />
-            </linearGradient>
-            <linearGradient id="orbitDepthInner" x1="0%" y1="0%" x2="0%" y2="100%">
-              <stop offset="0%" stopColor="rgba(234,179,8,0.14)" />
-              <stop offset="50%" stopColor="rgba(234,179,8,0.28)" />
-              <stop offset="100%" stopColor="rgba(245,158,11,0.50)" />
-            </linearGradient>
-          </defs>
-          <ellipse cx={CX} cy={CY} rx={OUTER_RX} ry={OUTER_RY} fill="none" stroke="url(#orbitDepthOuter)" strokeWidth="1" />
-          <ellipse cx={CX} cy={CY} rx={INNER_RX} ry={INNER_RY} fill="none" stroke="url(#orbitDepthInner)" strokeWidth="1.2" />
-          <ellipse cx={CX} cy={CY} rx={INNER_RX + 3} ry={INNER_RY + 1.5} fill="none" stroke="rgba(234,179,8,0.08)" strokeWidth="0.6" />
-        </svg>
-
-        {/* Layer 2: Central Sun at zIndex = CY so back bodies pass BEHIND it and front bodies pass IN FRONT of it */}
+        {/* Central Sun at zIndex = CY so back tools pass BEHIND it and front tools pass IN FRONT of it */}
         <svg
           width={W}
           height={H}
@@ -340,55 +145,27 @@ function SolarSystem() {
               <stop offset="100%" stopColor="rgba(249, 115, 22, 0)" />
             </radialGradient>
           </defs>
-          <circle cx={CX} cy={CY} r={54} fill="rgba(234,179,8,0.055)" />
-          <circle cx={CX} cy={CY} r={28} fill="rgba(249,115,22,0.13)" />
+          <circle cx={CX} cy={CY} r={58} fill="rgba(234,179,8,0.055)" />
+          <circle cx={CX} cy={CY} r={30} fill="rgba(249,115,22,0.13)" />
           <g filter="url(#starGlow)">
-            <circle cx={CX} cy={CY} r={36} fill="rgba(249, 115, 22, 0.16)">
-              <animate attributeName="r" values="32;39;32" dur="3.2s" repeatCount="indefinite" />
+            <circle cx={CX} cy={CY} r={38} fill="rgba(249, 115, 22, 0.17)">
+              <animate attributeName="r" values="34;41;34" dur="3.2s" repeatCount="indefinite" />
               <animate attributeName="opacity" values="0.32;0.62;0.32" dur="3.2s" repeatCount="indefinite" />
             </circle>
-            <circle cx={CX} cy={CY} r={13} fill="url(#sunGradientOrange)" />
+            <circle cx={CX} cy={CY} r={14} fill="url(#sunGradientOrange)" />
           </g>
         </svg>
 
-        {/* Layer 3: Orbiting Tools + Decorative Ringed Planets with Real 3D Depth */}
-        {allItems.map(({ body, pos, orbit, angle, i }) => {
-          const itemKey = `${orbit}-${i}`;
+        {/* Orbiting Tools with Real 3D Depth */}
+        {allItems.map(({ tool, pos, angle, i }) => {
+          const itemKey = `tool-${i}`;
+          const isHovered = hoveredTool === itemKey;
           const sinVal = Math.sin((angle * Math.PI) / 180);
           const depth = (sinVal + 1) / 2; // 0 = far back, 1 = close front
+          const size = iconSize(depth);
 
-          if (body.kind === 'planet') {
-            const pSize = planetSize(orbit, depth);
-            const backBlur = depth < 0.35 ? ((0.35 - depth) / 0.35) * 1.2 : 0;
-            const depthOpacity = 0.48 + depth * 0.46;
-            const depthBrightness = 0.78 + depth * 0.24;
-
-            return (
-              <div
-                key={body.id}
-                aria-hidden="true"
-                style={{
-                  position: 'absolute',
-                  left: 0,
-                  top: 0,
-                  transform: `translate3d(${pos.x}px, ${pos.y}px, 0) translate(-50%, -50%)`,
-                  zIndex: Math.round(pos.y),
-                  opacity: depthOpacity,
-                  filter: `blur(${backBlur.toFixed(2)}px) brightness(${depthBrightness.toFixed(2)})`,
-                  willChange: 'transform',
-                  pointerEvents: 'none',
-                }}
-              >
-                <CosmicPlanet kind={body.planet} size={pSize} />
-              </div>
-            );
-          }
-
-          const { tool } = body;
-          const isHovered = hoveredTool === itemKey;
-          const size = toolSize(orbit, depth);
           const backBlur = isHovered ? 0 : depth < 0.35 ? ((0.35 - depth) / 0.35) * 1.15 : 0;
-          const depthOpacity = isHovered ? 1 : 0.52 + depth * 0.48;
+          const depthOpacity = isHovered ? 1 : 0.54 + depth * 0.46;
           const depthBrightness = isHovered ? 1.06 : 0.78 + depth * 0.24;
 
           return (
@@ -444,7 +221,7 @@ function SolarSystem() {
                   />
                 </div>
 
-                {/* Discreet Hover-Only Name Pill (invisible when idle) */}
+                {/* Discreet Hover-Only Name Pill */}
                 {isHovered && (
                   <div
                     className="pointer-events-none absolute left-1/2 -translate-x-1/2 top-full mt-2.5 px-3 py-1 rounded-full bg-black/85 backdrop-blur-md border border-white/15 text-white text-[10px] font-bold uppercase tracking-[0.18em] whitespace-nowrap shadow-xl"
@@ -457,11 +234,11 @@ function SolarSystem() {
           );
         })}
 
-        {/* Symmetrically Spaced Caption Below Outer Orbit */}
+        {/* Symmetrically Spaced Caption Below Solar System */}
         <div
           style={{
             position: 'absolute',
-            top: CY + OUTER_RY + 52,
+            top: CY + MAX_RY + 52,
             left: '50%',
             transform: 'translateX(-50%)',
             fontSize: 9,
