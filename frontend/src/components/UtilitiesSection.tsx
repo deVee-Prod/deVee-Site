@@ -14,25 +14,21 @@ const utilities = [
 
 type ToolItem = typeof utilities[number];
 
-// Authentic solar-system layout: each of the 6 tools orbits at its own distinct distance
-// and Keplerian speed (inner orbits move faster, outer orbits glide slower), with no drawn rings.
-const desktopOrbits: Array<{
-  tool: ToolItem;
-  rxScale: number;
-  ryScale: number;
-  speed: number;
-  startAngle: number;
-}> = [
-  { tool: utilities[0], rxScale: 0.28, ryScale: 0.30, speed: 1.32, startAngle: 32 },  // File Converter (Red) — closest
-  { tool: utilities[3], rxScale: 0.42, ryScale: 0.44, speed: 1.08, startAngle: 156 }, // Release Ready (Yellow)
-  { tool: utilities[5], rxScale: 0.57, ryScale: 0.58, speed: 0.88, startAngle: 286 }, // Instant Font (Blue)
-  { tool: utilities[2], rxScale: 0.71, ryScale: 0.72, speed: 0.73, startAngle: 92 },  // Flash Juice (Orange)
-  { tool: utilities[4], rxScale: 0.86, ryScale: 0.86, speed: 0.60, startAngle: 218 }, // PDF Killer (Green)
-  { tool: utilities[1], rxScale: 1.00, ryScale: 1.00, speed: 0.50, startAngle: 344 }, // BPM Calculator (Pink) — outermost
+// Clean 2-ring desktop layout: 2 tools on inner ring (180° apart) + 4 tools on outer ring (90° apart)
+const desktopInnerTools: ToolItem[] = [
+  utilities[0], // File Converter (Red)
+  utilities[5], // Instant Font (Blue)
+];
+
+const desktopOuterTools: ToolItem[] = [
+  utilities[2], // Flash Juice (Orange)
+  utilities[4], // PDF Killer (Green)
+  utilities[1], // BPM Calculator (Pink)
+  utilities[3], // Release Ready (Yellow)
 ];
 
 // ─────────────────────────────────────────────
-// Desktop Solar System (True 3D Perspective, 6 Distinct Orbits, No Rings)
+// Desktop Solar System (True 3D Perspective: 2 Inner + 4 Outer)
 // ─────────────────────────────────────────────
 function SolarSystem() {
   const [hoveredTool, setHoveredTool] = useState<string | null>(null);
@@ -57,11 +53,14 @@ function SolarSystem() {
   const H = 540;
   const CX = W / 2;
   const CY = 256;
-  const MAX_RX = Math.min(600, Math.max(320, W * 0.43));
-  const MAX_RY = 184;
-  const BASE_SPEED = 0.015;
+  const OUTER_RX = Math.min(600, Math.max(320, W * 0.43));
+  const OUTER_RY = 184;
+  const INNER_RX = OUTER_RX * 0.56;
+  const INNER_RY = 106;
+  const SPEED = 0.015;
 
-  const [angles, setAngles] = useState(() => desktopOrbits.map(o => o.startAngle));
+  const [outerAngles, setOuterAngles] = useState(() => [14, 104, 194, 284]);
+  const [innerAngles, setInnerAngles] = useState(() => [42, 222]);
 
   useEffect(() => {
     const prefersReduced =
@@ -82,10 +81,10 @@ function SolarSystem() {
       lastTimeRef.current = time;
 
       if (!paused && !hoveredTool && !selectedTool) {
-        const step = BASE_SPEED * delta;
-        setAngles(prev =>
-          prev.map((a, i) => (a + step * desktopOrbits[i].speed) % 360)
-        );
+        const step = SPEED * delta;
+        // Outer ring glides clockwise, inner ring orbits counter-clockwise
+        setOuterAngles(prev => prev.map(a => (a + step * 0.72) % 360));
+        setInnerAngles(prev => prev.map(a => (a - step + 360) % 360));
       }
       animRef.current = requestAnimationFrame(tick);
     };
@@ -95,7 +94,7 @@ function SolarSystem() {
       cancelAnimationFrame(animRef.current);
       document.removeEventListener('visibilitychange', onVisibility);
     };
-  }, [hoveredTool, selectedTool]);
+  }, [hoveredTool, selectedTool, SPEED]);
 
   const toXY = (angleDeg: number, rx: number, ry: number) => {
     const rad = (angleDeg * Math.PI) / 180;
@@ -105,16 +104,20 @@ function SolarSystem() {
     };
   };
 
-  const allItems = desktopOrbits
-    .map((orbit, i) => {
-      const rx = MAX_RX * orbit.rxScale;
-      const ry = MAX_RY * orbit.ryScale;
-      const pos = toXY(angles[i], rx, ry);
-      return { tool: orbit.tool, pos, angle: angles[i], i };
-    })
-    .sort((a, b) => a.pos.y - b.pos.y);
+  const outerItems = desktopOuterTools.map((tool, i) => {
+    const pos = toXY(outerAngles[i], OUTER_RX, OUTER_RY);
+    return { tool, pos, angle: outerAngles[i], orbit: 'outer' as const, i };
+  });
+  const innerItems = desktopInnerTools.map((tool, i) => {
+    const pos = toXY(innerAngles[i], INNER_RX, INNER_RY);
+    return { tool, pos, angle: innerAngles[i], orbit: 'inner' as const, i };
+  });
+  const allItems = [...outerItems, ...innerItems].sort((a, b) => a.pos.y - b.pos.y);
 
-  const iconSize = (depth: number) => 42 + depth * 28; // 42px back -> 70px front
+  const iconSize = (orbit: 'inner' | 'outer', depth: number) => {
+    if (orbit === 'inner') return 44 + depth * 28; // 44px back -> 72px front
+    return 40 + depth * 26; // 40px back -> 66px front
+  };
 
   return (
     <div ref={stageRef} className="relative select-none w-full" style={{ height: H }}>
@@ -127,7 +130,31 @@ function SolarSystem() {
           transform: 'translateX(-50%)',
         }}
       >
-        {/* Central Sun at zIndex = CY so back tools pass BEHIND it and front tools pass IN FRONT of it */}
+        {/* Layer 1: Continuous 3D Orbit Rings */}
+        <svg
+          width={W}
+          height={H}
+          viewBox={`0 0 ${W} ${H}`}
+          style={{ position: 'absolute', inset: 0, pointerEvents: 'none', zIndex: 1 }}
+        >
+          <defs>
+            <linearGradient id="orbitDepthOuter" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stopColor="rgba(234,179,8,0.08)" />
+              <stop offset="50%" stopColor="rgba(234,179,8,0.18)" />
+              <stop offset="100%" stopColor="rgba(249,115,22,0.34)" />
+            </linearGradient>
+            <linearGradient id="orbitDepthInner" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stopColor="rgba(234,179,8,0.14)" />
+              <stop offset="50%" stopColor="rgba(234,179,8,0.28)" />
+              <stop offset="100%" stopColor="rgba(245,158,11,0.50)" />
+            </linearGradient>
+          </defs>
+          <ellipse cx={CX} cy={CY} rx={OUTER_RX} ry={OUTER_RY} fill="none" stroke="url(#orbitDepthOuter)" strokeWidth="1" />
+          <ellipse cx={CX} cy={CY} rx={INNER_RX} ry={INNER_RY} fill="none" stroke="url(#orbitDepthInner)" strokeWidth="1.2" />
+          <ellipse cx={CX} cy={CY} rx={INNER_RX + 3} ry={INNER_RY + 1.5} fill="none" stroke="rgba(234,179,8,0.08)" strokeWidth="0.6" />
+        </svg>
+
+        {/* Layer 2: Central Sun at zIndex = CY so back tools pass BEHIND it and front tools pass IN FRONT of it */}
         <svg
           width={W}
           height={H}
@@ -145,27 +172,27 @@ function SolarSystem() {
               <stop offset="100%" stopColor="rgba(249, 115, 22, 0)" />
             </radialGradient>
           </defs>
-          <circle cx={CX} cy={CY} r={58} fill="rgba(234,179,8,0.055)" />
-          <circle cx={CX} cy={CY} r={30} fill="rgba(249,115,22,0.13)" />
+          <circle cx={CX} cy={CY} r={54} fill="rgba(234,179,8,0.055)" />
+          <circle cx={CX} cy={CY} r={28} fill="rgba(249,115,22,0.13)" />
           <g filter="url(#starGlow)">
-            <circle cx={CX} cy={CY} r={38} fill="rgba(249, 115, 22, 0.17)">
-              <animate attributeName="r" values="34;41;34" dur="3.2s" repeatCount="indefinite" />
+            <circle cx={CX} cy={CY} r={36} fill="rgba(249, 115, 22, 0.16)">
+              <animate attributeName="r" values="32;39;32" dur="3.2s" repeatCount="indefinite" />
               <animate attributeName="opacity" values="0.32;0.62;0.32" dur="3.2s" repeatCount="indefinite" />
             </circle>
-            <circle cx={CX} cy={CY} r={14} fill="url(#sunGradientOrange)" />
+            <circle cx={CX} cy={CY} r={13} fill="url(#sunGradientOrange)" />
           </g>
         </svg>
 
-        {/* Orbiting Tools with Real 3D Depth */}
-        {allItems.map(({ tool, pos, angle, i }) => {
-          const itemKey = `tool-${i}`;
+        {/* Layer 3: Orbiting Tools with Real 3D Depth */}
+        {allItems.map(({ tool, pos, orbit, angle, i }) => {
+          const itemKey = `${orbit}-${i}`;
           const isHovered = hoveredTool === itemKey;
           const sinVal = Math.sin((angle * Math.PI) / 180);
           const depth = (sinVal + 1) / 2; // 0 = far back, 1 = close front
-          const size = iconSize(depth);
+          const size = iconSize(orbit, depth);
 
           const backBlur = isHovered ? 0 : depth < 0.35 ? ((0.35 - depth) / 0.35) * 1.15 : 0;
-          const depthOpacity = isHovered ? 1 : 0.54 + depth * 0.46;
+          const depthOpacity = isHovered ? 1 : 0.52 + depth * 0.48;
           const depthBrightness = isHovered ? 1.06 : 0.78 + depth * 0.24;
 
           return (
@@ -234,11 +261,11 @@ function SolarSystem() {
           );
         })}
 
-        {/* Symmetrically Spaced Caption Below Solar System */}
+        {/* Symmetrically Spaced Caption Below Outer Orbit */}
         <div
           style={{
             position: 'absolute',
-            top: CY + MAX_RY + 52,
+            top: CY + OUTER_RY + 52,
             left: '50%',
             transform: 'translateX(-50%)',
             fontSize: 9,
