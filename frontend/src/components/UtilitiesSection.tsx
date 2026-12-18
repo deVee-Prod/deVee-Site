@@ -1,4 +1,4 @@
-import React, { useRef, useEffect, useState } from 'react';
+import React, { useRef, useState } from 'react';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
 import { motion } from 'framer-motion';
 import { useNoTabStop } from '../utils/useNoTabStop';
@@ -14,212 +14,95 @@ const utilities = [
 
 type ToolItem = typeof utilities[number];
 
-// Clean 2-ring desktop layout: 2 tools on inner ring (180° apart) + 4 tools on outer ring (90° apart)
-const desktopInnerTools: ToolItem[] = [
-  utilities[0], // File Converter (Red)
-  utilities[5], // Instant Font (Blue)
-];
-
-const desktopOuterTools: ToolItem[] = [
-  utilities[2], // Flash Juice (Orange)
-  utilities[4], // PDF Killer (Green)
-  utilities[1], // BPM Calculator (Pink)
-  utilities[3], // Release Ready (Yellow)
+// Dispersed color order along the sweeping 3D crescent arc (left -> right)
+const desktopArcTools: Array<{
+  tool: ToolItem;
+  x: number;     // percentage across stage
+  y: number;     // percentage down stage
+  size: number;  // base diameter in px (outer smaller -> center larger for 3D depth)
+  opacity: number;
+  floatDur: number;
+  floatDelay: number;
+}> = [
+  { tool: utilities[0], x: 10, y: 34, size: 70, opacity: 0.84, floatDur: 4.4, floatDelay: 0.0 }, // File Converter (Red)
+  { tool: utilities[5], x: 25, y: 56, size: 80, opacity: 0.93, floatDur: 4.9, floatDelay: 0.7 }, // Instant Font (Blue)
+  { tool: utilities[2], x: 41.5, y: 69, size: 90, opacity: 1.0, floatDur: 4.5, floatDelay: 1.3 }, // Flash Juice (Orange)
+  { tool: utilities[4], x: 58.5, y: 69, size: 90, opacity: 1.0, floatDur: 4.7, floatDelay: 0.4 }, // PDF Killer (Green)
+  { tool: utilities[1], x: 75, y: 56, size: 80, opacity: 0.93, floatDur: 5.1, floatDelay: 1.1 }, // BPM Calculator (Pink)
+  { tool: utilities[3], x: 90, y: 34, size: 70, opacity: 0.84, floatDur: 4.6, floatDelay: 1.8 }, // Release Ready (Yellow)
 ];
 
 // ─────────────────────────────────────────────
-// Desktop Solar System (True 3D Perspective: 2 Inner + 4 Outer)
+// Desktop Floating 3D Arc
 // ─────────────────────────────────────────────
-function SolarSystem() {
-  const [hoveredTool, setHoveredTool] = useState<string | null>(null);
+function FloatingToolsArc() {
+  const [hoveredIdx, setHoveredIdx] = useState<number | null>(null);
   const [selectedTool, setSelectedTool] = useState<ToolItem | null>(null);
-  const [stageWidth, setStageWidth] = useState(1360);
-  const stageRef = useRef<HTMLDivElement>(null);
-  const animRef = useRef<number>(0);
-  const lastTimeRef = useRef<number>(0);
-
-  useEffect(() => {
-    const updateWidth = () => {
-      const vw = typeof window !== 'undefined' ? window.innerWidth : 1360;
-      const measured = stageRef.current?.getBoundingClientRect().width || vw;
-      setStageWidth(Math.min(1440, Math.max(740, Math.min(vw - 24, measured))));
-    };
-    updateWidth();
-    window.addEventListener('resize', updateWidth);
-    return () => window.removeEventListener('resize', updateWidth);
-  }, []);
-
-  const W = stageWidth;
-  const H = 540;
-  const CX = W / 2;
-  const CY = 256;
-  const OUTER_RX = Math.min(600, Math.max(320, W * 0.43));
-  const OUTER_RY = 184;
-  const INNER_RX = OUTER_RX * 0.56;
-  const INNER_RY = 106;
-  const SPEED = 0.015;
-
-  const [outerAngles, setOuterAngles] = useState(() => [14, 104, 194, 284]);
-  const [innerAngles, setInnerAngles] = useState(() => [42, 222]);
-
-  useEffect(() => {
-    const prefersReduced =
-      typeof window !== 'undefined' &&
-      window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
-    if (prefersReduced) return;
-
-    let paused = false;
-    const onVisibility = () => {
-      paused = document.hidden;
-      if (!paused) lastTimeRef.current = 0;
-    };
-    document.addEventListener('visibilitychange', onVisibility);
-
-    const tick = (time: number) => {
-      if (!lastTimeRef.current) lastTimeRef.current = time;
-      const delta = Math.min(40, time - lastTimeRef.current);
-      lastTimeRef.current = time;
-
-      if (!paused && !hoveredTool && !selectedTool) {
-        const step = SPEED * delta;
-        // Outer ring glides clockwise, inner ring orbits counter-clockwise
-        setOuterAngles(prev => prev.map(a => (a + step * 0.72) % 360));
-        setInnerAngles(prev => prev.map(a => (a - step + 360) % 360));
-      }
-      animRef.current = requestAnimationFrame(tick);
-    };
-
-    animRef.current = requestAnimationFrame(tick);
-    return () => {
-      cancelAnimationFrame(animRef.current);
-      document.removeEventListener('visibilitychange', onVisibility);
-    };
-  }, [hoveredTool, selectedTool, SPEED]);
-
-  const toXY = (angleDeg: number, rx: number, ry: number) => {
-    const rad = (angleDeg * Math.PI) / 180;
-    return {
-      x: CX + rx * Math.cos(rad),
-      y: CY + ry * Math.sin(rad),
-    };
-  };
-
-  const outerItems = desktopOuterTools.map((tool, i) => {
-    const pos = toXY(outerAngles[i], OUTER_RX, OUTER_RY);
-    return { tool, pos, angle: outerAngles[i], orbit: 'outer' as const, i };
-  });
-  const innerItems = desktopInnerTools.map((tool, i) => {
-    const pos = toXY(innerAngles[i], INNER_RX, INNER_RY);
-    return { tool, pos, angle: innerAngles[i], orbit: 'inner' as const, i };
-  });
-  const allItems = [...outerItems, ...innerItems].sort((a, b) => a.pos.y - b.pos.y);
-
-  const iconSize = (orbit: 'inner' | 'outer', depth: number) => {
-    if (orbit === 'inner') return 44 + depth * 28; // 44px back -> 72px front
-    return 40 + depth * 26; // 40px back -> 66px front
-  };
+  const activeTool = hoveredIdx !== null ? desktopArcTools[hoveredIdx].tool : null;
 
   return (
-    <div ref={stageRef} className="relative select-none w-full" style={{ height: H }}>
+    <div className="relative select-none w-full max-w-[1160px] mx-auto" style={{ height: 420 }}>
+      {/* Ambient horizon glow nestled inside the arc — subtly tints to hovered tool color */}
       <div
+        className="pointer-events-none absolute left-1/2 top-[38%] -translate-x-1/2 -translate-y-1/2 w-[440px] h-[200px] rounded-full transition-all duration-500"
         style={{
-          position: 'absolute',
-          width: W,
-          height: H,
-          left: '50%',
-          transform: 'translateX(-50%)',
+          background: activeTool
+            ? `radial-gradient(ellipse at center, ${activeTool.color.replace('0.85', '0.24')} 0%, rgba(249, 115, 22, 0.06) 45%, rgba(0, 0, 0, 0) 72%)`
+            : 'radial-gradient(ellipse at center, rgba(249, 115, 22, 0.20) 0%, rgba(234, 179, 8, 0.06) 45%, rgba(0, 0, 0, 0) 72%)',
+          filter: 'blur(22px)',
         }}
-      >
-        {/* Layer 1: Continuous 3D Orbit Rings */}
-        <svg
-          width={W}
-          height={H}
-          viewBox={`0 0 ${W} ${H}`}
-          style={{ position: 'absolute', inset: 0, pointerEvents: 'none', zIndex: 1 }}
+      />
+
+      {/* Centered Dynamic Spotlight Readout */}
+      <div className="pointer-events-none absolute left-1/2 top-[22%] -translate-x-1/2 text-center w-full max-w-[420px] px-4 z-10">
+        <div
+          key={activeTool ? activeTool.name : 'idle'}
+          className="transition-all duration-300"
         >
-          <defs>
-            <linearGradient id="orbitDepthOuter" x1="0%" y1="0%" x2="0%" y2="100%">
-              <stop offset="0%" stopColor="rgba(234,179,8,0.08)" />
-              <stop offset="50%" stopColor="rgba(234,179,8,0.18)" />
-              <stop offset="100%" stopColor="rgba(249,115,22,0.34)" />
-            </linearGradient>
-            <linearGradient id="orbitDepthInner" x1="0%" y1="0%" x2="0%" y2="100%">
-              <stop offset="0%" stopColor="rgba(234,179,8,0.14)" />
-              <stop offset="50%" stopColor="rgba(234,179,8,0.28)" />
-              <stop offset="100%" stopColor="rgba(245,158,11,0.50)" />
-            </linearGradient>
-          </defs>
-          <ellipse cx={CX} cy={CY} rx={OUTER_RX} ry={OUTER_RY} fill="none" stroke="url(#orbitDepthOuter)" strokeWidth="1" />
-          <ellipse cx={CX} cy={CY} rx={INNER_RX} ry={INNER_RY} fill="none" stroke="url(#orbitDepthInner)" strokeWidth="1.2" />
-          <ellipse cx={CX} cy={CY} rx={INNER_RX + 3} ry={INNER_RY + 1.5} fill="none" stroke="rgba(234,179,8,0.08)" strokeWidth="0.6" />
-        </svg>
+          <h3 className="text-white text-xl lg:text-2xl font-black tracking-[0.22em] uppercase drop-shadow-[0_2px_18px_rgba(0,0,0,0.8)]">
+            {activeTool ? activeTool.name : 'FREE TOOLS'}
+          </h3>
+          <p className="text-white/55 text-xs lg:text-[13px] font-medium mt-2 leading-relaxed min-h-[38px]">
+            {activeTool
+              ? activeTool.desc
+              : 'Hover any tool to preview — click to launch for free.'}
+          </p>
+        </div>
+      </div>
 
-        {/* Layer 2: Central Sun at zIndex = CY so back tools pass BEHIND it and front tools pass IN FRONT of it */}
-        <svg
-          width={W}
-          height={H}
-          viewBox={`0 0 ${W} ${H}`}
-          style={{ position: 'absolute', inset: 0, pointerEvents: 'none', zIndex: Math.round(CY) }}
-        >
-          <defs>
-            <filter id="starGlow" x="-100%" y="-100%" width="300%" height="300%">
-              <feGaussianBlur stdDeviation="14" result="blur" />
-              <feComposite in="SourceGraphic" in2="blur" operator="over" />
-            </filter>
-            <radialGradient id="sunGradientOrange">
-              <stop offset="0%" stopColor="#fff7ed" />
-              <stop offset="30%" stopColor="#f97316" />
-              <stop offset="100%" stopColor="rgba(249, 115, 22, 0)" />
-            </radialGradient>
-          </defs>
-          <circle cx={CX} cy={CY} r={54} fill="rgba(234,179,8,0.055)" />
-          <circle cx={CX} cy={CY} r={28} fill="rgba(249,115,22,0.13)" />
-          <g filter="url(#starGlow)">
-            <circle cx={CX} cy={CY} r={36} fill="rgba(249, 115, 22, 0.16)">
-              <animate attributeName="r" values="32;39;32" dur="3.2s" repeatCount="indefinite" />
-              <animate attributeName="opacity" values="0.32;0.62;0.32" dur="3.2s" repeatCount="indefinite" />
-            </circle>
-            <circle cx={CX} cy={CY} r={13} fill="url(#sunGradientOrange)" />
-          </g>
-        </svg>
+      {/* 6 Floating Tool Medallions Arranged in a Sweeping 3D Crescent Arc */}
+      {desktopArcTools.map(({ tool, x, y, size, opacity, floatDur, floatDelay }, idx) => {
+        const isHovered = hoveredIdx === idx;
+        const isDimmed = hoveredIdx !== null && !isHovered;
 
-        {/* Layer 3: Orbiting Tools with Real 3D Depth */}
-        {allItems.map(({ tool, pos, orbit, angle, i }) => {
-          const itemKey = `${orbit}-${i}`;
-          const isHovered = hoveredTool === itemKey;
-          const sinVal = Math.sin((angle * Math.PI) / 180);
-          const depth = (sinVal + 1) / 2; // 0 = far back, 1 = close front
-          const size = iconSize(orbit, depth);
-
-          const backBlur = isHovered ? 0 : depth < 0.35 ? ((0.35 - depth) / 0.35) * 1.15 : 0;
-          const depthOpacity = isHovered ? 1 : 0.52 + depth * 0.48;
-          const depthBrightness = isHovered ? 1.06 : 0.78 + depth * 0.24;
-
-          return (
+        return (
+          <div
+            key={tool.name}
+            onClick={() => setSelectedTool(tool)}
+            onMouseEnter={() => setHoveredIdx(idx)}
+            onMouseLeave={() => setHoveredIdx(null)}
+            style={{
+              position: 'absolute',
+              left: `${x}%`,
+              top: `${y}%`,
+              transform: 'translate(-50%, -50%)',
+              zIndex: isHovered ? 40 : Math.round(y),
+              cursor: 'pointer',
+            }}
+          >
             <div
-              key={itemKey}
-              onClick={() => setSelectedTool(tool)}
-              onMouseEnter={() => setHoveredTool(itemKey)}
-              onMouseLeave={() => setHoveredTool(null)}
+              className="arc-float-node"
               style={{
-                position: 'absolute',
-                left: 0,
-                top: 0,
-                transform: `translate3d(${pos.x}px, ${pos.y}px, 0) translate(-50%, -50%)`,
-                zIndex: isHovered ? 900 : Math.round(pos.y),
-                opacity: depthOpacity,
-                transition: 'opacity 0.22s ease',
-                willChange: 'transform',
-                cursor: 'pointer',
+                animation: `arcFloat ${floatDur}s ease-in-out ${floatDelay}s infinite`,
+                animationPlayState: isHovered ? 'paused' : 'running',
               }}
-              className="group flex flex-col items-center"
             >
               <div
-                className="relative transition-transform duration-200 ease-out"
+                className="relative flex flex-col items-center transition-all duration-300 ease-out"
                 style={{
-                  transform: isHovered ? 'scale(1.14)' : 'scale(1)',
-                  filter: `blur(${backBlur.toFixed(2)}px) brightness(${depthBrightness.toFixed(2)})`,
-                  transition: 'transform 0.22s ease-out, filter 0.22s ease-out',
+                  transform: isHovered ? 'scale(1.18) translateY(-8px)' : 'scale(1)',
+                  opacity: isDimmed ? opacity * 0.62 : opacity,
+                  filter: isDimmed ? 'brightness(0.82)' : 'brightness(1)',
                 }}
               >
                 <div
@@ -228,16 +111,11 @@ function SolarSystem() {
                     height: size,
                     borderRadius: '50%',
                     overflow: 'hidden',
-                    border: `1.5px solid ${
-                      isHovered
-                        ? tool.color
-                        : `rgba(255,255,255,${(0.12 + depth * 0.18).toFixed(2)})`
-                    }`,
+                    border: `1.5px solid ${isHovered ? tool.color : 'rgba(255, 255, 255, 0.18)'}`,
                     boxShadow: isHovered
-                      ? `0 0 24px ${tool.color}, 0 0 48px ${tool.color.replace('0.85', '0.35')}`
-                      : `0 ${Math.round(4 + depth * 8)}px ${Math.round(12 + depth * 12)}px rgba(0,0,0,${(0.35 + depth * 0.3).toFixed(2)})`,
-                    transition: 'box-shadow 0.25s ease, border-color 0.25s ease',
-                    flexShrink: 0,
+                      ? `0 0 28px ${tool.color}, 0 0 56px ${tool.color.replace('0.85', '0.38')}, 0 18px 34px rgba(0, 0, 0, 0.7)`
+                      : '0 14px 30px rgba(0, 0, 0, 0.62), inset 0 1px 0 rgba(255, 255, 255, 0.12)',
+                    transition: 'box-shadow 0.28s ease, border-color 0.28s ease',
                   }}
                 >
                   <img
@@ -247,41 +125,13 @@ function SolarSystem() {
                     style={{ width: '100%', height: '100%', objectFit: 'cover' }}
                   />
                 </div>
-
-                {/* Discreet Hover-Only Name Pill */}
-                {isHovered && (
-                  <div
-                    className="pointer-events-none absolute left-1/2 -translate-x-1/2 top-full mt-2.5 px-3 py-1 rounded-full bg-black/85 backdrop-blur-md border border-white/15 text-white text-[10px] font-bold uppercase tracking-[0.18em] whitespace-nowrap shadow-xl"
-                  >
-                    {tool.name}
-                  </div>
-                )}
               </div>
             </div>
-          );
-        })}
+          </div>
+        );
+      })}
 
-        {/* Symmetrically Spaced Caption Below Outer Orbit */}
-        <div
-          style={{
-            position: 'absolute',
-            top: CY + OUTER_RY + 52,
-            left: '50%',
-            transform: 'translateX(-50%)',
-            fontSize: 9,
-            letterSpacing: '0.35em',
-            color: 'rgba(255,255,255,0.5)',
-            fontWeight: 700,
-            textTransform: 'uppercase',
-            whiteSpace: 'nowrap',
-            pointerEvents: 'none',
-          }}
-        >
-          Free Tools
-        </div>
-      </div>
-
-      {/* Modal moved outside the transform div so fixed positioning works relative to the viewport */}
+      {/* Modal */}
       {selectedTool && (
         <div className="fixed inset-0 z-[100] flex items-center justify-center p-5 bg-black/70 backdrop-blur-md" style={{ pointerEvents: 'auto' }} onClick={() => setSelectedTool(null)}>
           <div className="bg-[#0a0a0a] border border-white/10 rounded-3xl p-8 max-w-[320px] md:max-w-[380px] w-full shadow-2xl relative flex flex-col items-center text-center animate-in fade-in zoom-in duration-200" onClick={e => e.stopPropagation()}>
@@ -441,10 +291,10 @@ export function UtilitiesSection() {
           </ul>
         </div>
 
-        {/* Unified Solar System for Desktop and Mobile (Hidden from screen readers) */}
-        <div ref={decorativeRef} className="flex flex-col items-center justify-center overflow-hidden sm:overflow-visible -mx-4 sm:mx-0 -mt-10 md:-mt-8" aria-hidden="true">
+        {/* Desktop Floating 3D Arc & Mobile 3D Carousel (Hidden from screen readers) */}
+        <div ref={decorativeRef} className="flex flex-col items-center justify-center overflow-hidden sm:overflow-visible -mx-4 sm:mx-0 -mt-10 md:-mt-6" aria-hidden="true">
           <div className="hidden md:block w-full">
-            <SolarSystem />
+            <FloatingToolsArc />
           </div>
           <div className="block md:hidden w-full mt-4">
             <MobileTools3D />
@@ -456,6 +306,13 @@ export function UtilitiesSection() {
       <style dangerouslySetInnerHTML={{ __html: `
         .hide-scrollbar::-webkit-scrollbar { display: none; }
         .hide-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+        @keyframes arcFloat {
+          0%, 100% { transform: translateY(0px); }
+          50% { transform: translateY(-9px); }
+        }
+        @media (prefers-reduced-motion: reduce) {
+          .arc-float-node { animation: none !important; }
+        }
       `}} />
     </section>
   );
