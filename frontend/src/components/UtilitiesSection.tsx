@@ -55,11 +55,13 @@ function SolarSystem() {
   }, []);
 
   const W = stageWidth;
-  const H = 520;
+  const H = 530;
   const CX = W / 2;
-  const CY = 244;
-  const ORBIT_RX = Math.min(515, Math.max(290, W * 0.375));
-  const ORBIT_RY = 150;
+  const CY = 250;
+  const ORBIT_RX = Math.min(535, Math.max(295, W * 0.385));
+  const ORBIT_RY = 156;
+  const INNER_RX = ORBIT_RX * 0.58;
+  const INNER_RY = Math.round(ORBIT_RY * 0.58);
   const SPEED = 0.012;
 
   const [angles, setAngles] = useState(() => desktopOrbitTools.map(t => t.startAngle));
@@ -130,7 +132,7 @@ function SolarSystem() {
           transform: 'translateX(-50%)',
         }}
       >
-        {/* Layer 1: Single Crisp 3D Orbit Ring */}
+        {/* Layer 1: Outer + Inner 3D Orbit Rings */}
         <svg
           width={W}
           height={H}
@@ -138,13 +140,20 @@ function SolarSystem() {
           style={{ position: 'absolute', inset: 0, pointerEvents: 'none', zIndex: 1 }}
         >
           <defs>
-            <linearGradient id="orbitDepthSingle" x1="0%" y1="0%" x2="0%" y2="100%">
-              <stop offset="0%" stopColor="rgba(234,179,8,0.12)" />
-              <stop offset="50%" stopColor="rgba(234,179,8,0.26)" />
-              <stop offset="100%" stopColor="rgba(249,115,22,0.48)" />
+            <linearGradient id="orbitDepthOuter" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stopColor="rgba(234,179,8,0.08)" />
+              <stop offset="50%" stopColor="rgba(234,179,8,0.18)" />
+              <stop offset="100%" stopColor="rgba(249,115,22,0.34)" />
+            </linearGradient>
+            <linearGradient id="orbitDepthInner" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stopColor="rgba(234,179,8,0.14)" />
+              <stop offset="50%" stopColor="rgba(234,179,8,0.28)" />
+              <stop offset="100%" stopColor="rgba(245,158,11,0.52)" />
             </linearGradient>
           </defs>
-          <ellipse cx={CX} cy={CY} rx={ORBIT_RX} ry={ORBIT_RY} fill="none" stroke="url(#orbitDepthSingle)" strokeWidth="1.25" />
+          <ellipse cx={CX} cy={CY} rx={ORBIT_RX} ry={ORBIT_RY} fill="none" stroke="url(#orbitDepthOuter)" strokeWidth="1" />
+          <ellipse cx={CX} cy={CY} rx={INNER_RX} ry={INNER_RY} fill="none" stroke="url(#orbitDepthInner)" strokeWidth="1.2" />
+          <ellipse cx={CX} cy={CY} rx={INNER_RX + 3} ry={INNER_RY + 1.5} fill="none" stroke="rgba(234,179,8,0.08)" strokeWidth="0.6" />
         </svg>
 
         {/* Layer 2: Central Sun at zIndex = CY */}
