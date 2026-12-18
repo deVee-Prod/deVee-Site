@@ -14,18 +14,25 @@ const utilities = [
 
 type ToolItem = typeof utilities[number];
 
-// Dispersed color order for the 6 tools on the single Solar System orbit (exact 60° symmetry)
-const desktopOrbitTools: ToolItem[] = [
-  utilities[0], // File Converter (Red)
-  utilities[5], // Instant Font (Blue)
-  utilities[2], // Flash Juice (Orange)
-  utilities[4], // PDF Killer (Green)
-  utilities[1], // BPM Calculator (Pink)
-  utilities[3], // Release Ready (Yellow)
+// Organic constellation spread around a single Solar System ring:
+// alternating gently inside (< 1) and outside (> 1) the orbit line with non-uniform phases
+// so tools feel naturally suspended in space rather than strung rigidly like beads on a wire.
+const desktopOrbitTools: Array<{
+  tool: ToolItem;
+  radiusFactor: number;
+  startAngle: number;
+  driftPhase: number;
+}> = [
+  { tool: utilities[0], radiusFactor: 0.78, startAngle: 12, driftPhase: 0.0 },  // File Converter (Red) — inside
+  { tool: utilities[5], radiusFactor: 1.13, startAngle: 68, driftPhase: 1.1 },  // Instant Font (Blue) — outside
+  { tool: utilities[2], radiusFactor: 0.87, startAngle: 132, driftPhase: 2.3 }, // Flash Juice (Orange) — slightly inside
+  { tool: utilities[4], radiusFactor: 1.16, startAngle: 194, driftPhase: 3.4 }, // PDF Killer (Green) — outside
+  { tool: utilities[1], radiusFactor: 0.80, startAngle: 256, driftPhase: 4.6 }, // BPM Calculator (Pink) — inside
+  { tool: utilities[3], radiusFactor: 1.09, startAngle: 314, driftPhase: 5.5 }, // Release Ready (Yellow) — slightly outside
 ];
 
 // ─────────────────────────────────────────────
-// Desktop Solar System (Single Crisp 3D Orbit — All 6 Tools Centered Exactly on the Line)
+// Desktop Solar System (Single Crisp Ring with Organic Radial Spread)
 // ─────────────────────────────────────────────
 function SolarSystem() {
   const [hoveredTool, setHoveredTool] = useState<string | null>(null);
@@ -34,6 +41,7 @@ function SolarSystem() {
   const stageRef = useRef<HTMLDivElement>(null);
   const animRef = useRef<number>(0);
   const lastTimeRef = useRef<number>(0);
+  const elapsedRef = useRef<number>(0);
 
   useEffect(() => {
     const updateWidth = () => {
@@ -47,17 +55,15 @@ function SolarSystem() {
   }, []);
 
   const W = stageWidth;
-  const H = 510;
+  const H = 520;
   const CX = W / 2;
-  const CY = 240;
-  const ORBIT_RX = Math.min(580, Math.max(320, W * 0.42));
-  const ORBIT_RY = 166;
+  const CY = 244;
+  const ORBIT_RX = Math.min(515, Math.max(290, W * 0.375));
+  const ORBIT_RY = 150;
   const SPEED = 0.012;
 
-  // Exact 60° symmetry so all 6 tools stay evenly balanced on the orbit line
-  const [angles, setAngles] = useState(() =>
-    desktopOrbitTools.map((_, i) => (15 + i * 60) % 360)
-  );
+  const [angles, setAngles] = useState(() => desktopOrbitTools.map(t => t.startAngle));
+  const [elapsed, setElapsed] = useState(0);
 
   useEffect(() => {
     const prefersReduced =
@@ -79,6 +85,8 @@ function SolarSystem() {
 
       if (!paused && !hoveredTool && !selectedTool) {
         const step = SPEED * delta;
+        elapsedRef.current += delta * 0.001;
+        setElapsed(elapsedRef.current);
         setAngles(prev => prev.map(a => (a + step) % 360));
       }
       animRef.current = requestAnimationFrame(tick);
@@ -100,9 +108,12 @@ function SolarSystem() {
   };
 
   const allItems = desktopOrbitTools
-    .map((tool, i) => {
-      const pos = toXY(angles[i], ORBIT_RX, ORBIT_RY);
-      return { tool, pos, angle: angles[i], i };
+    .map((item, i) => {
+      // Subtle organic radial breathing (+/- 2.5%) around each tool's offset
+      const breathe = 1 + Math.sin(elapsed * 0.55 + item.driftPhase) * 0.025;
+      const factor = item.radiusFactor * breathe;
+      const pos = toXY(angles[i], ORBIT_RX * factor, ORBIT_RY * factor);
+      return { tool: item.tool, pos, angle: angles[i], i };
     })
     .sort((a, b) => a.pos.y - b.pos.y);
 
@@ -119,7 +130,7 @@ function SolarSystem() {
           transform: 'translateX(-50%)',
         }}
       >
-        {/* Layer 1: Single Crisp 3D Orbit Line (every tool center sits dead-on this exact ellipse) */}
+        {/* Layer 1: Single Crisp 3D Orbit Ring */}
         <svg
           width={W}
           height={H}
@@ -165,7 +176,7 @@ function SolarSystem() {
           </g>
         </svg>
 
-        {/* Layer 3: All 6 Tools Centered Exactly on the Orbit Ellipse */}
+        {/* Layer 3: All 6 Tools Orbiting Organically Around the Ring */}
         {allItems.map(({ tool, pos, angle, i }) => {
           const itemKey = `tool-${i}`;
           const isHovered = hoveredTool === itemKey;
@@ -248,7 +259,7 @@ function SolarSystem() {
         <div
           style={{
             position: 'absolute',
-            top: CY + ORBIT_RY + 54,
+            top: CY + Math.round(ORBIT_RY * 1.16) + 52,
             left: '50%',
             transform: 'translateX(-50%)',
             fontSize: 9,
