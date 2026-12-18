@@ -12,22 +12,243 @@ const utilities = [
   { name: "Instant Font", link: "https://instant-font.devee-music.com", img: "/instant-font-logo.webp", color: "rgba(59, 130, 246, 0.85)", desc: "Instantly generate unique, aesthetic fonts for Instagram, TikTok, and more." },
 ];
 
-// Dispersed color order specifically for the desktop orbit circle
-const desktopUtilities = [
-  utilities[0], // File Converter (Red)
-  utilities[5], // Instant Font (Blue)
-  utilities[2], // Flash Juice (Orange)
-  utilities[4], // PDF Killer (Green)
-  utilities[1], // BPM Calculator (Pink)
-  utilities[3], // Release Ready (Yellow)
+type ToolItem = typeof utilities[number];
+type PlanetKind = 'saturn-amber' | 'neptune-ice' | 'obsidian-ember';
+
+type OrbitBody =
+  | { kind: 'tool'; tool: ToolItem }
+  | { kind: 'planet'; planet: PlanetKind; id: string };
+
+// 2-ring desktop layout:
+// Inner ring: 2 clickable tools + 1 decorative ringed planet
+const desktopInnerBodies: OrbitBody[] = [
+  { kind: 'tool', tool: utilities[0] }, // File Converter (Red)
+  { kind: 'planet', planet: 'saturn-amber', id: 'planet-saturn' },
+  { kind: 'tool', tool: utilities[5] }, // Instant Font (Blue)
+];
+
+// Outer ring: 4 clickable tools + 2 decorative ringed planets
+const desktopOuterBodies: OrbitBody[] = [
+  { kind: 'tool', tool: utilities[2] }, // Flash Juice (Orange)
+  { kind: 'planet', planet: 'neptune-ice', id: 'planet-neptune' },
+  { kind: 'tool', tool: utilities[4] }, // PDF Killer (Green)
+  { kind: 'tool', tool: utilities[1] }, // BPM Calculator (Pink)
+  { kind: 'planet', planet: 'obsidian-ember', id: 'planet-ember' },
+  { kind: 'tool', tool: utilities[3] }, // Release Ready (Yellow)
 ];
 
 // ─────────────────────────────────────────────
-// Desktop Solar System (True 3D Perspective)
+// Decorative Non-Clickable Cosmic Planets (True 3D Ring Occlusion)
+// ─────────────────────────────────────────────
+function CosmicPlanet({ kind, size, depth }: { kind: PlanetKind; size: number; depth: number }) {
+  const uid = `cp-${kind}`;
+  // Canvas is 2.5x sphere diameter so tilted rings & moonlets never clip
+  const box = Math.round(size * 2.5);
+  const glowAlpha = (0.16 + depth * 0.2).toFixed(2);
+
+  if (kind === 'saturn-amber') {
+    return (
+      <svg
+        width={box}
+        height={box}
+        viewBox="-65 -65 130 130"
+        style={{ overflow: 'visible', display: 'block', pointerEvents: 'none' }}
+      >
+        <defs>
+          <radialGradient id={`${uid}-sphere`} cx="34%" cy="28%" r="72%">
+            <stop offset="0%" stopColor="#fff4d4" />
+            <stop offset="28%" stopColor="#f5b041" />
+            <stop offset="64%" stopColor="#9c4215" />
+            <stop offset="92%" stopColor="#2c1006" />
+            <stop offset="100%" stopColor="#120603" />
+          </radialGradient>
+          <radialGradient id={`${uid}-halo`} cx="50%" cy="50%" r="50%">
+            <stop offset="45%" stopColor={`rgba(245, 158, 11, ${glowAlpha})`} />
+            <stop offset="100%" stopColor="rgba(245, 158, 11, 0)" />
+          </radialGradient>
+          <linearGradient id={`${uid}-ring`} x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop offset="0%" stopColor="rgba(251, 191, 36, 0.08)" />
+            <stop offset="22%" stopColor="rgba(253, 224, 71, 0.58)" />
+            <stop offset="50%" stopColor="rgba(255, 247, 237, 0.72)" />
+            <stop offset="78%" stopColor="rgba(245, 158, 11, 0.52)" />
+            <stop offset="100%" stopColor="rgba(217, 119, 6, 0.08)" />
+          </linearGradient>
+          <clipPath id={`${uid}-clip`}>
+            <circle cx="0" cy="0" r="26" />
+          </clipPath>
+        </defs>
+
+        {/* Ambient atmospheric glow */}
+        <circle cx="0" cy="0" r="42" fill={`url(#${uid}-halo)`} />
+
+        {/* Back half of tilted rings (drawn behind sphere) */}
+        <g transform="rotate(-22)">
+          <path d="M -56 0 A 56 15.5 0 0 1 56 0" fill="none" stroke={`url(#${uid}-ring)`} strokeWidth="5.2" strokeLinecap="round" opacity="0.55" />
+          <path d="M -45 0 A 45 12 0 0 1 45 0" fill="none" stroke="rgba(254, 240, 138, 0.42)" strokeWidth="2.4" opacity="0.5" />
+          <path d="M -37 0 A 37 9.5 0 0 1 37 0" fill="none" stroke="rgba(251, 146, 60, 0.25)" strokeWidth="1.2" opacity="0.45" />
+        </g>
+
+        {/* Planet sphere + subtle gas bands */}
+        <circle cx="0" cy="0" r="26" fill={`url(#${uid}-sphere)`} />
+        <g clipPath={`url(#${uid}-clip)`} opacity="0.28">
+          <ellipse cx="0" cy="-9" rx="30" ry="4.5" fill="#fef3c7" transform="rotate(-14)" />
+          <ellipse cx="0" cy="1" rx="30" ry="3.2" fill="#7c2d12" transform="rotate(-14)" />
+          <ellipse cx="0" cy="9" rx="30" ry="4" fill="#fbbf24" transform="rotate(-14)" />
+        </g>
+        {/* Subtle ring shadow cast on planet */}
+        <g clipPath={`url(#${uid}-clip)`} transform="rotate(-22)">
+          <path d="M -32 4 A 46 12.5 0 0 0 32 4" fill="none" stroke="rgba(10, 4, 2, 0.42)" strokeWidth="3.2" />
+        </g>
+        {/* Specular atmospheric rim */}
+        <circle cx="0" cy="0" r="25.5" fill="none" stroke="rgba(255, 244, 214, 0.22)" strokeWidth="0.9" />
+
+        {/* Front half of tilted rings (drawn over sphere) */}
+        <g transform="rotate(-22)">
+          <path d="M -56 0 A 56 15.5 0 0 0 56 0" fill="none" stroke={`url(#${uid}-ring)`} strokeWidth="5.2" strokeLinecap="round" opacity="0.92" />
+          <path d="M -45 0 A 45 12 0 0 0 45 0" fill="none" stroke="rgba(255, 251, 235, 0.65)" strokeWidth="2.2" opacity="0.88" />
+          <path d="M -37 0 A 37 9.5 0 0 0 37 0" fill="none" stroke="rgba(251, 146, 60, 0.35)" strokeWidth="1.1" opacity="0.8" />
+        </g>
+      </svg>
+    );
+  }
+
+  if (kind === 'neptune-ice') {
+    return (
+      <svg
+        width={box}
+        height={box}
+        viewBox="-65 -65 130 130"
+        style={{ overflow: 'visible', display: 'block', pointerEvents: 'none' }}
+      >
+        <defs>
+          <radialGradient id={`${uid}-sphere`} cx="32%" cy="26%" r="74%">
+            <stop offset="0%" stopColor="#cffafe" />
+            <stop offset="24%" stopColor="#38bdf8" />
+            <stop offset="58%" stopColor="#1d4ed8" />
+            <stop offset="86%" stopColor="#171547" />
+            <stop offset="100%" stopColor="#07081c" />
+          </radialGradient>
+          <radialGradient id={`${uid}-halo`} cx="50%" cy="50%" r="50%">
+            <stop offset="42%" stopColor={`rgba(56, 189, 248, ${glowAlpha})`} />
+            <stop offset="100%" stopColor="rgba(56, 189, 248, 0)" />
+          </radialGradient>
+          <linearGradient id={`${uid}-ring`} x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop offset="0%" stopColor="rgba(125, 211, 252, 0.06)" />
+            <stop offset="28%" stopColor="rgba(165, 243, 252, 0.65)" />
+            <stop offset="52%" stopColor="rgba(224, 242, 254, 0.85)" />
+            <stop offset="76%" stopColor="rgba(56, 189, 248, 0.55)" />
+            <stop offset="100%" stopColor="rgba(37, 99, 235, 0.06)" />
+          </linearGradient>
+          <clipPath id={`${uid}-clip`}>
+            <circle cx="0" cy="0" r="25" />
+          </clipPath>
+        </defs>
+
+        {/* Cold cyan atmospheric aura */}
+        <circle cx="0" cy="0" r="42" fill={`url(#${uid}-halo)`} />
+
+        {/* Back arcs of delicate Neptune ice rings */}
+        <g transform="rotate(19)">
+          <path d="M -58 0 A 58 14 0 0 1 58 0" fill="none" stroke={`url(#${uid}-ring)`} strokeWidth="2.4" opacity="0.48" />
+          <path d="M -48 0 A 48 11 0 0 1 48 0" fill="none" stroke="rgba(186, 230, 253, 0.52)" strokeWidth="1.2" strokeDasharray="16 5 9 4" opacity="0.48" />
+          <path d="M -39 0 A 39 8.5 0 0 1 39 0" fill="none" stroke="rgba(96, 165, 250, 0.35)" strokeWidth="3.2" opacity="0.32" />
+        </g>
+
+        {/* Ice giant sphere + atmospheric storm bands */}
+        <circle cx="0" cy="0" r="25" fill={`url(#${uid}-sphere)`} />
+        <g clipPath={`url(#${uid}-clip)`} opacity="0.32">
+          <path d="M -28 -8 Q 0 -13 28 -5" fill="none" stroke="#bae6fd" strokeWidth="3.2" />
+          <path d="M -28 2 Q -4 -2 28 5" fill="none" stroke="#60a5fa" strokeWidth="2.5" />
+          <ellipse cx="6" cy="4" rx="5.5" ry="2.8" fill="#0f172a" opacity="0.55" transform="rotate(10 6 4)" />
+          <path d="M -28 11 Q 2 8 28 14" fill="none" stroke="#93c5fd" strokeWidth="1.8" />
+        </g>
+        <circle cx="0" cy="0" r="24.5" fill="none" stroke="rgba(186, 230, 253, 0.28)" strokeWidth="0.9" />
+
+        {/* Front arcs of Neptune ice rings */}
+        <g transform="rotate(19)">
+          <path d="M -58 0 A 58 14 0 0 0 58 0" fill="none" stroke={`url(#${uid}-ring)`} strokeWidth="2.5" opacity="0.92" />
+          <path d="M -48 0 A 48 11 0 0 0 48 0" fill="none" stroke="rgba(224, 242, 254, 0.72)" strokeWidth="1.2" strokeDasharray="16 5 9 4" opacity="0.86" />
+          <path d="M -39 0 A 39 8.5 0 0 0 39 0" fill="none" stroke="rgba(56, 189, 248, 0.42)" strokeWidth="3.2" opacity="0.62" />
+        </g>
+      </svg>
+    );
+  }
+
+  // obsidian-ember: dark luxury volcanic planet with glowing copper ring & orbiting moonlet
+  return (
+    <svg
+      width={box}
+      height={box}
+      viewBox="-65 -65 130 130"
+      style={{ overflow: 'visible', display: 'block', pointerEvents: 'none' }}
+    >
+      <defs>
+        <radialGradient id={`${uid}-sphere`} cx="30%" cy="28%" r="74%">
+          <stop offset="0%" stopColor="#ffedd5" />
+          <stop offset="24%" stopColor="#f97316" />
+          <stop offset="56%" stopColor="#7c2d12" />
+          <stop offset="84%" stopColor="#261116" />
+          <stop offset="100%" stopColor="#0e070a" />
+        </radialGradient>
+        <radialGradient id={`${uid}-halo`} cx="50%" cy="50%" r="50%">
+          <stop offset="44%" stopColor={`rgba(249, 115, 22, ${glowAlpha})`} />
+          <stop offset="100%" stopColor="rgba(249, 115, 22, 0)" />
+        </radialGradient>
+        <linearGradient id={`${uid}-ring`} x1="0%" y1="0%" x2="100%" y2="0%">
+          <stop offset="0%" stopColor="rgba(249, 115, 22, 0.08)" />
+          <stop offset="24%" stopColor="rgba(251, 146, 60, 0.72)" />
+          <stop offset="52%" stopColor="rgba(255, 247, 237, 0.86)" />
+          <stop offset="78%" stopColor="rgba(234, 88, 12, 0.60)" />
+          <stop offset="100%" stopColor="rgba(154, 52, 18, 0.08)" />
+        </linearGradient>
+        <radialGradient id={`${uid}-moon`} cx="35%" cy="30%" r="70%">
+          <stop offset="0%" stopColor="#fff7ed" />
+          <stop offset="55%" stopColor="#fdba74" />
+          <stop offset="100%" stopColor="#431407" />
+        </radialGradient>
+        <clipPath id={`${uid}-clip`}>
+          <circle cx="0" cy="0" r="24" />
+        </clipPath>
+      </defs>
+
+      {/* Warm ember aura */}
+      <circle cx="0" cy="0" r="40" fill={`url(#${uid}-halo)`} />
+
+      {/* Back copper-dust ring */}
+      <g transform="rotate(-14)">
+        <path d="M -52 0 A 52 13 0 0 1 52 0" fill="none" stroke={`url(#${uid}-ring)`} strokeWidth="3.4" opacity="0.46" />
+        <path d="M -41 0 A 41 10 0 0 1 41 0" fill="none" stroke="rgba(254, 215, 170, 0.36)" strokeWidth="1.1" opacity="0.42" />
+      </g>
+
+      {/* Volcanic obsidian-copper sphere */}
+      <circle cx="0" cy="0" r="24" fill={`url(#${uid}-sphere)`} />
+      <g clipPath={`url(#${uid}-clip)`} opacity="0.34">
+        <path d="M -26 -5 Q -2 -11 26 -3" fill="none" stroke="#fdba74" strokeWidth="2.2" />
+        <path d="M -26 6 Q 4 1 26 9" fill="none" stroke="#fb923c" strokeWidth="1.6" />
+        <circle cx="-7" cy="6" r="4.2" fill="#0c0709" opacity="0.45" />
+        <circle cx="8" cy="-8" r="2.8" fill="#ffedd5" opacity="0.25" />
+      </g>
+      <circle cx="0" cy="0" r="23.5" fill="none" stroke="rgba(254, 215, 170, 0.22)" strokeWidth="0.9" />
+
+      {/* Front copper-dust ring */}
+      <g transform="rotate(-14)">
+        <path d="M -52 0 A 52 13 0 0 0 52 0" fill="none" stroke={`url(#${uid}-ring)`} strokeWidth="3.5" opacity="0.9" />
+        <path d="M -41 0 A 41 10 0 0 0 41 0" fill="none" stroke="rgba(255, 247, 237, 0.6)" strokeWidth="1.1" opacity="0.82" />
+      </g>
+
+      {/* Tiny luminous moonlet orbiting above right */}
+      <circle cx="38" cy="-21" r="4.2" fill={`url(#${uid}-moon)`} />
+      <circle cx="38" cy="-21" r="7.5" fill="rgba(253, 186, 116, 0.16)" />
+    </svg>
+  );
+}
+
+// ─────────────────────────────────────────────
+// Desktop Solar System (True 3D 2-Ring Perspective)
 // ─────────────────────────────────────────────
 function SolarSystem() {
   const [hoveredTool, setHoveredTool] = useState<string | null>(null);
-  const [selectedTool, setSelectedTool] = useState<typeof utilities[0] | null>(null);
+  const [selectedTool, setSelectedTool] = useState<ToolItem | null>(null);
   const [stageWidth, setStageWidth] = useState(1360);
   const stageRef = useRef<HTMLDivElement>(null);
   const animRef = useRef<number>(0);
@@ -46,17 +267,23 @@ function SolarSystem() {
   }, []);
 
   const W = stageWidth;
-  const H = 470;
+  const H = 550;
   const CX = W / 2;
-  const CY = 220;
-  const ORBIT_RX = Math.min(540, Math.max(300, W * 0.39));
-  const ORBIT_RY = 150;
-  const SPEED = 0.013;
+  const CY = 260;
+  const OUTER_RX = Math.min(610, Math.max(320, W * 0.435));
+  const OUTER_RY = 188;
+  const INNER_RX = OUTER_RX * 0.56;
+  const INNER_RY = 108;
+  const SPEED = 0.015;
 
-  // Balanced starting phases across the orbit
-  const [angles, setAngles] = useState(() => {
-    const initialAngles = [14, 74, 134, 194, 254, 314];
-    return desktopUtilities.map((_, i) => initialAngles[i] ?? (i * 360) / desktopUtilities.length);
+  // Organic non-symmetric starting phases: 6 bodies on outer ring (4 tools + 2 planets), 3 on inner ring (2 tools + 1 planet)
+  const [outerAngles, setOuterAngles] = useState(() => {
+    const organicOuter = [12, 74, 136, 198, 258, 318];
+    return desktopOuterBodies.map((_, i) => organicOuter[i] ?? (i * 360) / desktopOuterBodies.length);
+  });
+  const [innerAngles, setInnerAngles] = useState(() => {
+    const organicInner = [52, 172, 292];
+    return desktopInnerBodies.map((_, i) => organicInner[i] ?? (30 + (i * 360) / desktopInnerBodies.length) % 360);
   });
 
   useEffect(() => {
@@ -79,7 +306,9 @@ function SolarSystem() {
 
       if (!paused && !hoveredTool && !selectedTool) {
         const step = SPEED * delta;
-        setAngles(prev => prev.map(a => (a + step * 0.78) % 360));
+        // Outer ring glides clockwise, inner ring orbits counter-clockwise
+        setOuterAngles(prev => prev.map(a => (a + step * 0.72) % 360));
+        setInnerAngles(prev => prev.map(a => (a - step * 0.94 + 360) % 360));
       }
       animRef.current = requestAnimationFrame(tick);
     };
@@ -99,15 +328,25 @@ function SolarSystem() {
     };
   };
 
-  const allItems = desktopUtilities
-    .map((tool, i) => {
-      const pos = toXY(angles[i], ORBIT_RX, ORBIT_RY);
-      return { tool, pos, angle: angles[i], i };
-    })
-    .sort((a, b) => a.pos.y - b.pos.y);
+  const outerItems = desktopOuterBodies.map((body, i) => {
+    const pos = toXY(outerAngles[i], OUTER_RX, OUTER_RY);
+    return { body, pos, angle: outerAngles[i], orbit: 'outer' as const, i };
+  });
+  const innerItems = desktopInnerBodies.map((body, i) => {
+    const pos = toXY(innerAngles[i], INNER_RX, INNER_RY);
+    return { body, pos, angle: innerAngles[i], orbit: 'inner' as const, i };
+  });
+  const allItems = [...outerItems, ...innerItems].sort((a, b) => a.pos.y - b.pos.y);
 
-  // Strong 3D perspective size curve
-  const iconSize = (depth: number) => 44 + depth * 30; // 44px back -> 74px front
+  const toolSize = (orbit: 'inner' | 'outer', depth: number) => {
+    if (orbit === 'inner') return 42 + depth * 28; // 42px back -> 70px front
+    return 38 + depth * 26; // 38px back -> 64px front
+  };
+
+  const planetSize = (orbit: 'inner' | 'outer', depth: number) => {
+    if (orbit === 'inner') return 36 + depth * 24; // sphere diameter; rings span 2.5x
+    return 34 + depth * 22;
+  };
 
   return (
     <div ref={stageRef} className="relative select-none w-full" style={{ height: H }}>
@@ -120,7 +359,7 @@ function SolarSystem() {
           transform: 'translateX(-50%)',
         }}
       >
-        {/* Layer 1: Continuous 3D Orbit Ring (dimmer in back, brighter in front) */}
+        {/* Layer 1: Continuous 3D Dual Orbit Rings */}
         <svg
           width={W}
           height={H}
@@ -128,17 +367,23 @@ function SolarSystem() {
           style={{ position: 'absolute', inset: 0, pointerEvents: 'none', zIndex: 1 }}
         >
           <defs>
-            <linearGradient id="orbitDepthMain" x1="0%" y1="0%" x2="0%" y2="100%">
-              <stop offset="0%" stopColor="rgba(234,179,8,0.10)" />
-              <stop offset="50%" stopColor="rgba(234,179,8,0.22)" />
-              <stop offset="100%" stopColor="rgba(249,115,22,0.42)" />
+            <linearGradient id="orbitDepthOuter" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stopColor="rgba(234,179,8,0.08)" />
+              <stop offset="50%" stopColor="rgba(234,179,8,0.18)" />
+              <stop offset="100%" stopColor="rgba(249,115,22,0.34)" />
+            </linearGradient>
+            <linearGradient id="orbitDepthInner" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stopColor="rgba(234,179,8,0.14)" />
+              <stop offset="50%" stopColor="rgba(234,179,8,0.28)" />
+              <stop offset="100%" stopColor="rgba(245,158,11,0.50)" />
             </linearGradient>
           </defs>
-          <ellipse cx={CX} cy={CY} rx={ORBIT_RX} ry={ORBIT_RY} fill="none" stroke="url(#orbitDepthMain)" strokeWidth="1.2" />
-          <ellipse cx={CX} cy={CY} rx={ORBIT_RX + 4} ry={ORBIT_RY + 2} fill="none" stroke="rgba(234,179,8,0.08)" strokeWidth="0.6" />
+          <ellipse cx={CX} cy={CY} rx={OUTER_RX} ry={OUTER_RY} fill="none" stroke="url(#orbitDepthOuter)" strokeWidth="1" />
+          <ellipse cx={CX} cy={CY} rx={INNER_RX} ry={INNER_RY} fill="none" stroke="url(#orbitDepthInner)" strokeWidth="1.2" />
+          <ellipse cx={CX} cy={CY} rx={INNER_RX + 3} ry={INNER_RY + 1.5} fill="none" stroke="rgba(234,179,8,0.08)" strokeWidth="0.6" />
         </svg>
 
-        {/* Layer 2: Central Sun at zIndex = CY so back planets pass BEHIND it and front planets pass IN FRONT of it */}
+        {/* Layer 2: Central Sun at zIndex = CY so back bodies pass BEHIND it and front bodies pass IN FRONT of it */}
         <svg
           width={W}
           height={H}
@@ -156,26 +401,53 @@ function SolarSystem() {
               <stop offset="100%" stopColor="rgba(249, 115, 22, 0)" />
             </radialGradient>
           </defs>
-          <circle cx={CX} cy={CY} r={58} fill="rgba(234,179,8,0.055)" />
-          <circle cx={CX} cy={CY} r={30} fill="rgba(249,115,22,0.14)" />
+          <circle cx={CX} cy={CY} r={54} fill="rgba(234,179,8,0.055)" />
+          <circle cx={CX} cy={CY} r={28} fill="rgba(249,115,22,0.13)" />
           <g filter="url(#starGlow)">
-            <circle cx={CX} cy={CY} r={38} fill="rgba(249, 115, 22, 0.17)">
-              <animate attributeName="r" values="34;41;34" dur="3.2s" repeatCount="indefinite" />
+            <circle cx={CX} cy={CY} r={36} fill="rgba(249, 115, 22, 0.16)">
+              <animate attributeName="r" values="32;39;32" dur="3.2s" repeatCount="indefinite" />
               <animate attributeName="opacity" values="0.32;0.62;0.32" dur="3.2s" repeatCount="indefinite" />
             </circle>
-            <circle cx={CX} cy={CY} r={14} fill="url(#sunGradientOrange)" />
+            <circle cx={CX} cy={CY} r={13} fill="url(#sunGradientOrange)" />
           </g>
         </svg>
 
-        {/* Layer 3: Orbiting Planets with Real 3D Depth */}
-        {allItems.map(({ tool, pos, angle, i }) => {
-          const itemKey = `tool-${i}`;
-          const isHovered = hoveredTool === itemKey;
+        {/* Layer 3: Orbiting Tools + Decorative Ringed Planets with Real 3D Depth */}
+        {allItems.map(({ body, pos, orbit, angle, i }) => {
+          const itemKey = `${orbit}-${i}`;
           const sinVal = Math.sin((angle * Math.PI) / 180);
           const depth = (sinVal + 1) / 2; // 0 = far back, 1 = close front
-          const size = iconSize(depth);
 
-          // Subtle depth-of-field on the far-back arc, crisp on front arc & hover
+          if (body.kind === 'planet') {
+            const pSize = planetSize(orbit, depth);
+            const backBlur = depth < 0.35 ? ((0.35 - depth) / 0.35) * 1.2 : 0;
+            const depthOpacity = 0.48 + depth * 0.46;
+            const depthBrightness = 0.78 + depth * 0.24;
+
+            return (
+              <div
+                key={body.id}
+                aria-hidden="true"
+                style={{
+                  position: 'absolute',
+                  left: 0,
+                  top: 0,
+                  transform: `translate3d(${pos.x}px, ${pos.y}px, 0) translate(-50%, -50%)`,
+                  zIndex: Math.round(pos.y),
+                  opacity: depthOpacity,
+                  filter: `blur(${backBlur.toFixed(2)}px) brightness(${depthBrightness.toFixed(2)})`,
+                  willChange: 'transform',
+                  pointerEvents: 'none',
+                }}
+              >
+                <CosmicPlanet kind={body.planet} size={pSize} depth={depth} />
+              </div>
+            );
+          }
+
+          const { tool } = body;
+          const isHovered = hoveredTool === itemKey;
+          const size = toolSize(orbit, depth);
           const backBlur = isHovered ? 0 : depth < 0.35 ? ((0.35 - depth) / 0.35) * 1.15 : 0;
           const depthOpacity = isHovered ? 1 : 0.52 + depth * 0.48;
           const depthBrightness = isHovered ? 1.06 : 0.78 + depth * 0.24;
@@ -246,11 +518,11 @@ function SolarSystem() {
           );
         })}
 
-        {/* Symmetrically Spaced Caption Below Orbit */}
+        {/* Symmetrically Spaced Caption Below Outer Orbit */}
         <div
           style={{
             position: 'absolute',
-            top: CY + ORBIT_RY + 52,
+            top: CY + OUTER_RY + 52,
             left: '50%',
             transform: 'translateX(-50%)',
             fontSize: 9,
