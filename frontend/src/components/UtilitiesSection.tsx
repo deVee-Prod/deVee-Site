@@ -5,6 +5,7 @@ import { useNoTabStop } from '../utils/useNoTabStop';
 
 const utilities = [
   { name: "File Converter", link: "https://file-converter.devee-music.com", img: "/fileconverterlogo.webp", color: "rgba(239, 68, 68, 0.85)", desc: "Convert files easily: PNG to PDF, WAV to MP3, and much more." },
+  { name: "Key Finder", link: "https://key-finder.devee-music.com", img: "/keyfinderlogo.webp", color: "rgba(147, 51, 234, 0.85)", desc: "Detect the exact musical key, Auto-Tune scale & Camelot code for any song." },
   { name: "BPM Calculator", link: "https://bpm-calculator.devee-music.com", img: "/bpmcalculatorlogo.webp", color: "rgba(236, 72, 153, 0.85)", desc: "Calculate the exact BPM for any song you input." },
   { name: "Flash Juice", link: "https://flash-juice.devee-music.com", img: "/flashjuicelogo.webp", color: "rgba(249, 115, 22, 0.85)", desc: "Create a fast-paced (sped up) version of any chosen song." },
   { name: "Release Ready", link: "https://release-ready.devee-music.com", img: "/Release%20ready%20icon.webp", color: "rgba(234, 179, 8, 0.85)", desc: "Crop your artwork exactly to 3000x3000 to fit distribution platforms perfectly." },
@@ -14,21 +15,20 @@ const utilities = [
 
 type ToolItem = typeof utilities[number];
 
-// Organic constellation spread around a single Solar System ring:
-// alternating gently inside (< 1) and outside (> 1) the orbit line with non-uniform phases
-// so tools feel naturally suspended in space rather than strung rigidly like beads on a wire.
+// Organic 7-tool Solar System spread around the inner & outer golden rings
 const desktopOrbitTools: Array<{
   tool: ToolItem;
   radiusFactor: number;
   startAngle: number;
   driftPhase: number;
 }> = [
-  { tool: utilities[0], radiusFactor: 0.78, startAngle: 12, driftPhase: 0.0 },  // File Converter (Red) — inside
-  { tool: utilities[5], radiusFactor: 1.13, startAngle: 68, driftPhase: 1.1 },  // Instant Font (Blue) — outside
-  { tool: utilities[2], radiusFactor: 0.87, startAngle: 132, driftPhase: 2.3 }, // Flash Juice (Orange) — slightly inside
-  { tool: utilities[4], radiusFactor: 1.16, startAngle: 194, driftPhase: 3.4 }, // PDF Killer (Green) — outside
-  { tool: utilities[1], radiusFactor: 0.80, startAngle: 256, driftPhase: 4.6 }, // BPM Calculator (Pink) — inside
-  { tool: utilities[3], radiusFactor: 1.09, startAngle: 314, driftPhase: 5.5 }, // Release Ready (Yellow) — slightly outside
+  { tool: utilities[0], radiusFactor: 0.72, startAngle: 10, driftPhase: 0.0 },  // File Converter (Red) — inner belt
+  { tool: utilities[1], radiusFactor: 1.09, startAngle: 64, driftPhase: 0.9 },  // Key Finder (Purple) — outer belt
+  { tool: utilities[3], radiusFactor: 0.68, startAngle: 118, driftPhase: 1.9 }, // Flash Juice (Orange) — inner belt
+  { tool: utilities[5], radiusFactor: 1.13, startAngle: 170, driftPhase: 2.8 }, // PDF Killer (Green) — outer belt
+  { tool: utilities[2], radiusFactor: 0.76, startAngle: 222, driftPhase: 3.7 }, // BPM Calculator (Pink) — inner belt
+  { tool: utilities[4], radiusFactor: 1.08, startAngle: 274, driftPhase: 4.6 }, // Release Ready (Yellow) — outer belt
+  { tool: utilities[6], radiusFactor: 0.82, startAngle: 324, driftPhase: 5.5 }, // Instant Font (Blue) — inner belt
 ];
 
 // ─────────────────────────────────────────────
