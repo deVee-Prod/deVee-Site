@@ -1,5 +1,6 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import { HamburgerMenu } from './HamburgerMenu';
+import { ProfilePopover, type ProfileUser } from './ProfilePopover';
 import { SiWhatsapp } from 'react-icons/si';
 import { getSupabase } from '../supabaseLazy';
 import { navigateTo } from '../router';
@@ -16,10 +17,13 @@ function getActiveNavFromPath(): NavKey {
 
 export function Header() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
-  const [avatarUrl, setAvatarUrl] = useState<string | null>(null);
+  const [user, setUser] = useState<ProfileUser | null>(null);
+  const [isProfileOpen, setIsProfileOpen] = useState(false);
+  const avatarButtonRef = useRef<HTMLButtonElement | null>(null);
   const [activeNav, setActiveNav] = useState<NavKey>(getActiveNavFromPath);
   const [hoveredNav, setHoveredNav] = useState<NavKey | null>(null);
   const highlightedNav = hoveredNav ?? activeNav;
+  const avatarUrl = user?.user_metadata?.avatar_url ?? null;
 
   useEffect(() => {
     const syncActive = () => {
@@ -102,10 +106,11 @@ export function Header() {
     getSupabase().then((supabase) => {
       if (cancelled) return;
       supabase.auth.getSession().then(({ data: { session } }) => {
-        setAvatarUrl(session?.user?.user_metadata?.avatar_url ?? null);
+        setUser(session?.user ?? null);
       });
       const { data: { subscription } } = supabase.auth.onAuthStateChange((_event, session) => {
-        setAvatarUrl(session?.user?.user_metadata?.avatar_url ?? null);
+        setUser(session?.user ?? null);
+        if (!session?.user) setIsProfileOpen(false);
       });
       unsubscribe = () => subscription.unsubscribe();
     });
@@ -135,42 +140,68 @@ export function Header() {
       {/* md: ומעלה (דסקטופ) — w-full כדי להתפרס לקצוות */}
       <div className="container mx-auto md:max-w-none px-4 sm:px-6 pt-4 sm:pt-6 pb-1 sm:pb-2">
         <div className="relative flex justify-between items-center">
-          {/* Left Side - Avatar (when signed in) or Logo (when signed out), clickable home link */}
-          <a
-            href="/"
-            onClick={(e) => {
-              e.preventDefault();
-              handleHomeClick();
-            }}
-            aria-label="deVee Music Home"
-            className="inline-flex items-center flex-shrink-0 pointer-events-auto rounded-full focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-orange-400"
-          >
-            {avatarUrl ? (
-              <div
-                className="p-[2.5px] rounded-full"
-                style={{
-                  background: 'linear-gradient(135deg, #ea580c 0%, #f97316 48%, #fbbf24 100%)',
-                  boxShadow: '0 0 14px rgba(249, 115, 22, 0.55), 0 0 26px rgba(234, 88, 12, 0.28)',
-                }}
-              >
-                <div className="p-[2px] rounded-full bg-[#070709]">
-                  <img
-                    src={avatarUrl}
-                    alt="Profile"
-                    className="w-8 h-8 sm:h-10 sm:w-10 rounded-full object-cover block"
-                  />
-                </div>
-              </div>
+          {/* Left Side - Avatar + Profile Popover (when signed in) or Logo (when signed out) */}
+          <div className="relative flex-shrink-0 pointer-events-auto">
+            {user && avatarUrl ? (
+              <>
+                <button
+                  ref={avatarButtonRef}
+                  type="button"
+                  onClick={() => {
+                    setIsMenuOpen(false);
+                    setIsProfileOpen((prev) => !prev);
+                  }}
+                  aria-label="Open profile"
+                  aria-expanded={isProfileOpen}
+                  aria-haspopup="dialog"
+                  className="inline-flex items-center rounded-full cursor-pointer transition-transform duration-200 hover:scale-[1.04] active:scale-[0.96] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-orange-400"
+                >
+                  <div
+                    className="p-[2.5px] rounded-full"
+                    style={{
+                      background: 'linear-gradient(135deg, #ea580c 0%, #f97316 48%, #fbbf24 100%)',
+                      boxShadow: isProfileOpen
+                        ? '0 0 20px rgba(249, 115, 22, 0.8), 0 0 34px rgba(234, 88, 12, 0.42)'
+                        : '0 0 14px rgba(249, 115, 22, 0.55), 0 0 26px rgba(234, 88, 12, 0.28)',
+                    }}
+                  >
+                    <div className="p-[2px] rounded-full bg-[#070709]">
+                      <img
+                        src={avatarUrl}
+                        alt="Profile"
+                        className="w-8 h-8 sm:h-10 sm:w-10 rounded-full object-cover block"
+                      />
+                    </div>
+                  </div>
+                </button>
+                <ProfilePopover
+                  user={user}
+                  isOpen={isProfileOpen}
+                  onClose={() => setIsProfileOpen(false)}
+                  onGoHome={handleHomeClick}
+                  triggerRef={avatarButtonRef}
+                />
+              </>
             ) : (
-              <img
-                src="/deVee-logo.webp"
-                alt="deVee Logo"
-                width="48"
-                height="48"
-                className="h-10 sm:h-12 w-auto object-contain"
-              />
+              <a
+                href="/"
+                onClick={(e) => {
+                  e.preventDefault();
+                  handleHomeClick();
+                }}
+                aria-label="deVee Music Home"
+                className="inline-flex items-center rounded-full focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-orange-400"
+              >
+                <img
+                  src="/deVee-logo.webp"
+                  alt="deVee Logo"
+                  width="48"
+                  height="48"
+                  className="h-10 sm:h-12 w-auto object-contain"
+                />
+              </a>
             )}
-          </a>
+          </div>
 
           {/* Center Desktop Navigation Bar (spotlight transfers smoothly on hover, returns to active/Home on leave) */}
           <nav
@@ -305,7 +336,10 @@ export function Header() {
             <HamburgerMenu
               isOpen={isMenuOpen}
               onClose={() => setIsMenuOpen(false)}
-              onToggle={() => setIsMenuOpen(!isMenuOpen)}
+              onToggle={() => {
+                setIsProfileOpen(false);
+                setIsMenuOpen((prev) => !prev);
+              }}
             />
           </div>
         </div>
