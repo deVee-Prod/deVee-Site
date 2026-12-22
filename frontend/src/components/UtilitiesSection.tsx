@@ -11,24 +11,26 @@ const utilities = [
   { name: "Release Ready", link: "https://release-ready.devee-music.com", img: "/Release%20ready%20icon.webp", color: "rgba(234, 179, 8, 0.85)", desc: "Crop your artwork exactly to 3000x3000 to fit distribution platforms perfectly." },
   { name: "PDF Killer", link: "https://pdf-killer.devee-music.com", img: "/pdfkillerlogo.webp", color: "rgba(34, 197, 94, 0.85)", desc: "A fast editing tool for filling out PDF forms." },
   { name: "Instant Font", link: "https://instant-font.devee-music.com", img: "/instant-font-logo.webp", color: "rgba(59, 130, 246, 0.85)", desc: "Instantly generate unique, aesthetic fonts for Instagram, TikTok, and more." },
+  { name: "LUFS Meter", link: "https://lufs-meter.devee-music.com", img: "/lufsmeterlogo.webp", color: "rgba(20, 184, 166, 0.85)", desc: "Measure Integrated LUFS, True Peak & Spotify/Apple Music loudness penalty." },
 ];
 
 type ToolItem = typeof utilities[number];
 
-// Organic 7-tool Solar System spread around the inner & outer golden rings
+// Balanced 8-tool Solar System alternating 4 inner / 4 outer every 45°
 const desktopOrbitTools: Array<{
   tool: ToolItem;
   radiusFactor: number;
   startAngle: number;
   driftPhase: number;
 }> = [
-  { tool: utilities[0], radiusFactor: 0.72, startAngle: 10, driftPhase: 0.0 },  // File Converter (Red) — inner belt
-  { tool: utilities[1], radiusFactor: 1.09, startAngle: 64, driftPhase: 0.9 },  // Key Finder (Purple) — outer belt
-  { tool: utilities[3], radiusFactor: 0.68, startAngle: 118, driftPhase: 1.9 }, // Flash Juice (Orange) — inner belt
-  { tool: utilities[5], radiusFactor: 1.13, startAngle: 170, driftPhase: 2.8 }, // PDF Killer (Green) — outer belt
-  { tool: utilities[2], radiusFactor: 0.76, startAngle: 222, driftPhase: 3.7 }, // BPM Calculator (Pink) — inner belt
-  { tool: utilities[4], radiusFactor: 1.08, startAngle: 274, driftPhase: 4.6 }, // Release Ready (Yellow) — outer belt
-  { tool: utilities[6], radiusFactor: 0.82, startAngle: 324, driftPhase: 5.5 }, // Instant Font (Blue) — inner belt
+  { tool: utilities[0], radiusFactor: 0.72, startAngle: 0, driftPhase: 0.0 },   // File Converter (Red) — inner
+  { tool: utilities[1], radiusFactor: 1.09, startAngle: 45, driftPhase: 0.8 },  // Key Finder (Purple) — outer
+  { tool: utilities[3], radiusFactor: 0.68, startAngle: 90, driftPhase: 1.6 },  // Flash Juice (Orange) — inner
+  { tool: utilities[5], radiusFactor: 1.12, startAngle: 135, driftPhase: 2.4 }, // PDF Killer (Green) — outer
+  { tool: utilities[2], radiusFactor: 0.74, startAngle: 180, driftPhase: 3.2 }, // BPM Calculator (Pink) — inner
+  { tool: utilities[4], radiusFactor: 1.08, startAngle: 225, driftPhase: 4.0 }, // Release Ready (Yellow) — outer
+  { tool: utilities[6], radiusFactor: 0.72, startAngle: 270, driftPhase: 4.8 }, // Instant Font (Blue) — inner
+  { tool: utilities[7], radiusFactor: 1.10, startAngle: 315, driftPhase: 5.6 }, // LUFS Meter (Turquoise) — outer
 ];
 
 // ─────────────────────────────────────────────
