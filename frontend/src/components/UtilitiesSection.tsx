@@ -11,7 +11,7 @@ const utilities = [
   { name: "Release Ready", link: "https://release-ready.devee-music.com", img: "/Release%20ready%20icon.webp", color: "rgba(234, 179, 8, 0.85)", desc: "Crop your artwork exactly to 3000x3000 to fit distribution platforms perfectly." },
   { name: "PDF Killer", link: "https://pdf-killer.devee-music.com", img: "/pdfkillerlogo.webp", color: "rgba(34, 197, 94, 0.85)", desc: "A fast editing tool for filling out PDF forms." },
   { name: "Instant Font", link: "https://instant-font.devee-music.com", img: "/instant-font-logo.webp", color: "rgba(59, 130, 246, 0.85)", desc: "Instantly generate unique, aesthetic fonts for Instagram, TikTok, and more." },
-  { name: "LUFS Meter", link: "https://lufs-meter.devee-music.com", img: "/lufsmeterlogo.webp", color: "rgba(20, 184, 166, 0.85)", desc: "Measure Integrated LUFS, True Peak & Spotify/Apple Music loudness penalty." },
+  { name: "LUFS Meter", link: "https://lufs-meter.devee-music.com", img: "/lufsmeterlogo-v2.webp", color: "rgba(20, 184, 166, 0.85)", desc: "Measure Integrated LUFS, True Peak & Spotify/Apple Music loudness penalty." },
 ];
 
 type ToolItem = typeof utilities[number];
