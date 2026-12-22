@@ -15,7 +15,7 @@ export function Footer() {
         {/* Instagram */}
         <div className="text-center mb-4">
           <a
-            href="https://www.instagram.com/devee_prod?igsh=aGNzODI5eXp6YjFq&utm_source=qr"
+            href="https://www.instagram.com/devee_music"
             target="_blank"
             rel="noopener noreferrer"
             aria-label="Instagram profile"
