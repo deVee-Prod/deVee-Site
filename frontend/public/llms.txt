@@ -14,6 +14,17 @@ deVee Music combines analog warmth and digital precision in a personalized bouti
 ## Tools & Plugins
 
 - [Tools for Artists](https://www.devee-music.com/#utilities): Free web tools for music creators.
+
+### Free Web Tools for Artists
+
+- [File Converter](https://file-converter.devee-music.com/): Convert WAV to 320kbps MP3, FLAC, M4A, PNG to WebP/JPG/PDF, and video formats directly in your browser. Fast batch conversion, zero uploads, 100% private.
+- [Key Finder](https://key-finder.devee-music.com/): Detect the exact musical key, Auto-Tune scale, Camelot code, and root notes of any MP3 or WAV track online. Studio Essentia MIR analysis, 100% free & private.
+- [BPM Calculator](https://bpm-calculator.devee-music.com/): Find the exact BPM of any MP3 or WAV song online for free. Includes Tap Tempo, live metronome click, half/double-time toggle, and DAW delay/reverb ms chart.
+- [LUFS Meter](https://lufs-meter.devee-music.com/): Check Integrated LUFS, True Peak (dBTP), Loudness Range (LRA), and Spotify, Apple Music & YouTube normalization penalties online — 100% private in browser.
+- [Flash Juice](https://flash-juice.devee-music.com/): Make sped up, nightcore, and slowed + reverb tracks online free. Tape-accurate speed & pitch, stereo reverb, live A/B waveform player, and instant WAV export.
+- [Release Ready](https://release-ready.devee-music.com/): Crop and resize album cover art to exact 3000×3000 for Spotify, Apple Music & DistroKid. Live streaming preview and 9:16 Out Now story export, 100% private.
+- [PDF Killer](https://pdf-killer.devee-music.com/): Fill out PDF forms, type text, stamp dates, and draw signatures on music contracts directly in your browser. Zero uploads, zero watermarks, 100% private.
+- [Instant Font](https://instant-font.devee-music.com/): Generate stylish copy-and-paste Unicode fonts for Instagram bios, TikTok captions, Spotify profiles, and music promos. Instant live preview, 100% free.
 - [deVee 360° Plugin](https://www.devee-music.com/plugins/360): Per-note kick & bass phase aligner working in degrees on every kick hit, bundled with the zero-latency 360 Analyzer (VST3 / AU).
 - [deVee Slap01 Plugin](https://www.devee-music.com/plugins/slap): Monophonic 3-layer bass synthesizer (SUB, BODY, CLICK/TOP) with 1,000 authored factory presets including 144 808s and 3D displays (VST3 / AU / Standalone).
 - [deVee Pitcher Plugin](https://www.devee-music.com/plugins/pitch): 3D pitch shifter and beat-synced Loop Freeze riser (1/2 to 1/64) with Clean/Tape/Grain engines, Sub Split crossover protection, and Formant control (VST3 / AU / Standalone).
